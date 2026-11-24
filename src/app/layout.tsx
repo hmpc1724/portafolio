@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
-  title: 'Hector Palomares — Diseñador & Desarrollador Full Stack | Liquid Glass UI',
+  title: 'Héctor Palomares | Desarrollador Full Stack & UI',
   description:
-    'Portafolio de Hector Miguel Palomares Cota, desarrollador full stack senior especializado en interfaces Liquid Glass con Next.js, React y TypeScript. 10 proyectos demo de alta calidad.',
+    'Portafolio Full Stack de Héctor Palomares: interfaces Liquid Glass con Next.js, React y TypeScript. 10 demos interactivos de alta conversión.',
   keywords: [
     'portafolio web',
     'diseñador web',
@@ -62,6 +62,36 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'LocalBusiness',
+                  name: 'Liquid Glass Digital & AI Agency — Héctor Palomares',
+                  url: SITE_URL,
+                  telephone: '+526222259974',
+                  address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: 'Guaymas',
+                    addressRegion: 'Sonora',
+                    addressCountry: 'MX',
+                  },
+                },
+                {
+                  '@type': 'Service',
+                  name: 'Diseño UI/UX Liquid Glass y Desarrollo Full Stack',
+                  serviceType: 'Sitios Web, PWA y Agentes IA',
+                  areaServed: 'Guaymas, San Carlos, Sonora, México',
+                },
+              ],
+            }),
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider>
           <LiquidBackground />
