@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d1f"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glass3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(99,102,241,0.24)"/>
+      <stop offset="100%" stop-color="rgba(6,182,212,0.08)"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <circle cx="150" cy="120" r="140" fill="#6366f1" opacity="0.2"/>
+  <circle cx="660" cy="330" r="160" fill="#06b6d4" opacity="0.16"/>
+  <rect x="60" y="65" width="680" height="320" rx="24" fill="url(#glass3)" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="100" y="130" fill="#a5b4fc" font-family="sans-serif" font-size="16" font-weight="700">MEXICALI • INDUSTRIA IMMEX &amp; LOGÍSTICA B2B</text>
+  <text x="100" y="185" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">BajaPac &amp; MRO Industrial</text>
+  <text x="100" y="225" fill="#cbd5e1" font-family="sans-serif" font-size="18">Portal Bilingüe ES/EN • Catálogo Técnico • Cotizador RFQ</text>
+  <rect x="100" y="268" width="240" height="58" rx="14" fill="#6366f1" fill-opacity="0.24" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="120" y="303" fill="#e0e7ff" font-family="sans-serif" font-size="18" font-weight="700">ISO 9001 • CTPAT • CFDI</text>
+  <rect x="360" y="268" width="230" height="58" rx="14" fill="#0f172a" fill-opacity="0.65" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text x="380" y="303" fill="#a5f3fc" font-family="sans-serif" font-size="18" font-weight="700">Palaco • PIMSA • El Vigía</text>
+</svg>

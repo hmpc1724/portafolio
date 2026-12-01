@@ -33,6 +33,7 @@ export default function Navbar() {
     { name: 'Sobre mí', href: '/#sobre-mi' },
     { name: 'Certificados', href: '/#certificados' },
     { name: 'Proyectos', href: '/#proyectos' },
+    { name: 'Mexicali', href: '/mexicali' },
     { name: 'Paquetes', href: '/#paquetes' },
     { name: 'Contacto', href: '/#contacto' },
   ];

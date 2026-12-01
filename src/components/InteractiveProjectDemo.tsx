@@ -25,6 +25,9 @@ import {
 } from 'lucide-react';
 import { Project } from '@/types';
 import InteractiveNicheBoceto from './InteractiveNicheBoceto';
+import MexicaliDentalDemo from './mexicali/MexicaliDentalDemo';
+import MexicaliTallerDemo from './mexicali/MexicaliTallerDemo';
+import MexicaliB2BDemo from './mexicali/MexicaliB2BDemo';
 
 interface InteractiveProjectDemoProps {
   project: Project;
@@ -164,6 +167,11 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
         </div>
       )}
 
+      {/* 🌵 DEMOS ESPECIALES: MEXICALI (PLAZA FRONTERA) */}
+      {project.slug === 'mexicali-dental-binacional' && <MexicaliDentalDemo />}
+      {project.slug === 'mexicali-taller-confianza' && <MexicaliTallerDemo />}
+      {project.slug === 'mexicali-b2b-industrial' && <MexicaliB2BDemo />}
+
       {/* 🦐 DEMO ESPECIAL: MARISCOS & PARRILLA EL REY */}
       {project.slug === 'artisan-market' && (
         <div className="w-full">
@@ -248,7 +256,7 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🏥 2. NICHO SALUD & DENTAL */}
-      {project.category === 'salud' && (
+      {project.category === 'salud' && !project.slug.startsWith('mexicali-') && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-7 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1">
@@ -558,7 +566,7 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🏢 7. NICHO SAAS & INTELIGENCIA ARTIFICIAL */}
-      {(project.category === 'saas' || project.category === 'saas-ia' || project.category === 'crud') && (
+      {(project.category === 'saas' || project.category === 'saas-ia' || project.category === 'crud') && !project.slug.startsWith('mexicali-') && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="glass-panel p-4">
@@ -626,7 +634,7 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🧹 8. NICHO SERVICIOS & LIMPIEZA */}
-      {(project.category === 'servicio' || project.category === 'servicios') && (
+      {(project.category === 'servicio' || project.category === 'servicios') && !project.slug.startsWith('mexicali-') && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-7 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-500">

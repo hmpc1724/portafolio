@@ -529,6 +529,98 @@ export const PROJECTS: Project[] = [
     ],
     featured: false,
     accentColor: '#c084fc'
+  },
+
+  // 🌵 DEMOS MEXICALI (PLAZA FRONTERA 2027)
+  {
+    id: 'proj-mxl-dental',
+    slug: 'mexicali-dental-binacional',
+    title: 'BajaSmile Dental & Implant — Mexicali',
+    category: 'salud',
+    categoryLabel: 'Turismo Médico Binacional',
+    nicheLabel: 'Clínicas Dentales & Especialistas (Garita / Justo Sierra)',
+    suggestedPackage: 'Línea Binacional ES/EN + Agente IA',
+    packagePrice: '$22,000 MXN',
+    description: 'Portal bilingüe (ES/EN) con cotizador transparente USD/MXN, credenciales verificadas y Agente IA 24/7 en WhatsApp para pacientes de California y Arizona.',
+    longDescription: 'Diseñado específicamente para resolver las principales quejas del turismo médico en Mexicali: elimina la desconfianza de costos ocultos con presupuestos desglosados en USD/MXN, muestra marcas reales de implantes (Straumann/Nobel) y protocolos ADA/UABC, y conecta a un Agente IA bilingüe por WhatsApp para recibir radiografías y agendar citas en minutos.',
+    image: '/images/projects/mexicali-dental-binacional.svg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini AI WhatsApp', 'SEO California/Arizona'],
+    features: [
+      'Selector bilingüe instantáneo EN (USA) / ES (MX) orientado a Calexico, El Centro y Yuma',
+      'Calculadora transparente de ahorro vs EE. UU. con garantía Cero Costos Ocultos',
+      'Agente IA 24/7 por WhatsApp para recibir radiografías y agendar citas en sábado',
+      'Sección de credenciales UABC, tomografía 3D CBCT y transporte desde Garita'
+    ],
+    demoUrl: '/proyecto/mexicali-dental-binacional?demo=live',
+    githubUrl: 'https://github.com/abrakza03-jpg',
+    clientGoal: 'Captar pacientes de California y Arizona eliminando la fricción de cotización y generando confianza inmediata.',
+    metrics: [
+      { label: 'Ahorro paciente', value: '50-70%' },
+      { label: 'Respuesta IA', value: '< 15 seg' },
+      { label: 'Ticket clínica', value: '$22,000 MXN' }
+    ],
+    featured: true,
+    accentColor: '#14b8a6'
+  },
+  {
+    id: 'proj-mxl-taller',
+    slug: 'mexicali-taller-confianza',
+    title: 'AutoDiagnóstico Cachanilla — Mexicali',
+    category: 'servicios',
+    categoryLabel: 'PyMEs & Servicios Locales',
+    nicheLabel: 'Talleres Mecánicos, Restaurantes & Comercio Local',
+    suggestedPackage: 'Paquete Profesional + SEO Maps',
+    packagePrice: '$8,900 MXN',
+    description: 'Sistema de seguimiento en vivo por folio, evidencia fotográfica por WhatsApp y presupuestos desglosados sin cobros sorpresa para PyMEs cachanillas.',
+    longDescription: 'Ataca directamente la desconfianza reportada en reseñas de Google Maps sobre talleres y servicios locales en Mexicali. El cliente consulta el avance de su vehículo con su folio (ej. MXL-408), revisa fotos reales del diagnóstico antes de autorizar gastos y agenda citas directo por WhatsApp.',
+    image: '/images/projects/mexicali-taller-confianza.svg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WhatsApp Business', 'Google Maps SEO'],
+    features: [
+      'Rastreador en vivo por folio (Diagnóstico → Foto enviada → En taller → Listo)',
+      'Desglose transparente de refacciones, mano de obra y garantía escrita',
+      'Botón de cita rápida por WhatsApp con pre-folio automático',
+      'Optimización para búsquedas locales en Blvd. Lázaro Cárdenas y zonas clave'
+    ],
+    demoUrl: '/proyecto/mexicali-taller-confianza?demo=live',
+    githubUrl: 'https://github.com/abrakza03-jpg',
+    clientGoal: 'Convertir reseñas de 4.9★ en citas reales eliminando la desconfianza del cliente local.',
+    metrics: [
+      { label: 'Cierre en 1ra cita', value: '+68%' },
+      { label: 'Reputación Maps', value: '4.9★' },
+      { label: 'Paquete', value: '$8,900 MXN' }
+    ],
+    featured: true,
+    accentColor: '#38bdf8'
+  },
+  {
+    id: 'proj-mxl-b2b',
+    slug: 'mexicali-b2b-industrial',
+    title: 'BajaPac & MRO Industrial — Mexicali',
+    category: 'saas-ia',
+    categoryLabel: 'Industria IMMEX & B2B',
+    nicheLabel: 'Maquiladoras, Proveedores MRO & Logística Fronteriza',
+    suggestedPackage: 'Portal Corporativo B2B Bilingüe',
+    packagePrice: '$28,000 MXN',
+    description: 'Portal B2B bilingüe (ES/EN) para proveedores de parques industriales (Palaco, PIMSA, El Vigía) con catálogo técnico, certificaciones ISO/CTPAT y cotizador RFQ.',
+    longDescription: 'Resuelve la brecha binacional de las maquiladoras en Mexicali: permite que el gerente de planta en Baja California opere en español y el corporativo en EE. UU. apruebe especificaciones técnicas en inglés. Incluye certificaciones visibles (ISO 9001, CTPAT, CFDI 4.0) y generador instantáneo de RFQ por parque industrial.',
+    image: '/images/projects/mexicali-b2b-industrial.svg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'B2B RFQ Engine', 'CFDI 4.0 Ready'],
+    features: [
+      'Modo bilingüe ES (Planta Mexicali) / EN (US Corporate Engineering)',
+      'Catálogo técnico con cumplimiento RoHS, ISO Class 7 y NIMF-15',
+      'Generador instantáneo de RFQ con selector de parque industrial (Palaco, PIMSA, El Vigía)',
+      'Sellos de cumplimiento ISO 9001:2015, CTPAT, OEA y facturación CFDI 4.0'
+    ],
+    demoUrl: '/proyecto/mexicali-b2b-industrial?demo=live',
+    githubUrl: 'https://github.com/abrakza03-jpg',
+    clientGoal: 'Aprobar licitaciones con plantas IMMEX mostrando nivel técnico internacional.',
+    metrics: [
+      { label: 'Aprobación corp.', value: '2x rápida' },
+      { label: 'Parques cubiertos', value: '4 zonas' },
+      { label: 'Ticket B2B', value: '$28,000 MXN' }
+    ],
+    featured: true,
+    accentColor: '#6366f1'
   }
 ];
 
