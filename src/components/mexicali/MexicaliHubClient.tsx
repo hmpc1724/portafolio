@@ -64,12 +64,56 @@ const TABS: {
 
 export default function MexicaliHubClient() {
   const [activeTab, setActiveTab] = useState<TabKey>('dental');
+  const [visualMode, setVisualMode] = useState<'boceto' | 'liquid-glass'>('boceto');
   const [lang, setLang] = useState<LangCode>('es');
   const [cinematic, setCinematic] = useState<boolean>(true);
   const current = TABS.find((t) => t.key === activeTab) ?? TABS[0];
 
   return (
     <div className="space-y-6">
+      {/* Switch Maestro: Boceto ⇄ Liquid Glass (Igual que Guaymas) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-slate-900/95 via-slate-950 to-slate-900/95 border border-white/15 backdrop-blur-2xl shadow-xl">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-mono text-slate-400">
+            {visualMode === 'boceto' ? '📐 Vista Inicial:' : '💎 Vista Final:'}
+          </span>
+          <span
+            className={`text-xs font-black px-2.5 py-1 rounded-full ${
+              visualMode === 'boceto'
+                ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
+                : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
+            }`}
+          >
+            {visualMode === 'boceto' ? 'Boceto Wireframe (Google Stitch)' : 'Liquid Glass Interactivo'}
+          </span>
+        </div>
+        <div className="flex items-center gap-2 bg-slate-950/80 p-1 rounded-xl border border-white/10">
+          <button
+            type="button"
+            onClick={() => setVisualMode('boceto')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              visualMode === 'boceto'
+                ? 'bg-sky-500 text-slate-950 font-black shadow'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            ✏️ Modo Boceto
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisualMode('liquid-glass')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              visualMode === 'liquid-glass'
+                ? 'bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-300 text-slate-950 font-black shadow-lg shadow-cyan-500/40'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>💎 Activar Liquid Glass</span>
+          </button>
+        </div>
+      </div>
+
       {/* Global Controls: Multi-language + Light/Dark + Liquid Glass Cinematográfico */}
       <MexicaliControlsBar
         lang={lang}
@@ -131,24 +175,50 @@ export default function MexicaliHubClient() {
           </span>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">{current.painSolved}</p>
         </div>
-        <Link
-          href={`/proyecto/${current.slug}`}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white/10 hover:brightness-110 text-xs font-bold text-white transition-all shrink-0"
-        >
-          Ficha Completa
-          <ExternalLink className="w-3.5 h-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={`/demos/${current.slug}.html`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:brightness-110 text-xs font-black text-white shadow-lg transition-all"
+          >
+            Abrir Demo Completo (Pantalla Completa)
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <Link
+            href={`/proyecto/${current.slug}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white/10 hover:brightness-110 text-xs font-bold text-white transition-all"
+          >
+            Ficha Completa
+            <ExternalLink className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
 
       {/* Active Demo */}
       {activeTab === 'dental' && (
-        <MexicaliDentalDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+        <MexicaliDentalDemo
+          visualMode={visualMode}
+          externalLang={lang}
+          externalCinematic={cinematic}
+          hideControlsBar
+        />
       )}
       {activeTab === 'taller' && (
-        <MexicaliTallerDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+        <MexicaliTallerDemo
+          visualMode={visualMode}
+          externalLang={lang}
+          externalCinematic={cinematic}
+          hideControlsBar
+        />
       )}
       {activeTab === 'b2b' && (
-        <MexicaliB2BDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+        <MexicaliB2BDemo
+          visualMode={visualMode}
+          externalLang={lang}
+          externalCinematic={cinematic}
+          hideControlsBar
+        />
       )}
 
       {/* Mexicali Commercial Summary */}

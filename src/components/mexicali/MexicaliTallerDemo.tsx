@@ -57,12 +57,14 @@ const TICKETS: VehicleTicket[] = [
 ];
 
 interface MexicaliTallerDemoProps {
+  visualMode?: 'boceto' | 'liquid-glass';
   externalLang?: LangCode;
   externalCinematic?: boolean;
   hideControlsBar?: boolean;
 }
 
 export default function MexicaliTallerDemo({
+  visualMode = 'boceto',
   externalLang,
   externalCinematic,
   hideControlsBar = false,
@@ -76,9 +78,103 @@ export default function MexicaliTallerDemo({
   const lang = externalLang ?? localLang;
   const cinematic = externalCinematic ?? localCinematic;
   const t = TALLER_I18N[lang];
+  const isBoceto = visualMode === 'boceto';
 
   const ticket = TICKETS.find((item) => item.folio === selectedFolio) ?? TICKETS[0];
   const totalMxn = ticket.laborMxn + ticket.partsMxn;
+
+  if (isBoceto) {
+    return (
+      <div className="p-3 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#09111e] text-slate-900 dark:text-slate-100 border-2 border-dashed border-sky-500/60 dark:border-sky-400/50 font-mono text-xs sm:text-sm space-y-4 shadow-2xl relative overflow-hidden bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]">
+        {!hideControlsBar && (
+          <MexicaliControlsBar
+            lang={lang}
+            onLangChange={(next) => {
+              setLocalLang(next);
+              setBookingSent(false);
+            }}
+            cinematic={cinematic}
+            onToggleCinematic={() => setLocalCinematic((prev) => !prev)}
+          />
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-500/30 text-[10px] text-sky-700 dark:text-sky-400">
+          <div className="flex items-center gap-1.5 font-bold">
+            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+            <span>[BOCETO ARQUITECTÓNICO WIREFRAME • TALLER MEXICALI]</span>
+          </div>
+          <span className="text-slate-500 dark:text-slate-400">SPEC: GOOGLE_STITCH_V1 • {lang.toUpperCase()}</span>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-500/20">
+          <div className="flex items-center gap-2">
+            <Wrench className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+            <div>
+              <h4 className="font-bold text-sky-800 dark:text-sky-300 text-xs sm:text-sm">
+                [HEADER: AUTODIAGNÓSTICO_CACHANILLA]
+              </h4>
+              <p className="text-[10px] text-slate-600 dark:text-slate-400">
+                {t.liveTracking} {ticket.folio} ({ticket.vehicle})
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-1.5">
+            {TICKETS.map((tk) => (
+              <button
+                key={tk.folio}
+                type="button"
+                onClick={() => setSelectedFolio(tk.folio)}
+                className={`px-2 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                  selectedFolio === tk.folio
+                    ? 'bg-sky-500 text-white dark:text-slate-950 border-sky-500'
+                    : 'bg-white/80 dark:bg-sky-950/60 text-slate-700 dark:text-sky-300 border-sky-500/30'
+                }`}
+              >
+                {tk.folio}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
+            /// COMPONENT: FOLIO_LIVE_TRACKER &amp; PHOTO_EVIDENCE
+          </span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {t.stages.map((st, idx) => (
+              <div
+                key={st}
+                className={`p-2 rounded border text-[11px] ${
+                  idx <= ticket.stage
+                    ? 'bg-sky-500/20 border-sky-500 text-sky-900 dark:text-sky-200 font-bold'
+                    : 'bg-white/60 dark:bg-sky-950/30 border-dashed border-sky-500/30 text-slate-500'
+                }`}
+              >
+                [{idx <= ticket.stage ? 'OK' : '..'}] {st}
+              </div>
+            ))}
+          </div>
+          <div className="p-2.5 rounded border border-dashed border-sky-500/40 bg-white/70 dark:bg-sky-950/30 text-[11px]">
+            [EVIDENCIA_WHATSAPP]: {ticket.photoNote}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-500/30">
+          <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+            {t.total} ${totalMxn.toLocaleString()} MXN ({ticket.warranty})
+          </div>
+          <button
+            type="button"
+            onClick={() => setBookingSent(true)}
+            className="py-2 px-3 rounded bg-sky-500 hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>{bookingSent ? '[PRE_FOLIO_ENVIADO ✓]' : '[SOLICITAR_FOLIO_WHATSAPP]'}</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -109,7 +205,6 @@ export default function MexicaliTallerDemo({
           />
         )}
 
-        {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-sky-50/90 via-white/90 to-amber-50/90 dark:from-slate-900 dark:via-sky-950/70 dark:to-slate-900 border border-sky-500/25 dark:border-sky-400/30 backdrop-blur-xl">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -147,7 +242,6 @@ export default function MexicaliTallerDemo({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          {/* Left: Live Vehicle Status Tracker */}
           <div className="lg:col-span-3 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/75 border border-sky-500/25 dark:border-sky-400/25 backdrop-blur-xl space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -217,7 +311,6 @@ export default function MexicaliTallerDemo({
             </div>
           </div>
 
-          {/* Right: Quick Diagnostic Booking */}
           <div className="lg:col-span-2 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/75 border border-slate-200 dark:border-white/15 backdrop-blur-xl flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center gap-2">

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoDiagnóstico Cachanilla — Taller Transparente Mexicali (Demo Live)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background 0.35s ease, color 0.35s ease; }
+    html.dark body { background: #070d19; color: #f1f5f9; }
+    html:not(.dark) body { background: #f8fafc; color: #0f172a; }
+    html.dark .demo-card { background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.12); }
+    html:not(.dark) .demo-card { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(15, 23, 42, 0.1); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06); }
+    html.dark .header-nav { background: rgba(6, 10, 20, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    html:not(.dark) .header-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
+    html.dark body.liquid-glass-mode { background: radial-gradient(circle at top right, #0c4a6e 0%, #030712 55%, #0f172a 100%) !important; }
+    html:not(.dark) body.liquid-glass-mode { background: radial-gradient(circle at top right, #e0f2fe 0%, #fef3c7 45%, #ffffff 100%) !important; }
+    html.dark body.liquid-glass-mode .demo-card {
+      background: rgba(12, 24, 48, 0.56) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      border-color: rgba(56, 189, 248, 0.42) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    }
+    html:not(.dark) body.liquid-glass-mode .demo-card {
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      border-color: rgba(14, 165, 233, 0.42) !important;
+      box-shadow: 0 20px 45px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased liquid-glass-mode">
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full blur-[130px] opacity-25 bg-sky-400"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full blur-[130px] opacity-20 bg-amber-400"></div>
+  </div>
+
+  <header class="header-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-950 font-black shadow-lg bg-gradient-to-br from-sky-400 to-amber-400">
+          <span class="material-symbols-outlined text-xl">build</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">AutoDiagnóstico Cachanilla</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-200 border border-sky-400/30">DEMO LIVE</span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#rastreador" class="hover:text-sky-500 transition-colors">Rastrear Folio</a>
+        <a href="#servicios" class="hover:text-sky-500 transition-colors">Servicios</a>
+        <a href="#resenas" class="hover:text-sky-500 transition-colors">Reseñas Maps</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <select onchange="setLang(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white">
+          <option value="es">🇲🇽 ES</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+        <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-xs font-bold">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <button id="glass-toggle-btn" onclick="toggleLiquidGlass()" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-700 dark:text-sky-200 font-bold text-xs">
+          💎 Cinematográfico
+        </button>
+        <button onclick="sendWhatsApp('header')" class="px-3.5 py-2 rounded-xl text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg bg-gradient-to-r from-sky-400 to-amber-400">
+          <span class="material-symbols-outlined text-base">chat</span>
+          <span class="hidden sm:inline">Agendar Revisión</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="space-y-16 pb-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-extrabold tracking-wider uppercase text-sky-700 dark:text-sky-300">
+            <span class="w-2 h-2 rounded-full animate-ping bg-sky-400"></span>
+            <span>BLVD. LÁZARO CÁRDENAS • MEXICALI, B.C.</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-[1.08] tracking-tight">
+            <span data-i18n="heroTitle1">Tu auto en buenas manos con</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-amber-400" data-i18n="heroTitle2">fotos por WhatsApp y cero sorpresas</span>.
+          </h1>
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="heroDesc">
+            Consulta el avance de tu vehículo en vivo con tu folio, aprueba presupuestos desglosados antes de cambiar cualquier pieza y recibe 6 meses de garantía por escrito.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#rastreador" class="px-6 py-3.5 rounded-2xl text-slate-950 font-black text-sm shadow-xl flex items-center gap-2 bg-gradient-to-r from-sky-400 to-amber-400">
+              <span class="material-symbols-outlined">search</span>
+              <span data-i18n="heroBtn1">Rastrear Mi Folio en Vivo</span>
+            </a>
+            <button onclick="sendWhatsApp('hero')" class="px-6 py-3.5 rounded-2xl bg-slate-900/5 dark:bg-white/5 border border-slate-300 dark:border-white/15 font-bold text-sm flex items-center gap-2">
+              <span class="material-symbols-outlined">chat</span>
+              <span data-i18n="heroBtn2">Cotizar por WhatsApp</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-xl font-black">4.9 ★</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Google Maps</div></div>
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-xl font-black text-sky-500">100%</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Evidencia en Foto</div></div>
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-xl font-black text-emerald-500">6 Meses</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Garantía Escrita</div></div>
+          </div>
+        </div>
+
+        <!-- RASTREADOR INTERACTIVO EN HERO -->
+        <div id="rastreador" class="lg:col-span-6 demo-card rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
+            <h2 class="text-base font-black text-slate-900 dark:text-white">Seguimiento de Orden en Vivo</h2>
+            <div class="flex gap-2">
+              <button onclick="loadTicket('MXL-408')" id="btn-408" class="px-3 py-1 rounded-xl text-xs font-bold bg-sky-500 text-slate-950">MXL-408</button>
+              <button onclick="loadTicket('MXL-512')" id="btn-512" class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-200 dark:bg-white/10">MXL-512</button>
+            </div>
+          </div>
+          <div id="ticket-body" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-500">ESPECIALISTAS EN CLIMA EXTREMO DE MEXICALI</span>
+        <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">Servicios con Precio Claro</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="demo-card rounded-2xl p-6 space-y-2">
+          <div class="text-lg font-black">Frenos &amp; Suspensión</div>
+          <div class="text-2xl font-black text-sky-500">$350 MXN <span class="text-xs font-normal text-slate-400">revisión</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Foto del desgaste real de balatas y discos antes de cotizar cambio.</p>
+        </div>
+        <div class="demo-card rounded-2xl p-6 space-y-2">
+          <div class="text-lg font-black">A/C Automotriz (45°C+)</div>
+          <div class="text-2xl font-black text-amber-500">$650 MXN <span class="text-xs font-normal text-slate-400">carga + fuga</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Prueba de presión, detector UV de fugas y lectura digital en cabina.</p>
+        </div>
+        <div class="demo-card rounded-2xl p-6 space-y-2">
+          <div class="text-lg font-black">Escaneo OBD-II + Afinación</div>
+          <div class="text-2xl font-black text-emerald-500">$400 MXN <span class="text-xs font-normal text-slate-400">diagnóstico</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Reporte PDF enviado por WhatsApp con códigos de falla reales.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-white/10 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    Demo Live creado por <strong>HP Digital &amp; AI Agency</strong> • Plaza Mexicali 2027
+  </footer>
+
+  <script>
+    const tickets = {
+      'MXL-408': { car: 'Honda CR-V 2021 (BHC-408-A)', eta: 'Hoy 4:30 PM', stage: 2, parts: 1950, labor: 850, note: 'Foto enviada por WhatsApp: balata vieja en 2mm vs Akebono cerámica nueva.' },
+      'MXL-512': { car: 'Ford F-150 2019 (ZKY-512-C)', eta: '¡Listo para recoger!', stage: 3, parts: 2650, labor: 1200, note: 'Escáner limpio (0 códigos) y A/C enfriando a 7°C en cabina.' }
+    };
+    const stages = ['Diagnóstico', 'Foto + Presupuesto', 'En Taller', 'Listo'];
+    function loadTicket(folio) {
+      const tk = tickets[folio];
+      document.getElementById('btn-408').className = folio === 'MXL-408' ? 'px-3 py-1 rounded-xl text-xs font-bold bg-sky-500 text-slate-950' : 'px-3 py-1 rounded-xl text-xs font-bold bg-slate-200 dark:bg-white/10';
+      document.getElementById('btn-512').className = folio === 'MXL-512' ? 'px-3 py-1 rounded-xl text-xs font-bold bg-sky-500 text-slate-950' : 'px-3 py-1 rounded-xl text-xs font-bold bg-slate-200 dark:bg-white/10';
+      document.getElementById('ticket-body').innerHTML = `
+        <div class="flex justify-between text-xs font-bold"><span>${tk.car}</span><span class="text-emerald-500">${tk.eta}</span></div>
+        <div class="grid grid-cols-4 gap-2">${stages.map((s, i) => `<div class="p-2 rounded-xl border text-center text-[11px] font-bold ${i <= tk.stage ? 'bg-sky-500/20 border-sky-400 text-sky-600 dark:text-sky-300' : 'border-slate-200 dark:border-white/10 text-slate-400'}">${s}</div>`).join('')}</div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-white/5 text-xs">${tk.note}</div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/80 text-xs space-y-1">
+          <div class="flex justify-between"><span>Refacciones:</span><span>$${tk.parts.toLocaleString()} MXN</span></div>
+          <div class="flex justify-between"><span>Mano de obra:</span><span>$${tk.labor.toLocaleString()} MXN</span></div>
+          <div class="flex justify-between font-black text-sm pt-1 border-t border-slate-300 dark:border-white/10"><span>Total Garantizado:</span><span class="text-emerald-500">$${(tk.parts + tk.labor).toLocaleString()} MXN</span></div>
+        </div>
+      `;
+    }
+    const i18n = {
+      es: { heroTitle1: 'Tu auto en buenas manos con', heroTitle2: 'fotos por WhatsApp y cero sorpresas', heroBtn1: 'Rastrear Mi Folio en Vivo', heroBtn2: 'Cotizar por WhatsApp' },
+      en: { heroTitle1: 'Honest Auto Care with', heroTitle2: 'live WhatsApp photos & zero surprises', heroBtn1: 'Track My Vehicle Live', heroBtn2: 'Quote via WhatsApp' },
+      zh: { heroTitle1: '值得信赖的汽车维修，', heroTitle2: 'WhatsApp 实时照片与透明报价', heroBtn1: '实时查询维修进度', heroBtn2: 'WhatsApp 报价' },
+      fr: { heroTitle1: 'Votre auto entre de bonnes mains avec', heroTitle2: 'photos WhatsApp et zéro surprise', heroBtn1: 'Suivre Mon Dossier', heroBtn2: 'Devis WhatsApp' },
+      de: { heroTitle1: 'Ehrliche Autowerkstatt mit', heroTitle2: 'WhatsApp-Fotos ohne Überraschungen', heroBtn1: 'Fahrzeugstatus prüfen', heroBtn2: 'WhatsApp Kostenvoranschlag' },
+      ja: { heroTitle1: '安心の自動車整備、', heroTitle2: 'WhatsApp 写真報告＆明朗会計', heroBtn1: '作業状況をライブ追跡', heroBtn2: 'WhatsApp で見積' }
+    };
+    function setLang(l) {
+      const d = i18n[l] || i18n.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k]) el.textContent = d[k]; });
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleLiquidGlass() {
+      const on = document.body.classList.toggle('liquid-glass-mode');
+      document.getElementById('glass-toggle-btn').textContent = on ? '💎 Cinematográfico' : '📐 Estándar';
+    }
+    function sendWhatsApp(src) {
+      window.open(`https://wa.me/526861234567?text=${encodeURIComponent('Hola AutoDiagnóstico Cachanilla (' + src + '), quiero agendar revisión con folio y presupuesto por foto.')}`, '_blank');
+    }
+    loadTicket('MXL-408');
+  </script>
+</body>
+</html>

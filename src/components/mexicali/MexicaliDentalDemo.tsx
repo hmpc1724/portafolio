@@ -11,6 +11,7 @@ import {
   Star,
   Award,
   DollarSign,
+  Stethoscope,
 } from 'lucide-react';
 import { DENTAL_I18N, LangCode } from './mexicaliI18n';
 import MexicaliControlsBar from './MexicaliControlsBar';
@@ -31,12 +32,14 @@ const TREATMENTS: TreatmentOption[] = [
 ];
 
 interface MexicaliDentalDemoProps {
+  visualMode?: 'boceto' | 'liquid-glass';
   externalLang?: LangCode;
   externalCinematic?: boolean;
   hideControlsBar?: boolean;
 }
 
 export default function MexicaliDentalDemo({
+  visualMode = 'boceto',
   externalLang,
   externalCinematic,
   hideControlsBar = false,
@@ -50,11 +53,95 @@ export default function MexicaliDentalDemo({
   const lang = externalLang ?? localLang;
   const cinematic = externalCinematic ?? localCinematic;
   const t = DENTAL_I18N[lang];
+  const isBoceto = visualMode === 'boceto';
 
   const selected = TREATMENTS.find((item) => item.id === selectedId) ?? TREATMENTS[0];
   const savingsUsd = selected.usAvgUsd - selected.usdPrice;
   const savingsPct = Math.round((savingsUsd / selected.usAvgUsd) * 100);
   const mxnApprox = Math.round(selected.usdPrice * 19.5);
+
+  if (isBoceto) {
+    return (
+      <div className="p-3 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#09111e] text-slate-900 dark:text-slate-100 border-2 border-dashed border-sky-500/60 dark:border-sky-400/50 font-mono text-xs sm:text-sm space-y-4 shadow-2xl relative overflow-hidden bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]">
+        {!hideControlsBar && (
+          <MexicaliControlsBar
+            lang={lang}
+            onLangChange={(next) => {
+              setLocalLang(next);
+              setBooked(false);
+            }}
+            cinematic={cinematic}
+            onToggleCinematic={() => setLocalCinematic((prev) => !prev)}
+          />
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-500/30 text-[10px] text-sky-700 dark:text-sky-400">
+          <div className="flex items-center gap-1.5 font-bold">
+            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+            <span>[BOCETO ARQUITECTÓNICO WIREFRAME • MEXICALI DENTAL]</span>
+          </div>
+          <span className="text-slate-500 dark:text-slate-400">SPEC: GOOGLE_STITCH_V1 • {lang.toUpperCase()}</span>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-500/20">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950/80 border border-sky-500/40 flex items-center justify-center text-sky-700 dark:text-sky-400">
+              <Stethoscope className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-bold text-sky-800 dark:text-sky-300 text-xs sm:text-sm">
+                [HEADER: BAJASMILE_MEXICALI_BINACIONAL]
+              </h4>
+              <p className="text-[10px] text-slate-600 dark:text-slate-400">{t.borderBadge} • {t.zeroHiddenTitle}</p>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-sky-100 dark:bg-sky-950 px-2.5 py-1 rounded border border-sky-500/30">
+            ${selected.usdPrice} USD (-{savingsPct}%)
+          </span>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
+            /// COMPONENT: TRANSPARENT_TREATMENT_PICKER ({t.selectTitle})
+          </span>
+          {TREATMENTS.map((item) => {
+            const active = item.id === selectedId;
+            return (
+              <div
+                key={item.id}
+                onClick={() => {
+                  setSelectedId(item.id);
+                  setBooked(false);
+                }}
+                className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                  active
+                    ? 'bg-sky-500 text-white dark:text-slate-950 font-bold border-sky-500'
+                    : 'bg-white/80 dark:bg-sky-950/40 text-slate-800 dark:text-slate-300 border-dashed border-sky-500/30'
+                }`}
+              >
+                <span>{t.treatments[item.id]} • [{item.brand}]</span>
+                <span className="font-bold shrink-0">${item.usdPrice} USD</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-500/30">
+          <div className="text-[10px] text-slate-600 dark:text-slate-400">
+            ESTIMADO: ${selected.usdPrice} USD (~${mxnApprox.toLocaleString()} MXN) • {t.slots[slotIdx]}
+          </div>
+          <button
+            type="button"
+            onClick={() => setBooked(true)}
+            className="py-2 px-3 rounded bg-sky-500 hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>{booked ? '[CITA_WHATSAPP_ENVIADA ✓]' : '[CONFIRMAR_CITA_WHATSAPP]'}</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -64,7 +151,6 @@ export default function MexicaliDentalDemo({
           : 'bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-white/10'
       }`}
     >
-      {/* Cinematic Liquid Glass Ambient Orbs */}
       {cinematic && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-teal-400/25 dark:bg-teal-500/20 blur-3xl" />
@@ -86,7 +172,6 @@ export default function MexicaliDentalDemo({
           />
         )}
 
-        {/* Top Binational Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-teal-50/90 via-white/90 to-cyan-50/90 dark:from-teal-950/75 dark:via-slate-900/85 dark:to-cyan-950/75 border border-teal-500/25 dark:border-teal-400/30 backdrop-blur-xl">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -105,7 +190,6 @@ export default function MexicaliDentalDemo({
           </div>
         </div>
 
-        {/* Verified Credentials & Zero Hidden Fees */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3.5 rounded-xl bg-white/75 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 backdrop-blur-md flex items-start gap-2.5">
             <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
@@ -130,7 +214,6 @@ export default function MexicaliDentalDemo({
           </div>
         </div>
 
-        {/* Interactive Treatment + Savings Calculator */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
           <div className="lg:col-span-3 space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-300">
@@ -168,7 +251,6 @@ export default function MexicaliDentalDemo({
             </div>
           </div>
 
-          {/* Right: Itemized Quote & WhatsApp Booking */}
           <div className="lg:col-span-2 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/75 border border-teal-500/30 dark:border-teal-400/30 backdrop-blur-xl flex flex-col justify-between space-y-4">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">

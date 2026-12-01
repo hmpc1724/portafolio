@@ -168,9 +168,9 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🌵 DEMOS ESPECIALES: MEXICALI (PLAZA FRONTERA) */}
-      {project.slug === 'mexicali-dental-binacional' && <MexicaliDentalDemo />}
-      {project.slug === 'mexicali-taller-confianza' && <MexicaliTallerDemo />}
-      {project.slug === 'mexicali-b2b-industrial' && <MexicaliB2BDemo />}
+      {project.slug === 'mexicali-dental-binacional' && <MexicaliDentalDemo visualMode={visualMode} />}
+      {project.slug === 'mexicali-taller-confianza' && <MexicaliTallerDemo visualMode={visualMode} />}
+      {project.slug === 'mexicali-b2b-industrial' && <MexicaliB2BDemo visualMode={visualMode} />}
 
       {/* 🦐 DEMO ESPECIAL: MARISCOS & PARRILLA EL REY */}
       {project.slug === 'artisan-market' && (

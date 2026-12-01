@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BajaSmile Dental &amp; Implant — Mexicali Binacional (Demo Live)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background 0.35s ease, color 0.35s ease; }
+    html.dark body { background: #041316; color: #f1f5f9; }
+    html:not(.dark) body { background: #f8fafc; color: #0f172a; }
+    html.dark .demo-card { background: rgba(8, 36, 42, 0.84); border: 1px solid rgba(255, 255, 255, 0.12); }
+    html:not(.dark) .demo-card { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(15, 23, 42, 0.1); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06); }
+    html.dark .header-nav { background: rgba(6, 10, 20, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    html:not(.dark) .header-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
+    html.dark body.liquid-glass-mode { background: radial-gradient(circle at top right, #082f49 0%, #030712 55%, #0f172a 100%) !important; }
+    html:not(.dark) body.liquid-glass-mode { background: radial-gradient(circle at top right, #ccfbf1 0%, #f0f9ff 50%, #ffffff 100%) !important; }
+    html.dark body.liquid-glass-mode .demo-card {
+      background: rgba(12, 24, 48, 0.54) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      border-color: rgba(45, 212, 191, 0.45) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    }
+    html:not(.dark) body.liquid-glass-mode .demo-card {
+      background: rgba(255, 255, 255, 0.65) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      border-color: rgba(20, 184, 166, 0.45) !important;
+      box-shadow: 0 20px 45px rgba(20, 184, 166, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased liquid-glass-mode">
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full blur-[130px] opacity-25 bg-teal-400"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full blur-[130px] opacity-20 bg-cyan-400"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="header-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-950 font-black shadow-lg bg-gradient-to-br from-teal-400 to-cyan-400">
+          <span class="material-symbols-outlined text-xl">dentistry</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">BajaSmile Mexicali</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-700 dark:text-cyan-200 border border-teal-400/30">DEMO LIVE</span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#simulador" class="hover:text-teal-500 transition-colors" data-i18n="navQuote">Cotizador USD/MXN</a>
+        <a href="#catalogo" class="hover:text-teal-500 transition-colors" data-i18n="navServices">Tratamientos</a>
+        <a href="#ventajas" class="hover:text-teal-500 transition-colors" data-i18n="navWhy">Garantía</a>
+        <a href="#resenas" class="hover:text-teal-500 transition-colors" data-i18n="navReviews">Reseñas CA/AZ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <select id="lang-select" onchange="setLang(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white focus:outline-none">
+          <option value="es">🇲🇽 ES</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+        <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <button id="glass-toggle-btn" onclick="toggleLiquidGlass()" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-teal-500/15 border border-teal-400/40 text-teal-700 dark:text-cyan-200 font-bold text-xs transition-all">
+          💎 Cinematográfico
+        </button>
+        <button onclick="sendWhatsApp('header')" class="px-3.5 py-2 rounded-xl text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-teal-400 to-cyan-400">
+          <span class="material-symbols-outlined text-base">chat</span>
+          <span class="hidden sm:inline" data-i18n="ctaBook">Agendar Cita</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="space-y-16 pb-20">
+    <!-- 1. HERO FULL-BLEED CINEMATOGRÁFICO -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-xs font-extrabold tracking-wider uppercase text-teal-700 dark:text-teal-300">
+            <span class="w-2 h-2 rounded-full animate-ping bg-teal-400"></span>
+            <span data-i18n="heroBadge">A 5 MIN DE GARITA CALEXICO • JUSTO SIERRA, MEXICALI</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-[1.08] tracking-tight">
+            <span data-i18n="heroTitle1">Implantes y Diseño de Sonrisa con</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-400" data-i18n="heroTitle2">precios claros y cero costos ocultos</span>.
+          </h1>
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="heroDesc">
+            Atendemos pacientes de California, Arizona y Mexicali con especialistas UABC, tomografía 3D CBCT, implantes Straumann® y presupuesto por escrito antes de sentarte.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#simulador" class="px-6 py-3.5 rounded-2xl text-slate-950 font-black text-sm shadow-xl hover:scale-[1.02] transition-all flex items-center gap-2 bg-gradient-to-r from-teal-400 to-cyan-400">
+              <span class="material-symbols-outlined text-lg">calculate</span>
+              <span data-i18n="heroBtn1">Cotizar en USD/MXN Ahora</span>
+            </a>
+            <button onclick="sendWhatsApp('hero')" class="px-6 py-3.5 rounded-2xl bg-slate-900/5 dark:bg-white/5 hover:bg-slate-900/10 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-bold text-sm transition-all flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">chat</span>
+              <span data-i18n="heroBtn2">Enviar Radiografía por WhatsApp IA</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-4">
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">4.9 ★</div><div class="text-[11px] text-slate-500 dark:text-slate-400">340+ Reseñas CA/AZ</div></div>
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-lg sm:text-xl font-black text-teal-600 dark:text-teal-300">-68%</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Ahorro vs EE. UU.</div></div>
+            <div class="demo-card rounded-2xl p-3.5 text-center"><div class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">5 Años</div><div class="text-[11px] text-slate-500 dark:text-slate-400">Garantía Escrita</div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div class="demo-card rounded-3xl p-6 space-y-5 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300">Protocolo ADA + UABC</p>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">Clínica Digital Justo Sierra</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Shuttle Gratis Garita</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <span class="material-symbols-outlined text-teal-500 mb-1">verified_user</span>
+                <div class="font-bold text-slate-900 dark:text-white">Cero Costos Ocultos</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Plan impreso y firmado</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <span class="material-symbols-outlined text-cyan-500 mb-1">radiology</span>
+                <div class="font-bold text-slate-900 dark:text-white">Tomografía 3D CBCT</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Te llevas tu USB digital</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <span class="material-symbols-outlined text-amber-500 mb-1">smart_toy</span>
+                <div class="font-bold text-slate-900 dark:text-white">Agente IA 24/7</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Respuesta en 15 seg</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <span class="material-symbols-outlined text-emerald-500 mb-1">payments</span>
+                <div class="font-bold text-slate-900 dark:text-white">USD / MXN / Zelle</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Factura y reembolso PPO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIMULADOR EN VIVO -->
+    <section id="simulador" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-teal-600 dark:text-teal-300">TRANSPARENCIA TOTAL ANTES DE VIAJAR</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white" data-i18n="simTitle">Calculadora de Ahorro y Cita Instantánea</h2>
+      </div>
+      <div class="demo-card rounded-3xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-3" id="treatment-list"></div>
+        <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-100 dark:bg-slate-950/75 border border-teal-500/30 space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="simEstimate">Estimado Garantizado</span>
+            <span id="save-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-black">Ahorro 76%</span>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Promedio California/Arizona: <span id="us-price" class="line-through">$3,800 USD</span></div>
+            <div id="our-price" class="text-3xl font-black text-teal-600 dark:text-teal-300 mt-1">$890 USD</div>
+            <div id="mxn-price" class="text-xs text-slate-500 dark:text-slate-400">~$17,355 MXN • Incluye Tomografía 3D</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Turno / Horario (Incluye Sábados):</label>
+            <select id="slot-select" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-xs font-semibold">
+              <option>Mañana 9:30 AM (Transporte desde Garita Calexico)</option>
+              <option>Sábado 10:00 AM (Turno Fin de Semana)</option>
+              <option>Lunes 11:15 AM (Evaluación + Escáner 3D)</option>
+            </select>
+          </div>
+          <button onclick="sendWhatsApp('simulador')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white dark:text-slate-950 font-black text-sm shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">chat</span>
+            <span data-i18n="simBtn">Bloquear Precio y Agendar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESEÑAS REALES CA/AZ -->
+    <section id="resenas" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-500">EXPERIENCIAS VERIFICADAS</span>
+        <h2 class="text-3xl font-black text-slate-900 dark:text-white">Por qué pacientes de El Centro, San Diego y Yuma nos eligen</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="demo-card rounded-2xl p-6 space-y-3">
+          <div class="text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">"Me enviaron el presupuesto exacto por WhatsApp antes de cruzar de Calexico. Zero costos sorpresa y me entregaron mi tomografía 3D en USB."</p>
+          <div class="text-xs font-bold text-slate-900 dark:text-white">Michael R. — San Diego, CA</div>
+        </div>
+        <div class="demo-card rounded-2xl p-6 space-y-3">
+          <div class="text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">"Dos implantes Straumann me costaron 70% menos que en Yuma. Todo el equipo habla inglés fluido y atienden incluso en sábado."</p>
+          <div class="text-xs font-bold text-slate-900 dark:text-white">Sarah T. — Yuma, AZ</div>
+        </div>
+        <div class="demo-card rounded-2xl p-6 space-y-3">
+          <div class="text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">"La garantía por escrito y la limpieza del consultorio en Justo Sierra superan a muchas clínicas de Estados Unidos."</p>
+          <div class="text-xs font-bold text-slate-900 dark:text-white">Carlos M. — El Centro, CA</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-white/10 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    Demo Live creado por <strong>HP Digital &amp; AI Agency</strong> • Plaza Mexicali 2027 • Multi-idioma + Light/Dark + Liquid Glass Cinematográfico
+  </footer>
+
+  <script>
+    const treatments = [
+      { id: 'implant', name: 'Implante Dental Titanio Straumann® + Corona', usd: 890, us: 3800, desc: 'Garantía escrita 5 años • Incluye Tomografía 3D' },
+      { id: 'crown', name: 'Corona de Zirconia Monolítica CAD/CAM', usd: 380, us: 1450, desc: 'Diseño digital 3D • Entrega en 48 hrs' },
+      { id: 'root', name: 'Endodoncia con Microscopio + Resina', usd: 260, us: 1150, desc: 'Sin dolor • Protocolo ADA' },
+      { id: 'clean', name: 'Limpieza Ultrasónica + Rayos X Digitales', usd: 65, us: 280, desc: '45 min • Entrega digital incluida' }
+    ];
+    let selected = treatments[0];
+    const i18n = {
+      es: { heroBadge: 'A 5 MIN DE GARITA CALEXICO • JUSTO SIERRA, MEXICALI', heroTitle1: 'Implantes y Diseño de Sonrisa con', heroTitle2: 'precios claros y cero costos ocultos', heroBtn1: 'Cotizar en USD/MXN Ahora', heroBtn2: 'Enviar Radiografía por WhatsApp IA', simTitle: 'Calculadora de Ahorro y Cita Instantánea', simBtn: 'Bloquear Precio y Agendar por WhatsApp', ctaBook: 'Agendar Cita' },
+      en: { heroBadge: '5 MIN FROM CALEXICO BORDER • JUSTO SIERRA, MEXICALI', heroTitle1: 'Dental Implants & Smile Design with', heroTitle2: 'transparent pricing & zero hidden fees', heroBtn1: 'Get USD/MXN Quote Now', heroBtn2: 'Send X-Rays via WhatsApp AI', simTitle: 'Savings Calculator & Instant Booking', simBtn: 'Lock Price & Book on WhatsApp', ctaBook: 'Book Now' },
+      zh: { heroBadge: '距卡莱克西科口岸 5 分钟 • 墨西卡利', heroTitle1: '种植牙与微笑设计，', heroTitle2: '价格透明，零隐形消费', heroBtn1: '立即查看美元/比索报价', heroBtn2: '通过 WhatsApp AI 发送 X 光片', simTitle: '省钱计算器与即时预约', simBtn: '锁定报价并 WhatsApp 预约', ctaBook: '立即预约' },
+      fr: { heroBadge: 'À 5 MIN DE CALEXICO • JUSTO SIERRA, MEXICALI', heroTitle1: 'Implants Dentaires & Sourire avec', heroTitle2: 'tarifs transparents sans frais cachés', heroBtn1: 'Devis USD/MXN Immédiat', heroBtn2: 'Envoyer Radio sur WhatsApp IA', simTitle: 'Calculateur d’Économies & RDV', simBtn: 'Bloquer le Tarif sur WhatsApp', ctaBook: 'Prendre RDV' },
+      de: { heroBadge: '5 MIN. ZUR GRENZE CALEXICO • MEXICALI', heroTitle1: 'Zahnimplantate & Ästhetik mit', heroTitle2: 'klaren Preisen ohne versteckte Kosten', heroBtn1: 'Jetzt USD/MXN berechnen', heroBtn2: 'Röntgenbild per WhatsApp KI senden', simTitle: 'Ersparnis-Rechner & Soforttermin', simBtn: 'Preis sichern & WhatsApp buchen', ctaBook: 'Termin' },
+      ja: { heroBadge: 'カレクシコ国境から5分 • メヒカリ', heroTitle1: 'インプラント＆審美歯科、', heroTitle2: '追加料金なしの明朗会計', heroBtn1: 'USD/MXN 即時見積もり', heroBtn2: 'WhatsApp AI でレントゲン送信', simTitle: '節約計算＆即時予約', simBtn: '価格を確定して WhatsApp 予約', ctaBook: '予約する' }
+    };
+
+    function renderTreatments() {
+      const container = document.getElementById('treatment-list');
+      container.innerHTML = treatments.map(t => `
+        <button onclick="selectTreatment('${t.id}')" class="w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 ${selected.id === t.id ? 'bg-teal-500/15 border-teal-400 shadow-lg' : 'bg-slate-50 dark:bg-white/5 border-slate-200 dark:border-white/10 hover:border-teal-400/50'}">
+          <div>
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white">${t.name}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${t.desc}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-black text-teal-600 dark:text-teal-300">$${t.usd} USD</div>
+            <div class="text-[11px] text-slate-400 line-through">$${t.us} US</div>
+          </div>
+        </button>
+      `).join('');
+    }
+    function selectTreatment(id) {
+      selected = treatments.find(t => t.id === id) || treatments[0];
+      const pct = Math.round(((selected.us - selected.usd) / selected.us) * 100);
+      document.getElementById('save-badge').textContent = `Ahorro ${pct}%`;
+      document.getElementById('us-price').textContent = `$${selected.us.toLocaleString()} USD`;
+      document.getElementById('our-price').textContent = `$${selected.usd.toLocaleString()} USD`;
+      document.getElementById('mxn-price').textContent = `~$${Math.round(selected.usd * 19.5).toLocaleString()} MXN • Incluye Tomografía 3D`;
+      renderTreatments();
+    }
+    function setLang(lang) {
+      const dict = i18n[lang] || i18n.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleLiquidGlass() {
+      const on = document.body.classList.toggle('liquid-glass-mode');
+      document.getElementById('glass-toggle-btn').textContent = on ? '💎 Cinematográfico' : '📐 Estándar';
+    }
+    function sendWhatsApp(source) {
+      const slot = document.getElementById('slot-select')?.value || '';
+      const msg = `Hola BajaSmile Mexicali (${source})! Quiero cotización por escrito para "${selected.name}" ($${selected.usd} USD). Horario: ${slot}`;
+      window.open(`https://wa.me/526861234567?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    renderTreatments();
+  </script>
+</body>
+</html>

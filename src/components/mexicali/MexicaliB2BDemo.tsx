@@ -35,12 +35,14 @@ const PARKS = [
 ];
 
 interface MexicaliB2BDemoProps {
+  visualMode?: 'boceto' | 'liquid-glass';
   externalLang?: LangCode;
   externalCinematic?: boolean;
   hideControlsBar?: boolean;
 }
 
 export default function MexicaliB2BDemo({
+  visualMode = 'boceto',
   externalLang,
   externalCinematic,
   hideControlsBar = false,
@@ -55,9 +57,96 @@ export default function MexicaliB2BDemo({
   const lang = externalLang ?? localLang;
   const cinematic = externalCinematic ?? localCinematic;
   const t = B2B_I18N[lang];
+  const isBoceto = visualMode === 'boceto';
 
   const item = CATALOG.find((c) => c.sku === selectedSku) ?? CATALOG[0];
   const estimatedUsd = Math.round(item.unitPriceUsd * qty);
+
+  if (isBoceto) {
+    return (
+      <div className="p-3 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#09111e] text-slate-900 dark:text-slate-100 border-2 border-dashed border-sky-500/60 dark:border-sky-400/50 font-mono text-xs sm:text-sm space-y-4 shadow-2xl relative overflow-hidden bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]">
+        {!hideControlsBar && (
+          <MexicaliControlsBar
+            lang={lang}
+            onLangChange={(next) => {
+              setLocalLang(next);
+              setRfqSent(false);
+            }}
+            cinematic={cinematic}
+            onToggleCinematic={() => setLocalCinematic((prev) => !prev)}
+          />
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-500/30 text-[10px] text-sky-700 dark:text-sky-400">
+          <div className="flex items-center gap-1.5 font-bold">
+            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+            <span>[BOCETO ARQUITECTÓNICO WIREFRAME • B2B IMMEX MEXICALI]</span>
+          </div>
+          <span className="text-slate-500 dark:text-slate-400">SPEC: GOOGLE_STITCH_V1 • {lang.toUpperCase()}</span>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-500/20">
+          <div className="flex items-center gap-2">
+            <Factory className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+            <div>
+              <h4 className="font-bold text-sky-800 dark:text-sky-300 text-xs sm:text-sm">
+                [HEADER: BAJAPAC_MRO_IMMEX_PORTAL]
+              </h4>
+              <p className="text-[10px] text-slate-600 dark:text-slate-400">
+                ISO 9001:2015 • CTPAT • CFDI 4.0 • {park}
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-sky-100 dark:bg-sky-950 px-2.5 py-1 rounded border border-sky-500/30">
+            FOB: ${estimatedUsd.toLocaleString()} USD
+          </span>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
+            /// COMPONENT: TECHNICAL_SKU_SELECTOR ({t.catalogTitle})
+          </span>
+          {CATALOG.map((prod) => {
+            const active = prod.sku === selectedSku;
+            return (
+              <div
+                key={prod.sku}
+                onClick={() => {
+                  setSelectedSku(prod.sku);
+                  setQty(prod.moq * 2);
+                  setRfqSent(false);
+                }}
+                className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                  active
+                    ? 'bg-sky-500 text-white dark:text-slate-950 font-bold border-sky-500'
+                    : 'bg-white/80 dark:bg-sky-950/40 text-slate-800 dark:text-slate-300 border-dashed border-sky-500/30'
+                }`}
+              >
+                <span>
+                  [{prod.sku}] {t.products[prod.sku]}
+                </span>
+                <span className="font-bold shrink-0">${prod.unitPriceUsd.toFixed(2)} USD</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-500/30">
+          <div className="text-[11px] text-slate-600 dark:text-slate-400">
+            {item.sku} × {qty.toLocaleString()} u. • {park}
+          </div>
+          <button
+            type="button"
+            onClick={() => setRfqSent(true)}
+            className="py-2 px-3 rounded bg-sky-500 hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+            <span>{rfqSent ? '[RFQ_DISPATCHED ✓]' : '[GENERATE_RFQ_SPEC_SHEET]'}</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -88,7 +177,6 @@ export default function MexicaliB2BDemo({
           />
         )}
 
-        {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-white/90 to-cyan-50/90 dark:from-slate-950 dark:via-indigo-950/75 dark:to-slate-900 border border-indigo-500/25 dark:border-indigo-400/30 backdrop-blur-xl">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -108,7 +196,6 @@ export default function MexicaliB2BDemo({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          {/* Left: Technical Catalog */}
           <div className="lg:col-span-3 space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
               {t.catalogTitle}
@@ -156,7 +243,6 @@ export default function MexicaliB2BDemo({
             </div>
           </div>
 
-          {/* Right: Interactive RFQ Builder */}
           <div className="lg:col-span-2 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/75 border border-indigo-500/30 dark:border-indigo-400/30 backdrop-blur-xl flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
