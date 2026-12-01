@@ -15,6 +15,8 @@ import {
 import MexicaliDentalDemo from './MexicaliDentalDemo';
 import MexicaliTallerDemo from './MexicaliTallerDemo';
 import MexicaliB2BDemo from './MexicaliB2BDemo';
+import MexicaliControlsBar from './MexicaliControlsBar';
+import { LangCode } from './mexicaliI18n';
 
 type TabKey = 'dental' | 'taller' | 'b2b';
 
@@ -30,12 +32,12 @@ const TABS: {
 }[] = [
   {
     key: 'dental',
-    label: '1. Turismo Médico (ES/EN)',
+    label: '1. Turismo Médico (Multi-Idioma)',
     sublabel: 'Dentistas & Clínicas • Garita / Justo Sierra',
     slug: 'mexicali-dental-binacional',
     ticket: '$18,000 – $28,000 MXN',
     recurring: '+ $1,890 MXN/mes (Agente IA 24/7)',
-    painSolved: 'Elimina quejas de costos ocultos, sitios viejos y lentitud al cotizar por WhatsApp desde CA/AZ.',
+    painSolved: 'Elimina quejas de costos ocultos, sitios viejos y lentitud al cotizar por WhatsApp en cualquier idioma.',
     icon: Stethoscope,
   },
   {
@@ -55,17 +57,27 @@ const TABS: {
     slug: 'mexicali-b2b-industrial',
     ticket: '$22,000 – $45,000 MXN',
     recurring: '+ Apps a la medida $50,000+ MXN',
-    painSolved: 'Portal bilingüe ES/EN con certificaciones ISO/CTPAT visibles y cotizador RFQ por parque industrial.',
+    painSolved: 'Portal multi-idioma (ES/EN/ZH/FR/DE/JA) con certificaciones ISO/CTPAT y cotizador RFQ.',
     icon: Factory,
   },
 ];
 
 export default function MexicaliHubClient() {
   const [activeTab, setActiveTab] = useState<TabKey>('dental');
+  const [lang, setLang] = useState<LangCode>('es');
+  const [cinematic, setCinematic] = useState<boolean>(true);
   const current = TABS.find((t) => t.key === activeTab) ?? TABS[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
+      {/* Global Controls: Multi-language + Light/Dark + Liquid Glass Cinematográfico */}
+      <MexicaliControlsBar
+        lang={lang}
+        onLangChange={setLang}
+        cinematic={cinematic}
+        onToggleCinematic={() => setCinematic((prev) => !prev)}
+      />
+
       {/* Niche Selector Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {TABS.map((tab) => {
@@ -78,26 +90,26 @@ export default function MexicaliHubClient() {
               onClick={() => setActiveTab(tab.key)}
               className={`text-left p-5 rounded-2xl border transition-all cursor-pointer ${
                 active
-                  ? 'glass-panel-elevated border-cyan-400/60 shadow-[0_0_30px_rgba(6,182,212,0.2)]'
-                  : 'glass-panel border-white/10 hover:border-white/25'
+                  ? 'glass-panel-elevated border-cyan-500/60 dark:border-cyan-400/60 shadow-[0_0_30px_rgba(6,182,212,0.2)]'
+                  : 'glass-panel border-slate-200 dark:border-white/10 hover:border-cyan-400/40'
               }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`p-2 rounded-xl ${
-                      active ? 'bg-cyan-500/20 text-cyan-300' : 'bg-white/5 text-slate-400'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    {tab.label}
-                  </span>
-                </div>
+              <div className="flex items-center gap-2 mb-2">
+                <span
+                  className={`p-2 rounded-xl ${
+                    active
+                      ? 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-300'
+                      : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+                <span className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  {tab.label}
+                </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{tab.sublabel}</p>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/50 dark:border-white/10">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">{tab.sublabel}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/10">
                 <span className="text-xs font-black text-emerald-600 dark:text-emerald-300">
                   {tab.ticket}
                 </span>
@@ -110,49 +122,54 @@ export default function MexicaliHubClient() {
         })}
       </div>
 
-      {/* Active Demo Container */}
-      <div className="glass-panel-elevated p-5 sm:p-7 rounded-3xl border border-cyan-400/35 bg-slate-950/90 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              Solución a área de oportunidad detectada en reseñas de Mexicali
-            </span>
-            <p className="text-xs sm:text-sm text-slate-300">{current.painSolved}</p>
-          </div>
-          <Link
-            href={`/proyecto/${current.slug}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition-all shrink-0"
-          >
-            Ficha Completa
-            <ExternalLink className="w-3.5 h-3.5" />
-          </Link>
+      {/* Pain Solved Banner + Link */}
+      <div className="glass-panel p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-300">
+            <Sparkles className="w-3.5 h-3.5" />
+            Solución a área de oportunidad detectada en reseñas de Mexicali
+          </span>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">{current.painSolved}</p>
         </div>
-
-        {activeTab === 'dental' && <MexicaliDentalDemo />}
-        {activeTab === 'taller' && <MexicaliTallerDemo />}
-        {activeTab === 'b2b' && <MexicaliB2BDemo />}
+        <Link
+          href={`/proyecto/${current.slug}`}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white/10 hover:brightness-110 text-xs font-bold text-white transition-all shrink-0"
+        >
+          Ficha Completa
+          <ExternalLink className="w-3.5 h-3.5" />
+        </Link>
       </div>
+
+      {/* Active Demo */}
+      {activeTab === 'dental' && (
+        <MexicaliDentalDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+      )}
+      {activeTab === 'taller' && (
+        <MexicaliTallerDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+      )}
+      {activeTab === 'b2b' && (
+        <MexicaliB2BDemo externalLang={lang} externalCinematic={cinematic} hideControlsBar />
+      )}
 
       {/* Mexicali Commercial Summary */}
       <div className="glass-panel p-6 rounded-2xl border border-emerald-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-500 dark:text-emerald-300 flex items-center gap-1.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4" />
             Estrategia Plaza Mexicali • Meta Marzo 2027
           </p>
           <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">
             Flujo en vivo: <span className="font-bold">Google Stitch → Demo Funcional → 50% Anticipo en Antigravity</span>.
           </p>
-          <div className="flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400 pt-1">
+          <div className="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400 pt-1">
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Bilingüe ES/EN listo
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Modo Claro / Oscuro + Cinematográfico
             </span>
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Agente IA WhatsApp 24/7
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Multi-idioma (ES, EN, 中文, FR, DE, JA)
             </span>
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Pólizas desde $890 MXN/mes
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Pólizas desde $890 MXN/mes
             </span>
           </div>
         </div>
