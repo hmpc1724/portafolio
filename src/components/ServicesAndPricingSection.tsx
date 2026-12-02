@@ -170,11 +170,14 @@ export default function ServicesAndPricingSection() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Separación Transparente: Desarrollo • Mantenimiento • Publicidad
+              Separación Clara: Desarrollo • Mantenimiento • Publicidad
             </span>
             <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Renovación Anual, Pólizas Mensuales e Iguala de Campañas
+              Renovación Anual, Pólizas de Crecimiento y Tráfico Digital
             </h3>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Elige si prefieres únicamente renovar tu hosting/dominio cada año o contar con nuestro equipo mes a mes para actualizar promos, posicionar en Google Maps y operar tu IA.
+            </p>
           </div>
         </div>
 
@@ -233,7 +236,7 @@ export default function ServicesAndPricingSection() {
             </p>
           </div>
           <span className="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/5 dark:bg-white/10 border border-slate-300/60 dark:border-white/15 font-mono text-[11px] text-sky-700 dark:text-cyan-200 font-bold text-center">
-            Sin plazos forzosos
+            Cancela con 10 días de aviso
           </span>
         </div>
 
