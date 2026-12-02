@@ -281,9 +281,22 @@ export default function PublicStorefront({
 
   return (
     <div className="space-y-14 pb-16">
-      {/* HERO LIQUID GLASS */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-br from-teal-600/90 via-sky-700/90 to-slate-900/95 p-6 text-white shadow-2xl backdrop-blur-xl sm:p-10">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+      {/* HERO LIQUID GLASS CON VIDEOCLIP */}
+      <section className="relative overflow-hidden rounded-3xl border border-white/40 bg-slate-900 p-6 text-white shadow-2xl backdrop-blur-xl sm:p-10">
+        <video
+          src="/videos/animalia-hero.mp4"
+          poster="/images/animalia-hero.jpg"
+          width={1280}
+          height={720}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-teal-900/80 via-sky-900/75 to-slate-950/90" />
+
+        <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-7">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
               <PawPrint className="h-4 w-4 text-amber-300" />
@@ -323,9 +336,23 @@ export default function PublicStorefront({
             </div>
           </div>
 
-          {/* Tarjeta rápida de estado */}
-          <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-lg lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-white/15 pb-3">
+          {/* Tarjeta rápida con Videoclip y estado */}
+          <div className="space-y-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-lg lg:col-span-5">
+            <div className="overflow-hidden rounded-xl border border-white/20 bg-slate-950">
+              <video
+                src="/videos/animalia-hero.mp4"
+                poster="/images/animalia-hero.jpg"
+                width={640}
+                height={360}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                className="aspect-video w-full object-cover"
+              />
+            </div>
+            <div className="flex items-center justify-between border-b border-white/15 pb-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-sky-200">
                 Estado del Sistema en Vivo
               </span>
@@ -334,7 +361,7 @@ export default function PublicStorefront({
                 Agente IA Activo
               </span>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-left">
+            <div className="grid grid-cols-2 gap-3 text-left">
               <div className="rounded-xl bg-white/10 p-3">
                 <p className="text-xs text-sky-200">Productos Activos</p>
                 <p className="mt-1 text-2xl font-extrabold">{activeProducts.length}</p>
@@ -347,7 +374,7 @@ export default function PublicStorefront({
             <button
               type="button"
               onClick={onSwitchToAdmin}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 shadow transition hover:bg-sky-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 shadow transition hover:bg-sky-50"
             >
               <Sparkles className="h-4 w-4 text-teal-600" />
               Probar Modo Administrador (Ver cambios en vivo)
