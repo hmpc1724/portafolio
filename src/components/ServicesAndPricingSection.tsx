@@ -76,8 +76,8 @@ export default function ServicesAndPricingSection() {
               } ${isSelected ? 'ring-2 ring-indigo-500' : ''}`}
             >
               {pkg.highlighted && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md">
-                  Más Elegido por Negocios
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md whitespace-nowrap">
+                  Más Elegido por Negocios en Sonora
                 </span>
               )}
 
@@ -107,6 +107,12 @@ export default function ServicesAndPricingSection() {
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Inicia con 50% de anticipo: {formatMxn(pkg.depositMxn)} MXN
                 </div>
+
+                {pkg.continuityNote && (
+                  <div className="mt-2 px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/[0.05] border border-slate-300/60 dark:border-white/10 text-[10px] text-sky-700 dark:text-cyan-200 font-medium">
+                    {pkg.continuityNote}
+                  </div>
+                )}
 
                 <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {pkg.description}
@@ -202,9 +208,33 @@ export default function ServicesAndPricingSection() {
                 <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   {plan.description}
                 </p>
+                <ul className="mt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                  {plan.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}
+        </div>
+
+        {/* Beneficio de Arranque + Reglas Claras */}
+        <div className="mt-6 rounded-2xl p-4 sm:p-5 bg-emerald-500/10 border border-emerald-500/25 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div className="space-y-1">
+            <div className="font-extrabold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider text-[11px]">
+              Beneficio de Arranque (Día 1) + Reglas Claras de Alcance
+            </div>
+            <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+              Activa tu póliza mensual desde el arranque y obtén{' '}
+              <strong>entrega prioritaria + 1.er mes de optimización SEO/IA bonificado</strong>. Sin plazos forzosos: ajustes menores en 24–48 h hábiles; nuevas vistas, rediseños o integraciones externas se cotizan aparte.
+            </p>
+          </div>
+          <span className="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/5 dark:bg-white/10 border border-slate-300/60 dark:border-white/15 font-mono text-[11px] text-sky-700 dark:text-cyan-200 font-bold text-center">
+            Sin plazos forzosos
+          </span>
         </div>
 
         {/* Summary Bar */}

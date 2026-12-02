@@ -765,58 +765,61 @@ export const OFFICIAL_AGENCY_PACKAGES = [
   {
     id: 'esencial',
     name: 'Plan Esencial',
-    subtitle: 'Landing Page de Alta Conversión (Liquid Glass)',
+    subtitle: 'Landing Page Liquid Glass de Alta Conversión',
     priceMxn: 4900,
     depositMxn: 2450,
-    deliveryTime: '3 a 5 días',
+    deliveryTime: '3 a 4 días',
     highlighted: false,
+    continuityNote: 'Continuidad: Renovación $1,950/año (2.º año) o Póliza $890/mes',
     description:
-      'Ideal para profesionistas y comercios locales que desean una presencia profesional inmediata y captación directa por WhatsApp.',
+      'Presencia web moderna con estética Liquid Glass, ultra-rápida en celular y enfocada en generar mensajes directos a WhatsApp.',
     features: [
-      'Landing Page de una sola página (One-Page) con hasta 4 secciones clave',
-      'Diseño exclusivo con estética Liquid Glass adaptado a los colores de tu marca',
-      'Botón flotante y enlaces directos a WhatsApp con mensajes prellenados',
-      '1.er año de Hosting de alta velocidad y Dominio .com incluido gratis',
-      'Optimización móvil al 100% (Mobile-First) y carga ultra rápida en 4G/5G',
-      'Certificado de seguridad SSL incluido y formulario de contacto activo'
+      'Diseño Liquid Glass Mobile-First (4 secciones de alto impacto)',
+      '1.er año de Hosting Cloud (Vercel/Cloudflare) + Dominio .com incluido',
+      'Botón flotante inteligente de WhatsApp con mensaje prellenado',
+      'Catálogo visual de servicios principales y galería optimizada',
+      'Mapa interactivo de ubicación y horarios de atención',
+      'Certificado de seguridad SSL HTTPS y carga en < 1.2 segundos'
     ]
   },
   {
     id: 'profesional',
     name: 'Plan Profesional',
-    subtitle: 'Sitio Web Completo (6 Vistas) + Agenda / Catálogo',
+    subtitle: 'Web Comercial Completa + Agenda Online + SEO Local',
     priceMxn: 8900,
     depositMxn: 4450,
     deliveryTime: '5 a 7 días',
     highlighted: true,
+    continuityNote: 'Continuidad natural: Póliza Crecimiento + SEO Maps ($890/mes)',
     description:
-      'Nuestra solución más demandada: presencia integral con catálogo de productos o servicios, sistema de agendamiento y posicionamiento local.',
+      'Solución integral para negocios que buscan liderar en su ciudad, recibir citas/pedidos en línea y aparecer primero en Google Maps.',
     features: [
-      'Sitio Web Completo de hasta 6 vistas (Inicio, Servicios, Nosotros, Catálogo, Blog/Galería, Contacto)',
-      'Catálogo interactivo con filtrado por categorías o agenda online de citas',
-      'Optimización de SEO Local para aparecer en Google Maps y búsquedas de tu zona',
-      '1.er año de Hosting y Dominio incluido gratis',
-      'Integración con analítica web y pixel de seguimiento para medir visitantes',
-      'Diseño Liquid Glass inmersivo con microanimaciones y soporte para modo oscuro'
+      'Todo lo incluido en el Paquete Esencial (+ 1.er año Hosting y Dominio gratis)',
+      'Arquitectura completa de hasta 6 secciones/vistas en React / Next.js + Tailwind',
+      'Sistema interactivo de agenda de citas, cotizador o pedidos por WhatsApp',
+      'Optimización SEO Local para posicionamiento en Google Maps (Sonora)',
+      'Respuestas rápidas automatizadas para preguntas frecuentes de clientes',
+      'Panel de métricas de clics a WhatsApp, llamadas y visitas móviles'
     ]
   },
   {
     id: 'escalable',
-    name: 'Plan Escalable + IA',
-    subtitle: 'Ecosistema Web + Agente IA 24/7 (Gemini) + Panel Admin',
+    name: 'Plan Escalable',
+    subtitle: 'Ecosistema Web + Agente IA 24/7 + Panel Administrable',
     priceMxn: 14900,
     depositMxn: 7450,
     deliveryTime: '7 a 10 días',
     highlighted: false,
+    continuityNote: 'Operación IA: Póliza Business ($1,890/mes) • 1.er mes incluido',
     description:
-      'Plataforma digital autónoma con Inteligencia Artificial integrada (Google AI Studio) que atiende, cotiza y califica clientes 24/7.',
+      'Plataforma digital autónoma con Inteligencia Artificial integrada (Google Gemini) para calificar prospectos, cotizar y agendar 24/7.',
     features: [
-      'Todo lo incluido en el Plan Profesional (+ 1.er año Hosting y Dominio gratis)',
+      'Todo lo incluido en el Paquete Profesional (+ 1.er año Hosting y Dominio gratis)',
       'Asistente de Inteligencia Artificial (Gemini) entrenado con tus precios y servicios',
-      'Panel autoadministrable en la nube para actualizar catálogo y promociones',
-      'Control multi-sucursal o gestión avanzada de citas/clientes (CRM ligero)',
-      'Automatización de confirmaciones y recordatorios por WhatsApp/Email',
-      'Capacitación en video para tu equipo y 60 días de soporte prioritario directo'
+      'Panel autoadministrable (Base de datos en la nube) para editar catálogo y promos',
+      'Sistema multi-sucursal o control de citas/pedidos con exportación de reportes',
+      'Automatización de confirmaciones y seguimiento de clientes por WhatsApp/Email',
+      'Capacitación grabada para tu equipo y 60 días de soporte prioritario directo'
     ]
   }
 ] as const;
@@ -828,15 +831,31 @@ export const OFFICIAL_RECURRING_PLANS = [
     priceMxn: 1950,
     period: 'año (desde 2.º año)',
     badge: '1.er Año Gratis',
-    description: 'Mantén tu sitio web, dominio .com, certificado SSL y copias de seguridad activas sin cobros mensuales forzosos.'
+    highlighted: false,
+    description:
+      'Primer año GRATIS incluido en Esencial y Profesional. Desde el 2.º año mantén tu web informativa activa sin rentas mensuales.',
+    features: [
+      'Renovación anual de tu dominio oficial (.com / .com.mx)',
+      'Alojamiento Cloud de ultra velocidad (99.9% uptime)',
+      'Certificado SSL de seguridad y copias de seguridad automáticas',
+      'Sin rentas mensuales forzadas para sitios informativos'
+    ]
   },
   {
     id: 'crecimiento_seo',
     name: 'Póliza Crecimiento + SEO Maps',
     priceMxn: 890,
     period: 'mes',
-    badge: 'Más Popular',
-    description: '2 actualizaciones mensuales de promociones/precios + optimización continua de tu perfil en Google Maps + reporte de prospectos.'
+    badge: 'Recomendado',
+    highlighted: true,
+    description:
+      'Continuidad natural del Plan Profesional: actualiza promociones cada mes y sube posiciones en Google Maps.',
+    features: [
+      'Hasta 2 ajustes menores/mes (precios, textos, fotos o promos)',
+      'Optimización mensual de tu Perfil de Negocio en Google Maps',
+      'Monitoreo de velocidad, seguridad y soporte técnico prioritario',
+      'Reporte mensual de visitas y clics a WhatsApp (rediseños aparte)'
+    ]
   },
   {
     id: 'business_ia',
@@ -844,14 +863,30 @@ export const OFFICIAL_RECURRING_PLANS = [
     priceMxn: 1890,
     period: 'mes',
     badge: 'IA Activa',
-    description: 'Todo lo anterior + consumo y entrenamiento continuo de tu Agente IA (Google Gemini) + hasta 4 mejoras evolutivas al mes.'
+    highlighted: false,
+    description:
+      'Continuidad operativa del Plan Escalable + IA para sostener el consumo en la nube y evolución del asistente.',
+    features: [
+      'Todo lo incluido en la Póliza Crecimiento + SEO Maps',
+      'Consumo y operación de Agente IA Gemini (hasta 3,000 chats/mes)',
+      '1 actualización mensual de catálogo/FAQ + hasta 4 ajustes menores',
+      'Soporte urgente por WhatsApp (nuevos flujos/APIs se cotizan aparte)'
+    ]
   },
   {
     id: 'ads_iguala',
-    name: 'Iguala Tráfico (Meta / Google Ads)',
+    name: 'Iguala de Tráfico (Meta / Google Ads)',
     priceMxn: 3500,
     period: 'mes',
     badge: 'Captación Local',
-    description: 'Creación de anuncios, segmentación en tu ciudad y optimización continua de campañas (pauta publicitaria pagada directo a Meta/Google).'
+    highlighted: false,
+    description:
+      'Gestión profesional de campañas locales en Facebook, Instagram y Google para atraer clientes todos los días.',
+    features: [
+      'Diseño de anuncios persuasivos y segmentación local en Sonora',
+      'Configuración y optimización semanal en Meta / Google Ads',
+      'Embudo conectado directo a tu Landing Page y WhatsApp',
+      'Pauta directa a Meta/Google (mín. sugerido $3,000/mes; si pausas, optimizamos embudo)'
+    ]
   }
 ] as const;
