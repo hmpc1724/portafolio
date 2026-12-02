@@ -55,7 +55,9 @@ export interface ClientPet {
   ownerName: string;
   phone: string;
   email: string;
+  ownerPhoto?: string;
   petName: string;
+  petPhoto?: string;
   species: 'Perro' | 'Gato';
   breed: string;
   age: string;

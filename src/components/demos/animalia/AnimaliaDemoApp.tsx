@@ -19,11 +19,12 @@ import {
   ClientPet,
   FinanceEntry,
   InvoiceRecord,
+  MembershipPlan,
   MembershipTierId,
   Product,
 } from './types';
 
-const STORAGE_KEY = 'animalia_demo_state_v3';
+const STORAGE_KEY = 'animalia_demo_state_v4';
 
 interface StoredState {
   products: Product[];
@@ -31,6 +32,7 @@ interface StoredState {
   appointments: Appointment[];
   finances: FinanceEntry[];
   invoices: InvoiceRecord[];
+  memberships: MembershipPlan[];
 }
 
 export default function AnimaliaDemoApp() {
@@ -41,6 +43,7 @@ export default function AnimaliaDemoApp() {
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [finances, setFinances] = useState<FinanceEntry[]>(INITIAL_FINANCES);
   const [invoices, setInvoices] = useState<InvoiceRecord[]>(INITIAL_INVOICES);
+  const [memberships, setMemberships] = useState<MembershipPlan[]>(MEMBERSHIP_PLANS);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -53,6 +56,7 @@ export default function AnimaliaDemoApp() {
         if (parsed.appointments?.length) setAppointments(parsed.appointments);
         if (parsed.finances?.length) setFinances(parsed.finances);
         if (parsed.invoices?.length) setInvoices(parsed.invoices);
+        if (parsed.memberships?.length) setMemberships(parsed.memberships);
       }
     } catch {
       // Ignora estado corrupto y usa los datos iniciales
@@ -64,12 +68,19 @@ export default function AnimaliaDemoApp() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const payload: StoredState = { products, clients, appointments, finances, invoices };
+      const payload: StoredState = {
+        products,
+        clients,
+        appointments,
+        finances,
+        invoices,
+        memberships,
+      };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Si el usuario sube una imagen muy grande para localStorage, mantenemos el estado en memoria
     }
-  }, [hydrated, products, clients, appointments, finances, invoices]);
+  }, [hydrated, products, clients, appointments, finances, invoices, memberships]);
 
   const handleBookFromAI = (apt: Omit<Appointment, 'id' | 'status' | 'bookedByAI'>) => {
     const newApt: Appointment = {
@@ -114,6 +125,7 @@ export default function AnimaliaDemoApp() {
     setAppointments(INITIAL_APPOINTMENTS);
     setFinances(INITIAL_FINANCES);
     setInvoices(INITIAL_INVOICES);
+    setMemberships(MEMBERSHIP_PLANS);
     localStorage.removeItem(STORAGE_KEY);
   };
 
@@ -231,11 +243,11 @@ export default function AnimaliaDemoApp() {
       {mode === 'public' ? (
         <PublicStorefront
           products={products}
-          memberships={MEMBERSHIP_PLANS}
+          memberships={memberships}
           appointments={appointments}
           onBookAppointment={handleBookFromAI}
           onSelectMembership={(planId: MembershipTierId) => {
-            const plan = MEMBERSHIP_PLANS.find((m) => m.id === planId);
+            const plan = memberships.find((m) => m.id === planId);
             if (!plan) return;
             setFinances((prev) => [
               {
@@ -262,7 +274,7 @@ export default function AnimaliaDemoApp() {
           products={products}
           clients={clients}
           appointments={appointments}
-          memberships={MEMBERSHIP_PLANS}
+          memberships={memberships}
           finances={finances}
           invoices={invoices}
           onUpdateProduct={(updated) =>
@@ -279,6 +291,9 @@ export default function AnimaliaDemoApp() {
           }
           onAddFinance={(created) => setFinances((prev) => [created, ...prev])}
           onIssueInvoice={handleIssueInvoice}
+          onUpdateMembership={(updated) =>
+            setMemberships((prev) => prev.map((m) => (m.id === updated.id ? updated : m)))
+          }
         />
       )}
     </div>
