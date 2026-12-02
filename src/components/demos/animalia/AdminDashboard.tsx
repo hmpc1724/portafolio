@@ -675,7 +675,7 @@ export default function AdminDashboard({
                                 membershipStatus: tier === 'ninguna' ? 'inactiva' : 'activa',
                               });
                             }}
-                            className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold dark:border-white/10 dark:bg-slate-800"
+                            className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-900 dark:border-white/10 dark:bg-slate-800 dark:text-white"
                           >
                             <option value="ninguna">Sin membresía</option>
                             {memberships.map((m) => (
@@ -1104,26 +1104,26 @@ export default function AdminDashboard({
                 placeholder="Nombre del cliente"
                 value={newAptForm.clientName}
                 onChange={(e) => setNewAptForm({ ...newAptForm, clientName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <input
                 required
                 placeholder="Nombre de la mascota"
                 value={newAptForm.petName}
                 onChange={(e) => setNewAptForm({ ...newAptForm, petName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="date"
                   value={newAptForm.date}
                   onChange={(e) => setNewAptForm({ ...newAptForm, date: e.target.value })}
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
                 <select
                   value={newAptForm.time}
                   onChange={(e) => setNewAptForm({ ...newAptForm, time: e.target.value })}
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   {HOURS.map((h) => (
                     <option key={h} value={h}>
@@ -1136,7 +1136,7 @@ export default function AdminDashboard({
                 placeholder="Servicio (Ej. Baño y corte, Vacuna)"
                 value={newAptForm.serviceName}
                 onChange={(e) => setNewAptForm({ ...newAptForm, serviceName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button
@@ -1166,7 +1166,7 @@ export default function AdminDashboard({
                   type="text"
                   value={editingProduct.name}
                   onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -1178,7 +1178,7 @@ export default function AdminDashboard({
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, price: Number(e.target.value) || 0 })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
                 <div>
@@ -1193,7 +1193,7 @@ export default function AdminDashboard({
                         offerPrice: e.target.value ? Number(e.target.value) : undefined,
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
                 <div>
@@ -1204,7 +1204,7 @@ export default function AdminDashboard({
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, stock: Number(e.target.value) || 0 })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
               </div>
@@ -1289,7 +1289,7 @@ export default function AdminDashboard({
                 placeholder="Nombre del producto o vacuna"
                 value={newProductForm.name}
                 onChange={(e) => setNewProductForm({ ...newProductForm, name: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
@@ -1300,7 +1300,7 @@ export default function AdminDashboard({
                       section: e.target.value as 'farmacia' | 'petshop',
                     })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   <option value="farmacia">Farmacia y Vacunas</option>
                   <option value="petshop">Pet Shop (Juguetes/Ropa/Collares)</option>
@@ -1313,7 +1313,7 @@ export default function AdminDashboard({
                       species: e.target.value as 'perro' | 'gato' | 'ambos',
                     })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   <option value="perro">Perros</option>
                   <option value="gato">Gatos</option>
@@ -1328,7 +1328,7 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setNewProductForm({ ...newProductForm, price: Number(e.target.value) || 0 })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
                 <input
                   type="number"
@@ -1337,7 +1337,7 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setNewProductForm({ ...newProductForm, offerPrice: e.target.value })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
                 <input
                   type="number"
@@ -1346,7 +1346,7 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setNewProductForm({ ...newProductForm, stock: Number(e.target.value) || 0 })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-teal-500 px-3 py-2.5 font-bold text-teal-700 dark:text-teal-300">
@@ -1403,14 +1403,14 @@ export default function AdminDashboard({
                 placeholder="Nombre completo del dueño"
                 value={newClientForm.ownerName}
                 onChange={(e) => setNewClientForm({ ...newClientForm, ownerName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <input
                 required
                 placeholder="Teléfono / WhatsApp"
                 value={newClientForm.phone}
                 onChange={(e) => setNewClientForm({ ...newClientForm, phone: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -1418,7 +1418,7 @@ export default function AdminDashboard({
                   placeholder="Nombre de la mascota"
                   value={newClientForm.petName}
                   onChange={(e) => setNewClientForm({ ...newClientForm, petName: e.target.value })}
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
                 <select
                   value={newClientForm.species}
@@ -1428,7 +1428,7 @@ export default function AdminDashboard({
                       species: e.target.value as 'Perro' | 'Gato',
                     })
                   }
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   <option value="Perro">Perro</option>
                   <option value="Gato">Gato</option>
@@ -1439,13 +1439,13 @@ export default function AdminDashboard({
                   placeholder="Raza"
                   value={newClientForm.breed}
                   onChange={(e) => setNewClientForm({ ...newClientForm, breed: e.target.value })}
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
                 <input
                   placeholder="Edad (ej. 2 años)"
                   value={newClientForm.age}
                   onChange={(e) => setNewClientForm({ ...newClientForm, age: e.target.value })}
-                  className="rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
@@ -1508,7 +1508,7 @@ export default function AdminDashboard({
                 placeholder="Concepto"
                 value={financeConcept}
                 onChange={(e) => setFinanceConcept(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
               <input
                 required
@@ -1516,7 +1516,7 @@ export default function AdminDashboard({
                 placeholder="Monto en MXN"
                 value={financeAmount}
                 onChange={(e) => setFinanceAmount(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <button

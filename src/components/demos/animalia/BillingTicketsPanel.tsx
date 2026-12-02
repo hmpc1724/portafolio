@@ -303,7 +303,7 @@ export default function BillingTicketsPanel({
                       const found = clients.find((c) => c.ownerName === val);
                       if (found) setPetName(found.petName);
                     }}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   >
                     <option value="Público en General">Público en General</option>
                     {clients.map((c) => (
@@ -320,7 +320,7 @@ export default function BillingTicketsPanel({
                     value={petName}
                     onChange={(e) => setPetName(e.target.value)}
                     placeholder="Ej. Max"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
                 <div>
@@ -328,7 +328,7 @@ export default function BillingTicketsPanel({
                   <select
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                   >
                     <option value="Tarjeta">Tarjeta</option>
                     <option value="Efectivo">Efectivo</option>
@@ -346,7 +346,7 @@ export default function BillingTicketsPanel({
                       value={rfc}
                       onChange={(e) => setRfc(e.target.value)}
                       placeholder="RFC a 12 o 13 posiciones"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 uppercase dark:border-white/15 dark:bg-slate-800"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 uppercase text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                   <div>
@@ -354,7 +354,7 @@ export default function BillingTicketsPanel({
                     <select
                       value={cfdiUse}
                       onChange={(e) => setCfdiUse(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                     >
                       <option value="G03 - Gastos en general">G03 - Gastos en general</option>
                       <option value="G01 - Adquisición de mercancías">
