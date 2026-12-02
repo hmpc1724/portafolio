@@ -8,19 +8,28 @@ import {
   INITIAL_APPOINTMENTS,
   INITIAL_CLIENTS,
   INITIAL_FINANCES,
+  INITIAL_INVOICES,
   INITIAL_PRODUCTS,
   MEMBERSHIP_PLANS,
   getTodayISO,
 } from './initialData';
-import { Appointment, ClientPet, FinanceEntry, MembershipTierId, Product } from './types';
+import {
+  Appointment,
+  ClientPet,
+  FinanceEntry,
+  InvoiceRecord,
+  MembershipTierId,
+  Product,
+} from './types';
 
-const STORAGE_KEY = 'animalia_demo_state_v1';
+const STORAGE_KEY = 'animalia_demo_state_v2';
 
 interface StoredState {
   products: Product[];
   clients: ClientPet[];
   appointments: Appointment[];
   finances: FinanceEntry[];
+  invoices: InvoiceRecord[];
 }
 
 export default function AnimaliaDemoApp() {
@@ -29,6 +38,7 @@ export default function AnimaliaDemoApp() {
   const [clients, setClients] = useState<ClientPet[]>(INITIAL_CLIENTS);
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [finances, setFinances] = useState<FinanceEntry[]>(INITIAL_FINANCES);
+  const [invoices, setInvoices] = useState<InvoiceRecord[]>(INITIAL_INVOICES);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -40,6 +50,7 @@ export default function AnimaliaDemoApp() {
         if (parsed.clients?.length) setClients(parsed.clients);
         if (parsed.appointments?.length) setAppointments(parsed.appointments);
         if (parsed.finances?.length) setFinances(parsed.finances);
+        if (parsed.invoices?.length) setInvoices(parsed.invoices);
       }
     } catch {
       // Ignora estado corrupto y usa los datos iniciales
@@ -51,12 +62,12 @@ export default function AnimaliaDemoApp() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const payload: StoredState = { products, clients, appointments, finances };
+      const payload: StoredState = { products, clients, appointments, finances, invoices };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Si el usuario sube una imagen muy grande para localStorage, mantenemos el estado en memoria
     }
-  }, [hydrated, products, clients, appointments, finances]);
+  }, [hydrated, products, clients, appointments, finances, invoices]);
 
   const handleBookFromAI = (apt: Omit<Appointment, 'id' | 'status' | 'bookedByAI'>) => {
     const newApt: Appointment = {
@@ -100,7 +111,33 @@ export default function AnimaliaDemoApp() {
     setClients(INITIAL_CLIENTS);
     setAppointments(INITIAL_APPOINTMENTS);
     setFinances(INITIAL_FINANCES);
+    setInvoices(INITIAL_INVOICES);
     localStorage.removeItem(STORAGE_KEY);
+  };
+
+  const handleIssueInvoice = (invoice: InvoiceRecord) => {
+    setInvoices((prev) => [invoice, ...prev]);
+    setFinances((prev) => [
+      {
+        id: `fin-inv-${Date.now()}`,
+        concept: `${invoice.folio} • ${invoice.clientName}${invoice.petName ? ` (${invoice.petName})` : ''}`,
+        channel: 'Tienda / Farmacia',
+        type: 'ingreso',
+        amount: invoice.total,
+        date: invoice.date,
+      },
+      ...prev,
+    ]);
+    // Descuenta stock automáticamente de los productos cobrados
+    setProducts((prev) =>
+      prev.map((p) => {
+        const soldQty = invoice.items
+          .filter((item) => item.productId === p.id)
+          .reduce((sum, item) => sum + item.qty, 0);
+        if (soldQty === 0) return p;
+        return { ...p, stock: Math.max(0, p.stock - soldQty) };
+      }),
+    );
   };
 
   return (
@@ -186,6 +223,7 @@ export default function AnimaliaDemoApp() {
           appointments={appointments}
           memberships={MEMBERSHIP_PLANS}
           finances={finances}
+          invoices={invoices}
           onUpdateProduct={(updated) =>
             setProducts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)))
           }
@@ -199,6 +237,7 @@ export default function AnimaliaDemoApp() {
             setClients((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
           }
           onAddFinance={(created) => setFinances((prev) => [created, ...prev])}
+          onIssueInvoice={handleIssueInvoice}
         />
       )}
     </div>

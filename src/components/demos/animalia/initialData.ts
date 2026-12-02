@@ -2,6 +2,7 @@ import {
   Appointment,
   ClientPet,
   FinanceEntry,
+  InvoiceRecord,
   MembershipPlan,
   Product,
 } from './types';
@@ -21,6 +22,10 @@ function svgCard(bg1: string, bg2: string, emoji: string, label: string): string
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
+
+export const CLINIC_OWNER_NAME = 'Tiare';
+export const CLINIC_WHATSAPP = '622 173 7148';
+export const CLINIC_WHATSAPP_WA = '526221737148';
 
 export function getTodayISO(offsetDays = 0): string {
   const d = new Date();
@@ -193,6 +198,33 @@ export const INITIAL_CLIENTS: ClientPet[] = [
     species: 'Perro',
     breed: 'Golden Retriever',
     age: '2 años',
+    weightKg: '29.5 kg',
+    allergies: 'Ninguna conocida',
+    vaccines: [
+      {
+        id: 'vac-1',
+        name: 'Quíntuple Canina',
+        appliedDate: getTodayISO(-350),
+        nextDueDate: getTodayISO(15),
+        lot: 'LOT-Q921',
+      },
+      {
+        id: 'vac-2',
+        name: 'Antirrábica Anual',
+        appliedDate: getTodayISO(-180),
+        nextDueDate: getTodayISO(185),
+        lot: 'LOT-R402',
+      },
+    ],
+    medicalNotes: [
+      {
+        id: 'med-1',
+        date: getTodayISO(-4),
+        weightKg: '29.5 kg',
+        diagnosis: 'Control sano y revisión dental',
+        treatment: 'Desparasitación preventiva oral',
+      },
+    ],
     membershipId: 'bienestar',
     membershipStatus: 'activa',
     lastVisit: getTodayISO(-4),
@@ -207,6 +239,26 @@ export const INITIAL_CLIENTS: ClientPet[] = [
     species: 'Gato',
     breed: 'Siamés',
     age: '1 año',
+    weightKg: '4.1 kg',
+    allergies: 'Sensibilidad a pollo en croqueta',
+    vaccines: [
+      {
+        id: 'vac-3',
+        name: 'Triple Felina',
+        appliedDate: getTodayISO(-330),
+        nextDueDate: getTodayISO(35),
+        lot: 'LOT-F118',
+      },
+    ],
+    medicalNotes: [
+      {
+        id: 'med-2',
+        date: getTodayISO(-1),
+        weightKg: '4.1 kg',
+        diagnosis: 'Baño medicado preventivo',
+        treatment: 'Shampoo hipoalergénico de avena',
+      },
+    ],
     membershipId: 'vip',
     membershipStatus: 'activa',
     lastVisit: getTodayISO(-1),
@@ -221,6 +273,18 @@ export const INITIAL_CLIENTS: ClientPet[] = [
     species: 'Perro',
     breed: 'Pug',
     age: '6 meses',
+    weightKg: '5.8 kg',
+    allergies: 'Ninguna',
+    vaccines: [
+      {
+        id: 'vac-4',
+        name: 'Puppy DP (2da dosis)',
+        appliedDate: getTodayISO(-25),
+        nextDueDate: getTodayISO(5),
+        lot: 'LOT-P204',
+      },
+    ],
+    medicalNotes: [],
     membershipId: 'cachorro',
     membershipStatus: 'por_vencer',
     lastVisit: getTodayISO(-12),
@@ -235,6 +299,10 @@ export const INITIAL_CLIENTS: ClientPet[] = [
     species: 'Gato',
     breed: 'Doméstico Corto',
     age: '3 años',
+    weightKg: '4.8 kg',
+    allergies: 'Ninguna',
+    vaccines: [],
+    medicalNotes: [],
     membershipId: 'ninguna',
     membershipStatus: 'inactiva',
     lastVisit: getTodayISO(-25),
@@ -340,5 +408,44 @@ export const INITIAL_FINANCES: FinanceEntry[] = [
     type: 'gasto',
     amount: 820,
     date: getTodayISO(-1),
+  },
+];
+
+export const INITIAL_INVOICES: InvoiceRecord[] = [
+  {
+    id: 'inv-1',
+    folio: 'TKT-0041',
+    docType: 'ticket',
+    clientName: 'Sofía Mendoza',
+    petName: 'Max',
+    paymentMethod: 'Tarjeta',
+    items: [
+      { description: 'Vacuna Quíntuple Canina (Aplicación incluida)', qty: 1, unitPrice: 380, productId: 'prod-vac-quintuple' },
+      { description: 'Consulta Médica General', qty: 1, unitPrice: 300 },
+    ],
+    subtotal: 586.21,
+    iva: 93.79,
+    total: 680,
+    date: getTodayISO(0),
+    status: 'pagado',
+  },
+  {
+    id: 'inv-2',
+    folio: 'FAC-0018',
+    docType: 'cfdi',
+    clientName: 'Carlos Villalobos',
+    petName: 'Luna',
+    rfc: 'VICC880412HD8',
+    cfdiUse: 'G03 - Gastos en general',
+    paymentMethod: 'Transferencia',
+    items: [
+      { description: 'Baño y Estética VIP — Luna', qty: 1, unitPrice: 450 },
+      { description: 'Torre Interactiva con Catnip y Plumas', qty: 1, unitPrice: 310, productId: 'prod-juguete-rascador' },
+    ],
+    subtotal: 655.17,
+    iva: 104.83,
+    total: 760,
+    date: getTodayISO(0),
+    status: 'timbrada',
   },
 ];

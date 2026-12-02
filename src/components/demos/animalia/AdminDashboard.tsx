@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Package,
   Plus,
+  Receipt,
   Search,
   Sparkles,
   Tag,
@@ -27,11 +28,13 @@ import {
   AppointmentType,
   ClientPet,
   FinanceEntry,
+  InvoiceRecord,
   MembershipPlan,
   MembershipTierId,
   Product,
 } from './types';
 import { getTodayISO } from './initialData';
+import BillingTicketsPanel from './BillingTicketsPanel';
 
 interface AdminDashboardProps {
   products: Product[];
@@ -39,6 +42,7 @@ interface AdminDashboardProps {
   appointments: Appointment[];
   memberships: MembershipPlan[];
   finances: FinanceEntry[];
+  invoices: InvoiceRecord[];
   onUpdateProduct: (updated: Product) => void;
   onAddProduct: (created: Product) => void;
   onUpdateAppointment: (updated: Appointment) => void;
@@ -46,9 +50,17 @@ interface AdminDashboardProps {
   onAddClient: (created: ClientPet) => void;
   onUpdateClient: (updated: ClientPet) => void;
   onAddFinance: (created: FinanceEntry) => void;
+  onIssueInvoice: (invoice: InvoiceRecord) => void;
 }
 
-type AdminTab = 'dashboard' | 'calendario' | 'clientes' | 'almacen' | 'membresias' | 'finanzas';
+type AdminTab =
+  | 'dashboard'
+  | 'calendario'
+  | 'clientes'
+  | 'almacen'
+  | 'facturacion'
+  | 'membresias'
+  | 'finanzas';
 
 const HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00'];
 
@@ -58,6 +70,7 @@ export default function AdminDashboard({
   appointments,
   memberships,
   finances,
+  invoices,
   onUpdateProduct,
   onAddProduct,
   onUpdateAppointment,
@@ -65,6 +78,7 @@ export default function AdminDashboard({
   onAddClient,
   onUpdateClient,
   onAddFinance,
+  onIssueInvoice,
 }: AdminDashboardProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
 
@@ -219,6 +233,7 @@ export default function AdminDashboard({
       icon: <Package className="h-4 w-4" />,
       badge: lowStockProducts.length + expiringProducts.length || undefined,
     },
+    { id: 'facturacion', label: 'Facturación & Tickets', icon: <Receipt className="h-4 w-4" /> },
     { id: 'membresias', label: 'Membresías', icon: <Crown className="h-4 w-4" /> },
     { id: 'finanzas', label: 'Finanzas', icon: <Wallet className="h-4 w-4" /> },
   ];
@@ -734,6 +749,16 @@ export default function AdminDashboard({
                 ))}
               </div>
             </div>
+          )}
+
+          {/* TAB: FACTURACIÓN & TICKETS */}
+          {activeTab === 'facturacion' && (
+            <BillingTicketsPanel
+              invoices={invoices}
+              clients={clients}
+              products={products}
+              onIssueInvoice={onIssueInvoice}
+            />
           )}
 
           {/* TAB 5: MEMBRESÍAS TIPO GIMNASIO */}

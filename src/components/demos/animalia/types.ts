@@ -34,6 +34,22 @@ export interface Appointment {
   notes?: string;
 }
 
+export interface VaccineRecord {
+  id: string;
+  name: string;
+  appliedDate: string;
+  nextDueDate: string;
+  lot?: string;
+}
+
+export interface MedicalNote {
+  id: string;
+  date: string;
+  weightKg: string;
+  diagnosis: string;
+  treatment: string;
+}
+
 export interface ClientPet {
   id: string;
   ownerName: string;
@@ -43,6 +59,10 @@ export interface ClientPet {
   species: 'Perro' | 'Gato';
   breed: string;
   age: string;
+  weightKg?: string;
+  allergies?: string;
+  vaccines?: VaccineRecord[];
+  medicalNotes?: MedicalNote[];
   membershipId: MembershipTierId | 'ninguna';
   membershipStatus: 'activa' | 'por_vencer' | 'inactiva';
   lastVisit: string;
@@ -65,4 +85,31 @@ export interface FinanceEntry {
   type: 'ingreso' | 'gasto';
   amount: number;
   date: string;
+}
+
+export type InvoiceDocType = 'ticket' | 'cfdi';
+export type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
+
+export interface InvoiceItem {
+  description: string;
+  qty: number;
+  unitPrice: number;
+  productId?: string;
+}
+
+export interface InvoiceRecord {
+  id: string;
+  folio: string;
+  docType: InvoiceDocType;
+  clientName: string;
+  petName?: string;
+  rfc?: string;
+  cfdiUse?: string;
+  paymentMethod: PaymentMethod;
+  items: InvoiceItem[];
+  subtotal: number;
+  iva: number;
+  total: number;
+  date: string;
+  status: 'pagado' | 'timbrada' | 'cancelada';
 }
