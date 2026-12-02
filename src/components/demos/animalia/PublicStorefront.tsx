@@ -27,7 +27,7 @@ import {
   PetSpeciesTarget,
   Product,
 } from './types';
-import { getTodayISO } from './initialData';
+import { CLINIC_WHATSAPP, CLINIC_WHATSAPP_WA, getTodayISO } from './initialData';
 
 interface PublicStorefrontProps {
   products: Product[];
@@ -285,9 +285,9 @@ export default function PublicStorefront({
       <section className="relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-br from-teal-600/90 via-sky-700/90 to-slate-900/95 p-6 text-white shadow-2xl backdrop-blur-xl sm:p-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
               <PawPrint className="h-4 w-4 text-amber-300" />
-              Veterinaria Animalia • Clínica, Farmacia & Pet Shop
+              Veterinaria Animalia • Atención directa: {CLINIC_WHATSAPP}
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
               Cuidado médico, vacunas y accesorios para tu mejor amigo,{' '}
@@ -777,15 +777,27 @@ export default function PublicStorefront({
                 <button
                   type="button"
                   onClick={() => {
+                    const summary = cart
+                      .map(
+                        (i) =>
+                          `${i.qty}x ${i.product.name} ($${(i.product.offerPrice ?? i.product.price) * i.qty})`,
+                      )
+                      .join(', ');
+                    window.open(
+                      `https://wa.me/${CLINIC_WHATSAPP_WA}?text=${encodeURIComponent(
+                        `Hola Veterinaria Animalia, quiero apartar este pedido: ${summary}. Total estimado: $${cartTotal} MXN.`,
+                      )}`,
+                      '_blank',
+                    );
                     setCart([]);
                     setCartOpen(false);
                     setMembershipToast(
-                      '✅ Pedido apartado correctamente. El cliente recibiría confirmación por WhatsApp.',
+                      '✅ Pedido enviado hacia WhatsApp de Veterinaria Animalia.',
                     );
                   }}
                   className="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white transition hover:bg-emerald-500"
                 >
-                  Apartar Pedido por WhatsApp
+                  Apartar Pedido por WhatsApp ({CLINIC_WHATSAPP})
                 </button>
               </div>
             )}

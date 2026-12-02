@@ -84,7 +84,7 @@ export default function PetMedicalRecordModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl dark:bg-slate-900">
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/10">
           <div>
@@ -177,13 +177,13 @@ export default function PetMedicalRecordModal({
                 value={vacName}
                 onChange={(e) => setVacName(e.target.value)}
                 placeholder="Nombre de la vacuna"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 dark:border-white/15 dark:bg-slate-900"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={vacDaysNext}
                   onChange={(e) => setVacDaysNext(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 dark:border-white/15 dark:bg-slate-900"
+                  className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-white"
                 >
                   <option value="21">Refuerzo en 21 días</option>
                   <option value="30">Refuerzo en 30 días</option>
@@ -248,21 +248,21 @@ export default function PetMedicalRecordModal({
                   value={noteWeight}
                   onChange={(e) => setNoteWeight(e.target.value)}
                   placeholder="Peso (ej. 12 kg)"
-                  className="col-span-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 dark:border-white/15 dark:bg-slate-900"
+                  className="col-span-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-white"
                 />
                 <input
                   required
                   value={noteDiagnosis}
                   onChange={(e) => setNoteDiagnosis(e.target.value)}
                   placeholder="Diagnóstico / Motivo"
-                  className="col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 dark:border-white/15 dark:bg-slate-900"
+                  className="col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-white"
                 />
               </div>
               <input
                 value={noteTreatment}
                 onChange={(e) => setNoteTreatment(e.target.value)}
                 placeholder="Tratamiento o receta"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 dark:border-white/15 dark:bg-slate-900"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-white"
               />
               <button
                 type="submit"

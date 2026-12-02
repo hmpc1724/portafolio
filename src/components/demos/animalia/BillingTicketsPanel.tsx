@@ -255,7 +255,7 @@ export default function BillingTicketsPanel({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
           <form
             onSubmit={handleSubmit}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-base font-extrabold text-slate-900 dark:text-white">

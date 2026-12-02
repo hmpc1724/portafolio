@@ -9,8 +9,10 @@ import {
   Crown,
   Download,
   Edit3,
+  FileHeart,
   ImagePlus,
   LayoutDashboard,
+  MessageCircle,
   Package,
   Plus,
   Receipt,
@@ -33,8 +35,9 @@ import {
   MembershipTierId,
   Product,
 } from './types';
-import { getTodayISO } from './initialData';
-import BillingTicketsPanel from './BillingTicketsPanel';
+import { CLINIC_OWNER_NAME, CLINIC_WHATSAPP, getTodayISO } from './initialData';
+import BillingTicketsPanel, { BillingPrefill } from './BillingTicketsPanel';
+import PetMedicalRecordModal from './PetMedicalRecordModal';
 
 interface AdminDashboardProps {
   products: Product[];
@@ -132,6 +135,33 @@ export default function AdminDashboard({
   const [newFinanceModal, setNewFinanceModal] = useState<'ingreso' | 'gasto' | null>(null);
   const [financeConcept, setFinanceConcept] = useState('');
   const [financeAmount, setFinanceAmount] = useState('');
+
+  // Carnet clínico y cobro rápido desde cita
+  const [selectedClientForRecord, setSelectedClientForRecord] = useState<ClientPet | null>(null);
+  const [billingPrefill, setBillingPrefill] = useState<BillingPrefill | null>(null);
+
+  const handleChargeFromAppointment = (apt: Appointment) => {
+    const defaultPrices: Record<AppointmentType, number> = {
+      consulta: 300,
+      vacuna: 450,
+      estetica: 450,
+      urgencia: 650,
+    };
+    setBillingPrefill({
+      clientName: apt.clientName,
+      petName: apt.petName,
+      serviceName: apt.serviceName,
+      unitPrice: defaultPrices[apt.type],
+    });
+    setActiveTab('facturacion');
+  };
+
+  const buildAppointmentWhatsApp = (apt: Appointment) => {
+    const digits = apt.phone.replace(/\D/g, '');
+    const full = digits.length === 10 ? `52${digits}` : digits;
+    const msg = `Hola ${apt.clientName}, te recordamos tu cita en Veterinaria Animalia para ${apt.petName} (${apt.serviceName}) el ${apt.date} a las ${apt.time} hrs. ¡Te esperamos! 🐾`;
+    return `https://wa.me/${full}?text=${encodeURIComponent(msg)}`;
+  };
 
   const todayISO = getTodayISO(0);
 
@@ -260,7 +290,9 @@ export default function AdminDashboard({
               </div>
               <div>
                 <p className="text-sm font-extrabold leading-tight">Animalia Admin</p>
-                <p className="text-[11px] text-slate-400">SaaS + Tienda + IA</p>
+                <p className="text-[11px] text-slate-400">
+                  {CLINIC_OWNER_NAME} • {CLINIC_WHATSAPP}
+                </p>
               </div>
             </div>
 
@@ -307,10 +339,10 @@ export default function AdminDashboard({
             <div className="space-y-6">
               <div>
                 <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                  Dashboard General
+                  Bienvenida, {CLINIC_OWNER_NAME} — Dashboard General
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Vista global del negocio para hoy • Citas, alertas de almacén y finanzas en vivo.
+                  Veterinaria Animalia ({CLINIC_WHATSAPP}) • Citas, alertas de almacén y finanzas en vivo.
                 </p>
               </div>
 
@@ -507,13 +539,15 @@ export default function AdminDashboard({
                           </button>
                         ) : (
                           slotApts.map((apt) => (
-                            <button
+                            <div
                               key={apt.id}
-                              type="button"
-                              onClick={() => setEditingApt(apt)}
-                              className={`flex flex-1 min-w-[230px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition hover:shadow-md ${aptTypeBadge(apt.type)}`}
+                              className={`flex flex-1 min-w-[260px] flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs transition hover:shadow-md ${aptTypeBadge(apt.type)}`}
                             >
-                              <div>
+                              <button
+                                type="button"
+                                onClick={() => setEditingApt(apt)}
+                                className="flex-1 text-left"
+                              >
                                 <div className="flex items-center gap-1.5 font-extrabold">
                                   <span>
                                     {apt.petName} ({apt.petSpecies})
@@ -526,14 +560,34 @@ export default function AdminDashboard({
                                   )}
                                 </div>
                                 <p className="mt-0.5 text-[11px] opacity-85">{apt.serviceName}</p>
-                              </div>
+                              </button>
                               <div className="flex items-center gap-1.5">
-                                <span className="rounded-lg bg-white/70 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-800">
+                                <a
+                                  href={buildAppointmentWhatsApp(apt)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title="Enviar recordatorio por WhatsApp"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-bold text-white hover:bg-emerald-500"
+                                >
+                                  <MessageCircle className="h-3 w-3" /> WA
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => handleChargeFromAppointment(apt)}
+                                  title="Generar Ticket o Factura"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white hover:bg-teal-600"
+                                >
+                                  <Receipt className="h-3 w-3" /> Cobrar
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingApt(apt)}
+                                  className="rounded-lg bg-white/70 px-2 py-1 text-[10px] font-bold uppercase text-slate-800"
+                                >
                                   {apt.status}
-                                </span>
-                                <Edit3 className="h-3.5 w-3.5 opacity-75" />
+                                </button>
                               </div>
-                            </button>
+                            </div>
                           ))
                         )}
                       </div>
@@ -594,6 +648,7 @@ export default function AdminDashboard({
                       <th className="px-4 py-3">Raza / Edad</th>
                       <th className="px-4 py-3">Membresía</th>
                       <th className="px-4 py-3">Última Visita</th>
+                      <th className="px-4 py-3 text-right">Carnet & Contacto</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-white/10">
@@ -631,6 +686,15 @@ export default function AdminDashboard({
                           </select>
                         </td>
                         <td className="px-4 py-3 text-slate-500">{c.lastVisit}</td>
+                        <td className="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedClientForRecord(c)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1.5 font-bold text-teal-800 hover:bg-teal-600 hover:text-white dark:bg-teal-950/60 dark:text-teal-300"
+                          >
+                            <FileHeart className="h-3.5 w-3.5" /> Carnet / Expediente
+                          </button>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -757,6 +821,8 @@ export default function AdminDashboard({
               invoices={invoices}
               clients={clients}
               products={products}
+              prefill={billingPrefill}
+              onClearPrefill={() => setBillingPrefill(null)}
               onIssueInvoice={onIssueInvoice}
             />
           )}
@@ -929,7 +995,7 @@ export default function AdminDashboard({
       {/* MODAL EDITAR CITA */}
       {editingApt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Modificar Cita — {editingApt.petName}
@@ -940,20 +1006,20 @@ export default function AdminDashboard({
             </div>
             <div className="mt-4 space-y-3 text-xs">
               <div>
-                <label className="mb-1 block font-semibold">Fecha</label>
+                <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Fecha</label>
                 <input
                   type="date"
                   value={editingApt.date}
                   onChange={(e) => setEditingApt({ ...editingApt, date: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-semibold">Hora</label>
+                <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Hora</label>
                 <select
                   value={editingApt.time}
                   onChange={(e) => setEditingApt({ ...editingApt, time: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   {HOURS.map((h) => (
                     <option key={h} value={h}>
@@ -963,13 +1029,13 @@ export default function AdminDashboard({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-semibold">Estado</label>
+                <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Estado</label>
                 <select
                   value={editingApt.status}
                   onChange={(e) =>
                     setEditingApt({ ...editingApt, status: e.target.value as AppointmentStatus })
                   }
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 >
                   <option value="pendiente">Pendiente</option>
                   <option value="confirmada">Confirmada</option>
@@ -978,12 +1044,12 @@ export default function AdminDashboard({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-semibold">Notas médicas</label>
+                <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Notas médicas</label>
                 <input
                   type="text"
                   value={editingApt.notes ?? ''}
                   onChange={(e) => setEditingApt({ ...editingApt, notes: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-white/15 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 dark:border-white/15 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
@@ -1024,7 +1090,7 @@ export default function AdminDashboard({
               });
               setNewAptModal(false);
             }}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"
+            className="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-sm font-extrabold">Nueva Cita en Calendario</h3>
@@ -1209,7 +1275,7 @@ export default function AdminDashboard({
               });
               setNewProductModal(false);
             }}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"
+            className="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-sm font-extrabold">Nuevo Producto en Tienda</h3>
@@ -1323,7 +1389,7 @@ export default function AdminDashboard({
               });
               setNewClientModal(false);
             }}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"
+            className="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-sm font-extrabold">Registrar Cliente y Mascota</h3>
@@ -1393,6 +1459,21 @@ export default function AdminDashboard({
         </div>
       )}
 
+      {/* MODAL CARNET DIGITAL & EXPEDIENTE CLÍNICO */}
+      {selectedClientForRecord && (
+        <PetMedicalRecordModal
+          client={
+            clients.find((c) => c.id === selectedClientForRecord.id) ??
+            selectedClientForRecord
+          }
+          onClose={() => setSelectedClientForRecord(null)}
+          onUpdateClient={(updated) => {
+            onUpdateClient(updated);
+            setSelectedClientForRecord(updated);
+          }}
+        />
+      )}
+
       {/* MODAL NUEVO MOVIMIENTO FINANCIERO */}
       {newFinanceModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
@@ -1411,7 +1492,7 @@ export default function AdminDashboard({
               setFinanceAmount('');
               setNewFinanceModal(null);
             }}
-            className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"
+            className="w-full max-w-sm rounded-2xl bg-white p-6 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/10">
               <h3 className="text-sm font-extrabold capitalize">
