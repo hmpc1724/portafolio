@@ -144,6 +144,68 @@ export const PROJECTS: Project[] = [
     featured: true,
     accentColor: '#0d9488'
   },
+  {
+    id: 'proj-huellacare',
+    slug: 'huellacare-veterinaria-24-7',
+    title: 'HuellaCare — Veterinaria + Agente IA 24/7',
+    category: 'salud',
+    categoryLabel: 'Salud & Veterinaria',
+    nicheLabel: 'Clínicas Veterinarias & Estética Canina',
+    suggestedPackage: 'Paquete Escalable / App IA',
+    packagePrice: '$14,900 MXN',
+    description: 'Agente IA 24/7 por WhatsApp que atiende consultas fuera de horario, cotiza vacunas/baños y agenda citas veterinarias en vivo.',
+    longDescription: 'Diseñado para clínicas veterinarias que pierden clientes cuando escriben por la noche o en fin de semana. El Agente IA con Google Gemini responde al instante en WhatsApp, identifica si es consulta general, vacunación o estética canina, informa costos transparentes y aparta el horario en la agenda sin intervención humana.',
+    image: '/images/projects/veterinaria-24-7.jpg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini AI 24/7', 'WhatsApp API'],
+    features: [
+      'Agente IA nocturno que contesta en menos de 2 segundos cuando la clínica cerró',
+      'Calificación automática: consulta médica, vacunas, estética o urgencia',
+      'Agendado en vivo con folio de confirmación y recordatorio matutino por WhatsApp',
+      'Historial básico de mascota (nombre, raza y motivo) enviado directo a recepción',
+      'Modo Boceto Wireframe y acabado Liquid Glass listo para producción'
+    ],
+    demoUrl: '/proyecto/huellacare-veterinaria-24-7?demo=live',
+    githubUrl: 'https://github.com/abrakza03-jpg',
+    clientGoal: 'Capturar el 100% de citas nocturnas y de fin de semana sin pagar recepcionista 24 horas.',
+    metrics: [
+      { label: 'Citas Nocturnas', value: '+58%' },
+      { label: 'Tiempo Respuesta', value: '< 2 seg' },
+      { label: 'Disponibilidad', value: '24/7' }
+    ],
+    featured: true,
+    accentColor: '#10b981'
+  },
+  {
+    id: 'proj-apexfit',
+    slug: 'apexfit-gimnasio-ia',
+    title: 'ApexFit — Gimnasio + Agente IA 24/7',
+    category: 'saas-ia',
+    categoryLabel: 'SaaS & IA',
+    nicheLabel: 'Gimnasios, CrossFit & Estudios Fitness',
+    suggestedPackage: 'Paquete Escalable / App IA',
+    packagePrice: '$14,900 MXN',
+    description: 'Asistente IA nocturno para gimnasios que responde precios de membresías, activa clases muestra gratis y agenda recorridos 24/7.',
+    longDescription: 'La mayoría de las personas buscan gimnasio entre las 9:00 PM y la medianoche. ApexFit integra un Agente IA con Google Gemini que contesta mensajes en WhatsApp mientras el club está cerrado, resuelve dudas de mensualidades, aparta cupo en clases funcionales y agenda la clase muestra gratis para el día siguiente.',
+    image: '/images/projects/gimnasio-fitness.jpg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini AI 24/7', 'Google Calendar'],
+    features: [
+      'Atención automática 24/7 fuera de horario de recepción',
+      'Activación instantánea de Pase de Clase Muestra Gratis con folio',
+      'Reserva de cupo en clases grupales y evaluación física inicial',
+      'Recordatorio automático por WhatsApp antes de la primera visita',
+      'Integración con paquetes mensuales y seguimiento de prospectos'
+    ],
+    demoUrl: '/proyecto/apexfit-gimnasio-ia?demo=live',
+    githubUrl: 'https://github.com/abrakza03-jpg',
+    clientGoal: 'Convertir mensajes nocturnos de redes sociales en visitas presenciales e inscripciones al día siguiente.',
+    metrics: [
+      { label: 'Clases Muestra', value: '+64%' },
+      { label: 'Conversión Nocturna', value: '3.4x' },
+      { label: 'Disponibilidad', value: '24/7' }
+    ],
+    featured: true,
+    accentColor: '#f59e0b'
+  },
 
   // 🏗️ NICHO 4: CONSTRUCCIÓN, CLIMAS & OFICIOS
   {

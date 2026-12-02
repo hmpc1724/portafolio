@@ -28,6 +28,7 @@ import InteractiveNicheBoceto from './InteractiveNicheBoceto';
 import MexicaliDentalDemo from './mexicali/MexicaliDentalDemo';
 import MexicaliTallerDemo from './mexicali/MexicaliTallerDemo';
 import MexicaliB2BDemo from './mexicali/MexicaliB2BDemo';
+import NightAgentBookingDemo from './NightAgentBookingDemo';
 
 interface InteractiveProjectDemoProps {
   project: Project;
@@ -167,6 +168,17 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
         </div>
       )}
 
+      {/* 🌙 DEMOS AGENTE IA 24/7 FUERA DE HORARIO (VETERINARIA, DENTAL, GIMNASIO) */}
+      {project.slug === 'huellacare-veterinaria-24-7' && (
+        <NightAgentBookingDemo visualMode={visualMode} defaultNiche="veterinaria" />
+      )}
+      {project.slug === 'apexfit-gimnasio-ia' && (
+        <NightAgentBookingDemo visualMode={visualMode} defaultNiche="gimnasio" />
+      )}
+      {project.slug === 'dentcare-clinica' && (
+        <NightAgentBookingDemo visualMode={visualMode} defaultNiche="dental" />
+      )}
+
       {/* 🌵 DEMOS ESPECIALES: MEXICALI (PLAZA FRONTERA) */}
       {project.slug === 'mexicali-dental-binacional' && <MexicaliDentalDemo visualMode={visualMode} />}
       {project.slug === 'mexicali-taller-confianza' && <MexicaliTallerDemo visualMode={visualMode} />}
@@ -256,7 +268,10 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🏥 2. NICHO SALUD & DENTAL */}
-      {project.category === 'salud' && !project.slug.startsWith('mexicali-') && (
+      {project.category === 'salud' &&
+        !project.slug.startsWith('mexicali-') &&
+        project.slug !== 'huellacare-veterinaria-24-7' &&
+        project.slug !== 'dentcare-clinica' && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-7 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1">
@@ -566,7 +581,9 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
       )}
 
       {/* 🏢 7. NICHO SAAS & INTELIGENCIA ARTIFICIAL */}
-      {(project.category === 'saas' || project.category === 'saas-ia' || project.category === 'crud') && !project.slug.startsWith('mexicali-') && (
+      {(project.category === 'saas' || project.category === 'saas-ia' || project.category === 'crud') &&
+        !project.slug.startsWith('mexicali-') &&
+        project.slug !== 'apexfit-gimnasio-ia' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="glass-panel p-4">
