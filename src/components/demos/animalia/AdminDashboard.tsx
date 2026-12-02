@@ -37,6 +37,7 @@ import {
 } from './types';
 import { CLINIC_OWNER_NAME, CLINIC_WHATSAPP, getTodayISO } from './initialData';
 import BillingTicketsPanel, { BillingPrefill } from './BillingTicketsPanel';
+import FinanceChartsPanel from './FinanceChartsPanel';
 import PetMedicalRecordModal from './PetMedicalRecordModal';
 
 interface AdminDashboardProps {
@@ -1008,6 +1009,13 @@ export default function AdminDashboard({
                   </p>
                 </div>
               </div>
+
+              <FinanceChartsPanel
+                finances={finances}
+                totalIngresos={totalIngresos}
+                totalGastos={totalGastos}
+                utilidad={utilidad}
+              />
 
               <div className="space-y-2 rounded-2xl border border-slate-200 p-4 dark:border-white/10">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">

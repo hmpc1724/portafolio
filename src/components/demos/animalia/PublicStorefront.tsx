@@ -6,6 +6,7 @@ import {
   CalendarPlus,
   CheckCircle2,
   Clock,
+  CreditCard,
   Crown,
   HeartPulse,
   Moon,
@@ -23,18 +24,22 @@ import {
   Appointment,
   AppointmentType,
   MembershipPlan,
-  MembershipTierId,
   PetSpeciesTarget,
   Product,
 } from './types';
 import { CLINIC_WHATSAPP, CLINIC_WHATSAPP_WA, getTodayISO } from './initialData';
+import StripeCheckoutModal, { StripeCheckoutPayload } from './StripeCheckoutModal';
 
 interface PublicStorefrontProps {
   products: Product[];
   memberships: MembershipPlan[];
   appointments: Appointment[];
   onBookAppointment: (apt: Omit<Appointment, 'id' | 'status' | 'bookedByAI'>) => void;
-  onSelectMembership: (planId: MembershipTierId) => void;
+  onStripeCheckoutSuccess: (
+    payerName: string,
+    payerEmail: string,
+    payload: StripeCheckoutPayload,
+  ) => void;
   onSwitchToAdmin: () => void;
 }
 
@@ -57,13 +62,14 @@ export default function PublicStorefront({
   memberships,
   appointments,
   onBookAppointment,
-  onSelectMembership,
+  onStripeCheckoutSuccess,
   onSwitchToAdmin,
 }: PublicStorefrontProps) {
   const [speciesFilter, setSpeciesFilter] = useState<'todos' | PetSpeciesTarget>('todos');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [membershipToast, setMembershipToast] = useState<string | null>(null);
+  const [stripePayload, setStripePayload] = useState<StripeCheckoutPayload | null>(null);
 
   // Estado del Agente IA 24/7
   const [afterHoursMode, setAfterHoursMode] = useState(true);
@@ -731,15 +737,26 @@ export default function PublicStorefront({
                 </ul>
                 <button
                   type="button"
-                  onClick={() => {
-                    onSelectMembership(plan.id);
-                    setMembershipToast(
-                      `¡Solicitud enviada para ${plan.name}! Puedes gestionar los socios inscritos desde el Modo Administrador.`,
-                    );
-                  }}
-                  className="mt-6 w-full rounded-xl bg-slate-900 py-3 text-xs font-bold text-white transition hover:bg-teal-600 dark:bg-white dark:text-slate-900"
+                  onClick={() =>
+                    setStripePayload({
+                      title: `Membresía ${plan.name}`,
+                      subtitle: `Suscripción mensual • ${plan.tagline}`,
+                      amountMxn: plan.monthlyPrice,
+                      kind: 'membresia',
+                      membershipId: plan.id,
+                      items: [
+                        {
+                          description: `Membresía Mensual ${plan.name}`,
+                          qty: 1,
+                          unitPrice: plan.monthlyPrice,
+                        },
+                      ],
+                    })
+                  }
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 py-3 text-xs font-extrabold text-white shadow-md transition hover:opacity-95"
                 >
-                  Unirme al {plan.name}
+                  <CreditCard className="h-4 w-4" />
+                  Pagar con Stripe (${plan.monthlyPrice}/mes)
                 </button>
               </div>
             </div>
@@ -796,11 +813,33 @@ export default function PublicStorefront({
             </div>
 
             {cart.length > 0 && (
-              <div className="border-t border-slate-200 pt-4 dark:border-white/10">
+              <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-white/10">
                 <div className="flex items-center justify-between text-base font-extrabold text-slate-900 dark:text-white">
-                  <span>Total estimado</span>
+                  <span>Total a pagar</span>
                   <span>${cartTotal.toLocaleString('es-MX')} MXN</span>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCartOpen(false);
+                    setStripePayload({
+                      title: `Pedido Tienda Animalia (${cartCount} art.)`,
+                      subtitle: 'Farmacia & Pet Shop • Pago con tarjeta',
+                      amountMxn: cartTotal,
+                      kind: 'carrito',
+                      items: cart.map((c) => ({
+                        description: c.product.name,
+                        qty: c.qty,
+                        unitPrice: c.product.offerPrice ?? c.product.price,
+                        productId: c.product.id,
+                      })),
+                    });
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 py-3 text-sm font-extrabold text-white shadow-lg transition hover:opacity-95"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  Pagar con Stripe (${cartTotal.toLocaleString('es-MX')} MXN)
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -822,14 +861,31 @@ export default function PublicStorefront({
                       '✅ Pedido enviado hacia WhatsApp de Veterinaria Animalia.',
                     );
                   }}
-                  className="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white transition hover:bg-emerald-500"
+                  className="w-full rounded-xl border border-emerald-600/40 bg-emerald-50 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
                 >
-                  Apartar Pedido por WhatsApp ({CLINIC_WHATSAPP})
+                  O apartar por WhatsApp ({CLINIC_WHATSAPP})
                 </button>
               </div>
             )}
           </div>
         </div>
+      )}
+
+      {/* MODAL STRIPE CHECKOUT */}
+      {stripePayload && (
+        <StripeCheckoutModal
+          payload={stripePayload}
+          onClose={() => setStripePayload(null)}
+          onPaymentSuccess={(payerName, payerEmail, paid) => {
+            onStripeCheckoutSuccess(payerName, payerEmail, paid);
+            if (paid.kind === 'carrito') {
+              setCart([]);
+            }
+            setMembershipToast(
+              `✅ Pago con Stripe aprobado ($${paid.amountMxn.toLocaleString('es-MX')} MXN) por ${paid.title}.`,
+            );
+          }}
+        />
       )}
     </div>
   );

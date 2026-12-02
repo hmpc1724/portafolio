@@ -5,6 +5,7 @@ import { Eye, LogOut, RotateCcw, ShieldCheck, UserCheck } from 'lucide-react';
 import AdminDashboard from './AdminDashboard';
 import AuthScreen, { DemoSessionRole } from './AuthScreen';
 import PublicStorefront from './PublicStorefront';
+import { StripeCheckoutPayload } from './StripeCheckoutModal';
 import {
   INITIAL_APPOINTMENTS,
   INITIAL_CLIENTS,
@@ -246,20 +247,52 @@ export default function AnimaliaDemoApp() {
           memberships={memberships}
           appointments={appointments}
           onBookAppointment={handleBookFromAI}
-          onSelectMembership={(planId: MembershipTierId) => {
-            const plan = memberships.find((m) => m.id === planId);
-            if (!plan) return;
+          onStripeCheckoutSuccess={(payerName, _payerEmail, paid: StripeCheckoutPayload) => {
+            const total = paid.amountMxn;
+            const subtotal = Number((total / 1.16).toFixed(2));
+            const iva = Number((total - subtotal).toFixed(2));
+            const folio = `STR-${String(invoices.length + 42).padStart(4, '0')}`;
+
+            setInvoices((prev) => [
+              {
+                id: `inv-str-${Date.now()}`,
+                folio,
+                docType: 'ticket',
+                clientName: payerName,
+                paymentMethod: 'Tarjeta',
+                items: paid.items,
+                subtotal,
+                iva,
+                total,
+                date: getTodayISO(0),
+                status: 'pagado',
+              },
+              ...prev,
+            ]);
+
             setFinances((prev) => [
               {
-                id: `fin-${Date.now()}`,
-                concept: `Solicitud ${plan.name} (Demo)`,
-                channel: 'Membresías',
+                id: `fin-str-${Date.now()}`,
+                concept: `Stripe • ${paid.title} (${payerName})`,
+                channel: paid.kind === 'membresia' ? 'Membresías' : 'Tienda / Farmacia',
                 type: 'ingreso',
-                amount: plan.monthlyPrice,
+                amount: total,
                 date: getTodayISO(0),
               },
               ...prev,
             ]);
+
+            if (paid.kind === 'carrito') {
+              setProducts((prev) =>
+                prev.map((p) => {
+                  const soldQty = paid.items
+                    .filter((item) => item.productId === p.id)
+                    .reduce((sum, item) => sum + item.qty, 0);
+                  if (soldQty === 0) return p;
+                  return { ...p, stock: Math.max(0, p.stock - soldQty) };
+                }),
+              );
+            }
           }}
           onSwitchToAdmin={() => {
             if (session.type === 'admin') {
