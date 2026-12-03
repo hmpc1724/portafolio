@@ -80,6 +80,27 @@ const CLINIC_SPACES = [
   },
 ];
 
+const CLIENT_REVIEWS = [
+  {
+    author: 'Laura M.',
+    pet: 'Mamá de Max (Golden)',
+    quote:
+      'Excelente trato desde que entras. Nos explicaron cada vacuna con mucha paciencia y Max salió feliz de su baño.',
+  },
+  {
+    author: 'Carlos R.',
+    pet: 'Papá de Luna (Gata)',
+    quote:
+      'Muy limpio todo y súper atentos por WhatsApp. Resolvieron la urgencia de nuestra gatita el mismo día.',
+  },
+  {
+    author: 'Sofía G.',
+    pet: 'Mamá de Toby (Schnauzer)',
+    quote:
+      'La mejor clínica en Col. Petrolera. Precios justos, buen surtido en farmacia y siempre puntuales con la cita.',
+  },
+];
+
 function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${CLINIC_WHATSAPP_WA}?text=${encodeURIComponent(message)}`;
 }
@@ -305,6 +326,29 @@ export default function AnimaliaEsencialPage() {
                 <div className="space-y-1.5 p-4">
                   <h3 className="text-base font-bold text-slate-900">{space.title}</h3>
                   <p className="text-sm text-slate-600">{space.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Reseñas de clientes integradas dentro de la misma sección */}
+          <div className="grid gap-4 pt-2 md:grid-cols-3">
+            {CLIENT_REVIEWS.map((review) => (
+              <article
+                key={review.author}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-sm"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 de 5 estrellas">
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-700">“{review.quote}”</p>
+                </div>
+                <div className="mt-4 border-t border-slate-100 pt-3 text-xs">
+                  <p className="font-bold text-slate-900">{review.author}</p>
+                  <p className="text-slate-500">{review.pet}</p>
                 </div>
               </article>
             ))}
