@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { PROFILE_INFO } from '@/data/projects';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const { theme, toggleTheme, mounted } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,6 +39,10 @@ export default function Navbar() {
     { name: 'Paquetes', href: '/#paquetes' },
     { name: 'Contacto', href: '/#contacto' },
   ];
+
+  if (pathname?.startsWith('/demo/animalia-esencial')) {
+    return null;
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-2 transition-all duration-300">

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Sparkles, GitBranch, Globe, ArrowUp, Heart } from 'lucide-react';
 import { PROFILE_INFO } from '@/data/projects';
 
@@ -14,7 +15,12 @@ const socialIcons: Record<string, React.ElementType> = {
 };
 
 export default function Footer() {
+  const pathname = usePathname();
   const year = 2026;
+
+  if (pathname?.startsWith('/demo/animalia-esencial')) {
+    return null;
+  }
 
   return (
     <footer className="relative z-10 border-t border-slate-200/50 dark:border-white/8 mt-10">

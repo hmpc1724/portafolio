@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { MessageCircle, X, Sparkles, Send, CreditCard, Phone, Loader2 } from 'lucide-react';
 import { PROFILE_INFO } from '@/data/projects';
 
@@ -17,6 +18,7 @@ const QUICK_PROMPTS = [
 ];
 
 export default function WhatsAppFloatingWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
@@ -79,6 +81,10 @@ export default function WhatsAppFloatingWidget() {
       ? `Hola 👋, vengo del portafolio de HP Digital & AI Agency. Mi consulta: ${lastUserMsg}`
       : 'Hola 👋, me interesa cotizar un proyecto o pedir los datos de pago.'
   )}`;
+
+  if (pathname?.startsWith('/demo/animalia-esencial')) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
