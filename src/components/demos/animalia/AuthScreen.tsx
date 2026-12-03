@@ -76,12 +76,16 @@ export default function AuthScreen({ onLogin }: AuthScreenProps) {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold">
                 <PawPrint className="h-3.5 w-3.5 text-amber-300" />
-                Veterinaria Animalia
+                Clínica, Farmacia &amp; Pet Shop
               </div>
-              <h1 className="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl">
-                Portal Integral Clínica, Tienda &amp; IA 24/7
+              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                Veterinaria{' '}
+                <span className="text-amber-300">Animalia</span>
               </h1>
-              <p className="mt-2 text-xs leading-relaxed text-sky-100">
+              <p className="mt-1.5 text-sm font-bold text-sky-100">
+                Portal Integral Clínica, Tienda &amp; IA 24/7
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-sky-100/90">
                 Atención directa: {CLINIC_WHATSAPP}. Selecciona cómo deseas ingresar al sistema o
                 explora la tienda pública sin registrarte.
               </p>

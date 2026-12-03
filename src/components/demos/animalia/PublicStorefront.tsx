@@ -306,12 +306,18 @@ export default function PublicStorefront({
           <div className="space-y-5 lg:col-span-7">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
               <PawPrint className="h-4 w-4 text-amber-300" />
-              Veterinaria Animalia • Atención directa: {CLINIC_WHATSAPP}
+              Clínica, Farmacia &amp; Pet Shop • WhatsApp: {CLINIC_WHATSAPP}
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-black tracking-tight sm:text-6xl leading-[1.05]">
+              Veterinaria{' '}
+              <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-teal-200 bg-clip-text text-transparent">
+                Animalia
+              </span>
+            </h1>
+            <p className="text-lg font-bold text-white/95 sm:text-2xl">
               Cuidado médico, vacunas y accesorios para tu mejor amigo,{' '}
               <span className="text-amber-300">24/7</span>.
-            </h1>
+            </p>
             <p className="max-w-2xl text-sm text-sky-100 sm:text-base">
               Agenda citas incluso fuera de horario con nuestro Agente IA, surte medicamentos y
               vacunas certificadas, consiente a tu mascota en nuestra tienda y ahorra cada mes con
