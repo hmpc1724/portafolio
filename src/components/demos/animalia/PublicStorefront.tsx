@@ -303,17 +303,17 @@ export default function PublicStorefront({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-teal-900/80 via-sky-900/75 to-slate-950/90" />
 
         <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-5 lg:col-span-7">
+          <div className="flex flex-col items-center space-y-5 text-center lg:col-span-7">
             <h1 className="sr-only">Animalia Clínica Veterinaria</h1>
-            <div className="inline-block rounded-3xl bg-white/95 px-6 py-4 shadow-2xl">
+            <div className="mx-auto flex w-full max-w-sm items-center justify-center overflow-hidden rounded-3xl bg-white px-6 py-3 shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/animalia/logo.png"
                 alt="Animalia Clínica Veterinaria"
-                className="h-20 w-auto object-contain sm:h-28"
+                className="h-24 w-auto scale-125 object-contain sm:h-28"
               />
             </div>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-semibold backdrop-blur-md">
               <PawPrint className="h-4 w-4 text-amber-300" />
               Clínica, Farmacia &amp; Pet Shop • WhatsApp: {CLINIC_WHATSAPP}
             </div>
@@ -326,7 +326,7 @@ export default function PublicStorefront({
               vacunas certificadas, consiente a tu mascota en nuestra tienda y ahorra cada mes con
               las membresías del Club Animalia.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
               <a
                 href="#agente-ia"
                 className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-300"
