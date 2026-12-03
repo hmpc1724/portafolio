@@ -6,7 +6,6 @@ import {
   Eye,
   KeyRound,
   Lock,
-  PawPrint,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
@@ -74,15 +73,16 @@ export default function AuthScreen({ onLogin }: AuthScreenProps) {
           {/* Columna izquierda: Bienvenida & Entrada como Visitante */}
           <div className="flex flex-col justify-between bg-gradient-to-br from-teal-600 via-sky-700 to-slate-900 p-8 text-white md:col-span-5">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold">
-                <PawPrint className="h-3.5 w-3.5 text-amber-300" />
-                Clínica, Farmacia &amp; Pet Shop
+              <h1 className="sr-only">Animalia Clínica Veterinaria</h1>
+              <div className="w-full rounded-3xl bg-white/95 px-5 py-4 shadow-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/animalia/logo.png"
+                  alt="Animalia Clínica Veterinaria"
+                  className="mx-auto h-24 w-full object-contain sm:h-28"
+                />
               </div>
-              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
-                Veterinaria{' '}
-                <span className="text-amber-300">Animalia</span>
-              </h1>
-              <p className="mt-1.5 text-sm font-bold text-sky-100">
+              <p className="mt-4 text-base font-extrabold text-white">
                 Portal Integral Clínica, Tienda &amp; IA 24/7
               </p>
               <p className="mt-2 text-xs leading-relaxed text-sky-100/90">

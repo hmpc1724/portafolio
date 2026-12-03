@@ -290,12 +290,17 @@ export default function AdminDashboard({
         {/* SIDEBAR ESTILO VAISTON MEJORADO */}
         <aside className="flex flex-col justify-between bg-slate-900 p-5 text-white lg:col-span-3 xl:col-span-2">
           <div>
-            <div className="flex items-center gap-2.5 border-b border-white/10 pb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-slate-950 font-black">
-                A
+            <div className="space-y-2.5 border-b border-white/10 pb-4">
+              <div className="rounded-xl bg-white px-3 py-2 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/animalia/logo.png"
+                  alt="Clínica Veterinaria Animalia"
+                  className="h-9 w-auto object-contain"
+                />
               </div>
               <div>
-                <p className="text-sm font-extrabold leading-tight">Animalia Admin</p>
+                <p className="text-xs font-extrabold leading-tight text-sky-300">Panel Administrador</p>
                 <p className="text-[11px] text-slate-400">
                   {CLINIC_OWNER_NAME} • {CLINIC_WHATSAPP}
                 </p>

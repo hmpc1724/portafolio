@@ -304,17 +304,20 @@ export default function PublicStorefront({
 
         <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-7">
+            <h1 className="sr-only">Animalia Clínica Veterinaria</h1>
+            <div className="inline-block rounded-3xl bg-white/95 px-6 py-4 shadow-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/animalia/logo.png"
+                alt="Animalia Clínica Veterinaria"
+                className="h-20 w-auto object-contain sm:h-28"
+              />
+            </div>
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md">
               <PawPrint className="h-4 w-4 text-amber-300" />
               Clínica, Farmacia &amp; Pet Shop • WhatsApp: {CLINIC_WHATSAPP}
             </div>
-            <h1 className="text-4xl font-black tracking-tight sm:text-6xl leading-[1.05]">
-              Veterinaria{' '}
-              <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-teal-200 bg-clip-text text-transparent">
-                Animalia
-              </span>
-            </h1>
-            <p className="text-lg font-bold text-white/95 sm:text-2xl">
+            <p className="text-xl font-extrabold text-white sm:text-3xl leading-snug">
               Cuidado médico, vacunas y accesorios para tu mejor amigo,{' '}
               <span className="text-amber-300">24/7</span>.
             </p>
@@ -393,6 +396,84 @@ export default function PublicStorefront({
             </button>
           </div>
         </div>
+      </section>
+
+      {/* GALERÍA REAL DE LA CLÍNICA Y TIENDA */}
+      <section className="grid gap-5 md:grid-cols-3">
+        <a
+          href="#agente-ia"
+          className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75"
+        >
+          <div className="h-52 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/animalia/clinica-recepcion.png"
+              alt="Recepción Clínica Veterinaria Animalia"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div className="p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Instalaciones Reales
+            </span>
+            <h3 className="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">
+              Clínica &amp; Recepción Animalia
+            </h3>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Atención médica, alimentos especializados y agenda de citas 24/7.
+            </p>
+          </div>
+        </a>
+
+        <a
+          href="#farmacia"
+          className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75"
+        >
+          <div className="h-52 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/animalia/farmacia-estantes.png"
+              alt="Farmacia y medicamentos veterinarios Animalia"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div className="p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              Farmacia Certificada
+            </span>
+            <h3 className="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">
+              Medicamentos, Vacunas &amp; Premios
+            </h3>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Fiproderm, NexGard, shampoos medicados, Churu y esquema de vacunas.
+            </p>
+          </div>
+        </a>
+
+        <a
+          href="#petshop"
+          className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75"
+        >
+          <div className="h-52 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/animalia/petshop-accesorios.png"
+              alt="Pet Shop juguetes, collares y correas Animalia"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div className="p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              Pet Shop
+            </span>
+            <h3 className="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">
+              Juguetes, Collares, Correas y Ropa
+            </h3>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Peluches interactivos, pecheras, rascadores para gato y accesorios.
+            </p>
+          </div>
+        </a>
       </section>
 
       {/* AGENTE IA 24/7 + RESERVA DIRECTA EN CALENDARIO */}
