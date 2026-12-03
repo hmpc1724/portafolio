@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import {
   ArrowUpRight,
   Clock,
@@ -427,12 +426,9 @@ export default function AnimaliaEsencialPage() {
           <p className="flex items-center gap-2">
             <span>Demo Paquete Esencial (Escalable)</span>
             <span>·</span>
-            <Link
-              href="/demo/animalia"
-              className="font-semibold text-teal-700 underline-offset-2 hover:underline"
-            >
-              Ver versión completa con Tienda e IA
-            </Link>
+            <span className="font-semibold text-teal-700">
+              Válido hasta el 31 de diciembre de 2026
+            </span>
           </p>
         </div>
       </footer>
