@@ -63,8 +63,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'artisan-market',
     title: 'Mariscos & Parrilla El Rey',
     nicheLabel: 'Restaurantes, Marisquerías & Parrilla',
-    badge: '🔥 Menú QR & Comanda WhatsApp',
-    packageTier: 'Paquete Profesional',
+    badge: '🍽️ Menú QR & Comandas',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Menú digital interactivo en alta definición, comanda directa por WhatsApp para mesas, fotos de platillos y valoraciones locales en Google Maps.',
@@ -80,8 +80,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'pulse-metrics',
     title: 'PulseMetrics SaaS Analytics',
     nicheLabel: 'Fintech & Inteligencia de Negocios',
-    badge: '📊 Analítica MRR en Tiempo Real',
-    packageTier: 'Paquete Escalable / App IA',
+    badge: '📊 Analítica MRR',
+    packageTier: 'Plan Escalable IA',
     priceMxn: '$14,900 MXN',
     depositMxn: '$7,450 MXN (50% anticipo)',
     description: 'Suite analítica en tiempo real para negocios digitales con dashboards predictivos y monitoreo de ingresos recurrentes.',
@@ -97,8 +97,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'novapay-billing',
     title: 'NovaPay Facturación & Cobranza CFDI',
     nicheLabel: 'Fintech & Facturación CFDI 4.0',
-    badge: '💳 Cobro Anticipos & CFDI',
-    packageTier: 'Paquete Profesional',
+    badge: '💳 Cobro & CFDI',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Motor de cobros y facturación electrónica CFDI 4.0 con cálculo automático de IVA y control de anticipos del 50%.',
@@ -114,8 +114,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'la-olla-de-barro',
     title: 'La Olla de Barro — Menú del Día',
     nicheLabel: 'Restaurantes, Fondas & Dark Kitchens',
-    badge: '🍲 Menú de 6 Tiempos & WhatsApp',
-    packageTier: 'Paquete Profesional',
+    badge: '🍲 Menú del Día',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'App web gastronómica de comida corrida: menú de 6 tiempos ($129 MXN), comanda de cocina y despacho a WhatsApp.',
@@ -131,8 +131,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'dentcare-clinica',
     title: 'DentCare — Clínica Dental Especializada',
     nicheLabel: 'Salud, Odontología & Implantes',
-    badge: '🦷 Citas Médicas & Valoraciones',
-    packageTier: 'Paquete Profesional',
+    badge: '🦷 Citas Médicas',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Portal clínico con agenda de citas en tiempo real, catálogo de tratamientos dentales y testimonios verificados.',
@@ -148,8 +148,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'obramaestra-cad',
     title: 'ObraMaestra — Calculadora Civil & CAD',
     nicheLabel: 'Construcción, Ingeniería Civil & Planos',
-    badge: '🏗️ Planos CAD & Cuantificación',
-    packageTier: 'Paquete Escalable / App IA',
+    badge: '🏗️ Planos & CAD',
+    packageTier: 'Plan Escalable IA',
     priceMxn: '$14,900 MXN',
     depositMxn: '$7,450 MXN (50% anticipo)',
     description: 'Calculadora técnica para arquitectos y contratistas: estimación de blocks, cemento, varilla y exportación de presupuestos.',
@@ -165,8 +165,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'aircon-climas',
     title: 'AirCon — Climas & Minisplits Sonora',
     nicheLabel: 'Refrigeración & Climatización Sonora',
-    badge: '❄️ Cálculo de Toneladas & Citas',
-    packageTier: 'Paquete Esencial',
+    badge: '❄️ Climas & Citas',
+    packageTier: 'Plan Esencial',
     priceMxn: '$4,900 MXN',
     depositMxn: '$2,450 MXN (50% anticipo)',
     description: 'Calculadora de toneladas de refrigeración por metros cuadrados adaptada al calor sonorense y agenda de mantenimiento.',
@@ -182,8 +182,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'zenith-architects',
     title: 'Zenith Studio Arquitectura & Rentas',
     nicheLabel: 'Bienes Raíces & Villas San Carlos',
-    badge: '🏠 Inmobiliaria & Bienes Raíces',
-    packageTier: 'Paquete Profesional',
+    badge: '🏠 Bienes Raíces',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Catálogo de propiedades exclusivas, planos interactivos, galerías cinematográficas y contacto directo con asesores inmobiliarios.',
@@ -199,8 +199,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'luxury-hotel-guest-app',
     title: 'Luxury Hotel & Suites San Carlos (PWA)',
     nicheLabel: 'Hotelería, Turismo & Resorts de Lujo',
-    badge: '🏖️ App de Huésped PWA & Concierge',
-    packageTier: 'Paquete Escalable / App IA',
+    badge: '🏖️ App Huésped PWA',
+    packageTier: 'Plan Escalable IA',
     priceMxn: '$14,900 MXN',
     depositMxn: '$7,450 MXN (50% anticipo)',
     description: 'Aplicación web progresiva (PWA) de huésped: llave digital, control de clima de habitación y room service 24/7 sin app store.',
@@ -216,8 +216,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'limpiapro-servicios',
     title: 'LimpiaPro — Cotizador de Limpieza',
     nicheLabel: 'Limpieza Residencial, Oficinas & Airbnb',
-    badge: '🧹 Cotizador por m² & WhatsApp',
-    packageTier: 'Paquete Esencial',
+    badge: '🧹 Cotizador m²',
+    packageTier: 'Plan Esencial',
     priceMxn: '$4,900 MXN',
     depositMxn: '$2,450 MXN (50% anticipo)',
     description: 'Cotizador dinámico de servicios de limpieza residencial y comercial con cálculo instantáneo por superficie y extras.',
@@ -233,8 +233,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'lumina-store',
     title: 'Lumina Store — Boutique E-Commerce',
     nicheLabel: 'E-Commerce, Moda & Ropa de Playa',
-    badge: '🛍️ Catálogo con Carrito & WhatsApp',
-    packageTier: 'Paquete Profesional',
+    badge: '🛍️ Tienda & Carrito',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Tienda en línea de moda y ropa de lino con selector de tallas y colores, bolsa de compra persistente y checkout WhatsApp.',
@@ -250,8 +250,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'solartec-energia',
     title: 'Solartec — Paneles Solares & Ahorro CFE',
     nicheLabel: 'Energía Solar, Ahorro CFE & Sustentabilidad',
-    badge: '☀️ Calculadora Solar & Retorno ROI',
-    packageTier: 'Paquete Profesional',
+    badge: '☀️ Solar & Ahorro',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Calculadora de amortización solar que demuestra la eliminación de tarifa DAC y reducción del 95% del recibo de luz.',
@@ -267,8 +267,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'cinevault-v3',
     title: 'CineVault v3 — Streaming Social & Cine',
     nicheLabel: 'Media, Streaming de Video & Cineastas',
-    badge: '🎬 Streaming 4K & Watch Party',
-    packageTier: 'Paquete Escalable / App IA',
+    badge: '🎬 Streaming 4K',
+    packageTier: 'Plan Escalable IA',
     priceMxn: '$14,900 MXN',
     depositMxn: '$7,450 MXN (50% anticipo)',
     description: 'Plataforma de reproducción cinematográfica y streaming privado para creadores con chat sincronizado y salas virtuales.',
@@ -284,8 +284,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'kroma-visuals',
     title: 'Kroma San Carlos Yacht Charters',
     nicheLabel: 'Yates, Turismo Náutico & Experiencias',
-    badge: '⛵ Reserva de Yates & WhatsApp',
-    packageTier: 'Paquete Profesional',
+    badge: '⛵ Yates San Carlos',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Catálogo de embarcaciones y yates de lujo en San Carlos con cotizador por hora, selección de pasajeros y concierge.',
@@ -301,8 +301,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'studio-veloce',
     title: 'Studio Veloce Automotriz & Detailing',
     nicheLabel: 'Talleres Mecánicos & Car Detailing',
-    badge: '🛠️ Mecánica & Citas WhatsApp',
-    packageTier: 'Paquete Profesional',
+    badge: '🛠️ Mecánica & Citas',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Diagnósticos técnicos, cotización de servicios por WhatsApp, agenda de citas en línea y garantía de refacciones por escrito.',
@@ -318,8 +318,8 @@ export const PORTFOLIO_DEMO_ITEMS: DemoSliderItem[] = [
     slug: 'aura-creative',
     title: 'Aura Medical Spa & Cosmética',
     nicheLabel: 'Salud, Belleza & Medical Spa',
-    badge: '💆 Citas de Spa & Tratamientos',
-    packageTier: 'Paquete Profesional',
+    badge: '💆 Spa & Citas',
+    packageTier: 'Plan Profesional',
     priceMxn: '$8,900 MXN',
     depositMxn: '$4,450 MXN (50% anticipo)',
     description: 'Sitio web para spa médico y medicina estética con catálogo de procedimientos faciales, perfiles de especialistas y agenda.',
@@ -652,7 +652,11 @@ export default function ShoppableUgcSlider({
                   zIndex,
                   transition: 'all 0.55s cubic-bezier(0.25, 1, 0.5, 1)',
                 }}
-                className={`absolute w-[240px] xs:w-[265px] sm:w-[290px] md:w-[310px] h-[410px] xs:h-[440px] sm:h-[480px] md:h-[520px] rounded-[24px] sm:rounded-[28px] overflow-hidden cursor-pointer border ${
+                className={`absolute ${
+                  isCenter
+                    ? 'w-[82vw] max-w-[330px] sm:w-[290px] md:w-[310px]'
+                    : 'w-[240px] xs:w-[265px] sm:w-[290px] md:w-[310px]'
+                } h-[420px] xs:h-[445px] sm:h-[480px] md:h-[520px] rounded-[24px] sm:rounded-[28px] overflow-hidden cursor-pointer border ${
                   isCenter
                     ? 'border-cyan-400/80 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_35px_rgba(6,182,212,0.35)] ring-1 ring-cyan-400/40'
                     : 'border-white/15 shadow-2xl hover:border-cyan-400/40'
@@ -704,10 +708,10 @@ export default function ShoppableUgcSlider({
 
                 {/* BARRA SUPERIOR (Insignia del Boceto Wireframe + Nicho) */}
                 <div className="relative z-20 p-3 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/85 border border-sky-400/40 backdrop-blur-md shadow-md">
-                    <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
-                    <span className="text-[10px] font-mono font-extrabold text-sky-300 uppercase tracking-wider truncate max-w-[130px]">
-                      ✏️ BOCETO: {demo.badge}
+                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/85 border border-sky-400/40 backdrop-blur-md shadow-md max-w-full">
+                    <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0" />
+                    <span className="text-[10px] font-mono font-extrabold text-sky-300 uppercase tracking-wide whitespace-nowrap">
+                      {demo.badge}
                     </span>
                   </div>
                 </div>
@@ -754,9 +758,9 @@ export default function ShoppableUgcSlider({
                 <div className="relative z-20 p-3">
                   <div
                     onClick={(e) => openDemoModal(demo, e)}
-                    className="p-2.5 rounded-2xl bg-slate-900/85 hover:bg-slate-900 border border-white/25 hover:border-cyan-400/60 backdrop-blur-xl shadow-xl transition-all duration-200 flex items-center justify-between gap-2.5 group/card"
+                    className="p-2 sm:p-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-900 border border-white/25 hover:border-cyan-400/60 backdrop-blur-xl shadow-xl transition-all duration-200 flex items-center justify-between gap-2 sm:gap-2.5 group/card"
                   >
-                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/20 bg-black/50 shrink-0 relative p-1">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-white/20 bg-black/50 shrink-0 relative p-0.5 sm:p-1">
                       <img
                         src={demo.svgPreview}
                         alt={demo.title}
@@ -765,14 +769,14 @@ export default function ShoppableUgcSlider({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-xs font-bold text-white truncate leading-tight group-hover/card:text-cyan-300 transition-colors">
+                      <h4 className="text-xs font-bold text-white leading-tight group-hover/card:text-cyan-300 transition-colors">
                         {demo.packageTier}
                       </h4>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-xs font-black text-emerald-400">
+                      <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                        <span className="text-xs font-black text-emerald-400 whitespace-nowrap">
                           {demo.priceMxn}
                         </span>
-                        <span className="text-[10px] text-slate-400 truncate">
+                        <span className="text-[10px] text-slate-300 whitespace-nowrap">
                           (50% anticipo)
                         </span>
                       </div>
