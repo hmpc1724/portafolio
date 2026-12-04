@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Sparkles,
   CheckCircle2,
@@ -21,6 +21,14 @@ import { StripePayButtons } from '@/components/StripePayButtons';
 export default function ServicesAndPricingSection() {
   const [selectedPkgId, setSelectedPkgId] = useState<string>('profesional');
   const [selectedRecurringId, setSelectedRecurringId] = useState<string>('crecimiento_seo');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const tierParam = new URLSearchParams(window.location.search).get('tier');
+    if (tierParam && OFFICIAL_AGENCY_PACKAGES.some((p) => p.id === tierParam)) {
+      setSelectedPkgId(tierParam);
+    }
+  }, []);
 
   const formatMxn = (val: number) =>
     new Intl.NumberFormat('es-MX', {
@@ -103,7 +111,7 @@ export default function ServicesAndPricingSection() {
                   <span className="text-xs text-slate-500 dark:text-slate-400">MXN / pago único</span>
                 </div>
 
-                <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-950/90 border border-emerald-400/50 text-[11px] font-bold text-emerald-200 shadow-sm">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Inicia con 50% de anticipo: {formatMxn(pkg.depositMxn)} MXN
                 </div>
@@ -275,6 +283,37 @@ export default function ServicesAndPricingSection() {
               Una vez aprobado tu <strong>Boceto en Google Stitch y Demo en Vivo</strong>, inicia o liquida el{' '}
               <strong>{selectedPkg.name}</strong> ({formatMxn(selectedPkg.priceMxn)} MXN) de forma segura con Stripe.
             </p>
+          </div>
+        </div>
+
+        {/* Selector de plan sincronizado con Stripe */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950/85 border border-white/15">
+          <span className="text-xs font-bold text-slate-200">
+            Plan seleccionado para pago:
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {OFFICIAL_AGENCY_PACKAGES.map((pkg) => {
+              const active = selectedPkgId === pkg.id;
+              return (
+                <button
+                  key={pkg.id}
+                  type="button"
+                  onClick={() => setSelectedPkgId(pkg.id)}
+                  className={`px-3 py-2 rounded-xl text-left transition-all cursor-pointer border ${
+                    active
+                      ? 'bg-gradient-to-r from-indigo-500/35 to-cyan-500/30 border-cyan-400 text-white shadow-md'
+                      : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-300'
+                  }`}
+                >
+                  <div className="text-[11px] font-extrabold leading-tight truncate">
+                    {pkg.name}
+                  </div>
+                  <div className={`text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-cyan-300' : 'text-slate-400'}`}>
+                    {formatMxn(pkg.depositMxn)}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
