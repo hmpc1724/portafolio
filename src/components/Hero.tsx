@@ -1,16 +1,60 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown, Sparkles, Layers, Zap, ShieldCheck, FileDown } from 'lucide-react';
+import { ArrowDown, Sparkles, Layers, Zap, ShieldCheck, FileDown, Volume2, VolumeX } from 'lucide-react';
 import { PROFILE_INFO } from '@/data/projects';
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleAudio = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
+
   return (
     <section
       id="inicio"
-      className="relative pt-32 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col items-center text-center z-10"
+      className="relative overflow-hidden pt-32 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-8 z-10"
     >
+      {/* Background Studio Video + Contrast Overlay */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        <video
+          ref={videoRef}
+          src="/videos/hero-studio.mp4"
+          poster="/videos/hero-studio-poster.jpg"
+          autoPlay
+          muted={isMuted}
+          loop
+          playsInline
+          preload="metadata"
+          width={1280}
+          height={720}
+          className="w-full h-full object-cover object-[68%_center] opacity-35 dark:opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/75 to-slate-50 dark:from-slate-950/75 dark:via-slate-950/65 dark:to-slate-950/95" />
+      </div>
+
+      {/* Audio Toggle Button */}
+      <button
+        type="button"
+        onClick={toggleAudio}
+        aria-label={isMuted ? 'Activar audio del estudio' : 'Silenciar audio del estudio'}
+        className="absolute top-24 right-4 sm:right-8 z-20 px-3 py-1.5 rounded-full glass-panel text-[11px] font-bold text-slate-700 dark:text-cyan-200 border border-slate-300/60 dark:border-cyan-400/30 flex items-center gap-1.5 hover:scale-105 transition-all cursor-pointer"
+      >
+        {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
+        <span>{isMuted ? 'Audio Studio' : 'Sonido activo'}</span>
+      </button>
+
+      <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center text-center">
       {/* Profile Avatar with Liquid Glass Aura */}
       <div className="relative mb-5 group">
         <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-sky-400 via-indigo-500 to-rose-400 opacity-75 blur-md group-hover:opacity-100 transition-opacity duration-500 animate-pulse-subtle" />
@@ -133,6 +177,7 @@ export default function Hero() {
             Next.js & Type-Safe
           </span>
         </div>
+      </div>
       </div>
     </section>
   );
