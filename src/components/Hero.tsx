@@ -26,7 +26,7 @@ export default function Hero() {
       className="relative overflow-hidden pt-32 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-8 z-10"
     >
       {/* Background Studio Video + Contrast Overlay */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden bg-slate-950">
         <video
           ref={videoRef}
           src="/videos/hero-studio.mp4"
@@ -38,9 +38,9 @@ export default function Hero() {
           preload="metadata"
           width={1280}
           height={720}
-          className="w-full h-full object-cover object-[68%_center] opacity-55 dark:opacity-70"
+          className="w-full h-full object-cover object-[68%_center] opacity-75"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/60 to-slate-50/95 dark:from-slate-950/60 dark:via-slate-950/45 dark:to-slate-950/88" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/45 to-slate-950/85" />
       </div>
 
       {/* Audio Toggle Button */}
@@ -48,9 +48,9 @@ export default function Hero() {
         type="button"
         onClick={toggleAudio}
         aria-label={isMuted ? 'Activar audio del estudio' : 'Silenciar audio del estudio'}
-        className="absolute top-24 right-4 sm:right-8 z-20 px-3 py-1.5 rounded-full glass-panel text-[11px] font-bold text-slate-700 dark:text-cyan-200 border border-slate-300/60 dark:border-cyan-400/30 flex items-center gap-1.5 hover:scale-105 transition-all cursor-pointer"
+        className="absolute top-24 right-4 sm:right-8 z-20 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900 text-[11px] font-bold text-cyan-200 border border-cyan-400/35 flex items-center gap-1.5 backdrop-blur-md hover:scale-105 transition-all cursor-pointer"
       >
-        {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
+        {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-300" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
         <span>{isMuted ? 'Audio Studio' : 'Sonido activo'}</span>
       </button>
 
@@ -77,22 +77,22 @@ export default function Hero() {
       </div>
 
       {/* Availability Status Badge */}
-      <div className="glass-pill mb-6 text-slate-800 dark:text-slate-200 border-sky-400/30 shadow-sm animate-pulse-subtle">
+      <div className="glass-pill mb-6 bg-slate-950/75 text-slate-100 border-sky-400/40 shadow-sm animate-pulse-subtle">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
-        <span className="text-xs font-semibold tracking-wide uppercase text-sky-600 dark:text-sky-300">
+        <span className="text-xs font-semibold tracking-wide uppercase text-sky-300">
           {PROFILE_INFO.status}
         </span>
       </div>
 
       {/* Main Headline */}
-      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl leading-[1.12]">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.12] drop-shadow-lg">
         Experiencias web en{' '}
         <span className="text-gradient-liquid">cristal líquido</span> y código de alto impacto.
       </h1>
 
       {/* Subtitle */}
-      <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-        Soy <strong className="font-semibold text-slate-900 dark:text-white">{PROFILE_INFO.name}</strong>,{' '}
+      <p className="mt-6 text-lg sm:text-xl text-slate-200 max-w-2xl leading-relaxed drop-shadow">
+        Soy <strong className="font-semibold text-white">{PROFILE_INFO.name}</strong>,{' '}
         {PROFILE_INFO.role}. Creo interfaces con microinteracciones de vidrio esmerilado, gradientes animados y arquitectura full stack de ultra rendimiento.
       </p>
 
