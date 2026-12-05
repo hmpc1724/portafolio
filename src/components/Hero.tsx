@@ -38,9 +38,9 @@ export default function Hero() {
           preload="metadata"
           width={1280}
           height={720}
-          className="w-full h-full object-cover object-[68%_center] opacity-35 dark:opacity-50"
+          className="w-full h-full object-cover object-[68%_center] opacity-55 dark:opacity-70"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/75 to-slate-50 dark:from-slate-950/75 dark:via-slate-950/65 dark:to-slate-950/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/60 to-slate-50/95 dark:from-slate-950/60 dark:via-slate-950/45 dark:to-slate-950/88" />
       </div>
 
       {/* Audio Toggle Button */}
