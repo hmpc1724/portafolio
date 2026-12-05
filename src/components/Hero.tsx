@@ -29,17 +29,19 @@ export default function Hero() {
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden bg-slate-950">
         <video
           ref={videoRef}
-          src="/videos/hero-studio.mp4"
           poster="/videos/hero-studio-poster.jpg"
           autoPlay
           muted={isMuted}
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           width={1280}
           height={720}
           className="w-full h-full object-cover object-[68%_center] opacity-75"
-        />
+        >
+          <source src="/videos/hero-studio.webm" type="video/webm" />
+          <source src="/videos/hero-studio.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/45 to-slate-950/85" />
       </div>
 

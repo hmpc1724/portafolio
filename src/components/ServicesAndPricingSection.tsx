@@ -156,7 +156,7 @@ export default function ServicesAndPricingSection() {
                   }`}
                 >
                   <Wand2 className="w-4 h-4" />
-                  <span>Abrir en Radar (Stitch → Demo)</span>
+                  <span>Solicitar Demo — HP Digital &amp; AI Agency</span>
                 </a>
                 <a
                   href={buildWhatsAppQuoteUrl(pkg.name, pkg.priceMxn, pkg.depositMxn)}
