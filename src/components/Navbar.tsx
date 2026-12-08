@@ -48,8 +48,8 @@ export default function Navbar() {
       subtitle: 'Bienvenida',
       href: '/#inicio',
       icon: Home,
-      gradient: 'from-sky-400 to-blue-600',
-      glow: 'hover:border-sky-400/50',
+      gradient: 'from-sky-400 to-blue-600 shadow-sky-500/30',
+      glow: 'hover:border-sky-400/60',
       external: false,
     },
     {
@@ -57,8 +57,8 @@ export default function Navbar() {
       subtitle: 'Perfil',
       href: '/#sobre-mi',
       icon: User,
-      gradient: 'from-indigo-400 to-purple-600',
-      glow: 'hover:border-indigo-400/50',
+      gradient: 'from-indigo-400 to-purple-600 shadow-indigo-500/30',
+      glow: 'hover:border-indigo-400/60',
       external: false,
     },
     {
@@ -66,8 +66,8 @@ export default function Navbar() {
       subtitle: '21 demos',
       href: '/#proyectos',
       icon: Layers,
-      gradient: 'from-cyan-400 to-teal-600',
-      glow: 'hover:border-cyan-400/50',
+      gradient: 'from-cyan-400 to-teal-600 shadow-cyan-500/30',
+      glow: 'hover:border-cyan-400/60',
       external: false,
     },
     {
@@ -75,8 +75,8 @@ export default function Navbar() {
       subtitle: '$4,900+',
       href: '/#paquetes',
       icon: Rocket,
-      gradient: 'from-emerald-400 to-teal-600',
-      glow: 'hover:border-emerald-400/50',
+      gradient: 'from-emerald-400 to-teal-600 shadow-emerald-500/30',
+      glow: 'hover:border-emerald-400/60',
       external: false,
     },
     {
@@ -84,8 +84,8 @@ export default function Navbar() {
       subtitle: 'Avalados',
       href: '/#certificados',
       icon: Award,
-      gradient: 'from-amber-400 to-orange-500',
-      glow: 'hover:border-amber-400/50',
+      gradient: 'from-amber-400 to-orange-500 shadow-amber-500/30',
+      glow: 'hover:border-amber-400/60',
       external: false,
     },
     {
@@ -93,8 +93,8 @@ export default function Navbar() {
       subtitle: 'Web & IA ↗',
       href: 'https://agencia-liquid-glass.agencia-liquid-glass.workers.dev',
       icon: ExternalLink,
-      gradient: 'from-rose-400 to-purple-600',
-      glow: 'hover:border-rose-400/50',
+      gradient: 'from-rose-400 to-purple-600 shadow-rose-500/30',
+      glow: 'hover:border-rose-400/60',
       external: true,
     },
   ];
@@ -162,10 +162,10 @@ export default function Navbar() {
                   href={item.href}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
-                  className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/5 dark:bg-white/[0.05] hover:bg-slate-900/10 dark:hover:bg-white/[0.1] border border-slate-300/50 dark:border-white/10 ${item.glow} transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0`}
+                  className={`group glass-panel-interactive glass-shimmer flex items-center gap-2 px-2.5 py-1.5 rounded-xl ${item.glow} whitespace-nowrap shrink-0`}
                 >
                   <span
-                    className={`w-7 h-7 rounded-lg bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0`}
+                    className={`w-7 h-7 rounded-lg bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform duration-300 shrink-0`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </span>
