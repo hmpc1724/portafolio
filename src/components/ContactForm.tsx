@@ -117,11 +117,11 @@ export default function ContactForm() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 max-w-5xl mx-auto items-stretch">
 
         {/* Contact Info Panel */}
-        <div className="lg:col-span-2 flex flex-col gap-5">
-          <div className="glass-panel p-6 flex flex-col gap-4">
+        <aside className="lg:col-span-2 flex flex-col gap-5">
+          <div className="glass-panel p-6 flex flex-col justify-between gap-4 flex-1">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Información de contacto</h3>
 
             {/* Email */}
@@ -213,47 +213,10 @@ export default function ContactForm() {
               ))}
             </div>
           </div>
-
-          {/* Modo de Pago Seguro con Stripe */}
-          <div className="glass-panel p-6 space-y-3 border border-sky-400/30">
-            <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-sky-500" />
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                Pago en Línea Seguro con Stripe
-              </h3>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Paga tu anticipo del 50% o liquidación con tarjeta de forma segura sin exponer tus datos bancarios.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a
-                href="#modo-pago"
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-all"
-              >
-                <CreditCard className="w-3.5 h-3.5" />
-                <span>Pagar con Stripe</span>
-              </a>
-              <a
-                href={`${PROFILE_INFO.whatsappUrl}?text=${encodeURIComponent(
-                  'Hola 👋, prefiero pagar por transferencia bancaria. ¿Me compartes los datos?'
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>Transferencia por WhatsApp</span>
-              </a>
-            </div>
-            <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-              <span>Procesado por Stripe. Nunca guardamos datos de tarjetas.</span>
-            </p>
-          </div>
-        </div>
+        </aside>
 
         {/* Contact Form Panel */}
-        <div className="lg:col-span-3 glass-panel p-6 sm:p-8">
+        <div className="lg:col-span-3 glass-panel p-6 sm:p-8 flex flex-col justify-between">
           {submitStatus === 'success' ? (
             <div className="flex flex-col items-center text-center py-10 gap-4">
               <div className="w-16 h-16 rounded-full bg-emerald-400/15 flex items-center justify-center">
@@ -460,6 +423,46 @@ export default function ContactForm() {
               </p>
             </form>
           )}
+        </div>
+      </div>
+
+      {/* Modo de Pago Seguro con Stripe (Ancho completo uniforme sin huecos) */}
+      <div className="max-w-5xl mx-auto mt-6 glass-panel-elevated p-6 sm:p-7 border border-sky-400/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="space-y-1.5 max-w-xl">
+          <div className="flex items-center gap-2">
+            <CreditCard className="w-4 h-4 text-sky-500" />
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              Pago en Línea Seguro con Stripe
+            </h3>
+          </div>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Paga tu anticipo del 50% o liquidación con tarjeta de forma segura sin exponer tus datos bancarios.
+          </p>
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <span>Procesado por Stripe. Nunca guardamos datos de tarjetas.</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a
+            href="#modo-pago"
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-all"
+          >
+            <CreditCard className="w-4 h-4" />
+            <span>Pagar con Stripe</span>
+          </a>
+          <a
+            href={`${PROFILE_INFO.whatsappUrl}?text=${encodeURIComponent(
+              'Hola 👋, prefiero pagar por transferencia bancaria. ¿Me compartes los datos?'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all"
+          >
+            <Phone className="w-4 h-4" />
+            <span>Transferencia por WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>
