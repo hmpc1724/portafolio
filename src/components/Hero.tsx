@@ -106,7 +106,7 @@ export default function Hero() {
           className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group"
         >
           <Layers className="w-4 h-4 text-sky-200 group-hover:rotate-6 transition-transform" />
-          Ver 10 Proyectos Demo
+          Ver 21 Proyectos Demo
           <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
         </a>
 
