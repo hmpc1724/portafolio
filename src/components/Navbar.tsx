@@ -4,7 +4,19 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
+import {
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ArrowUpRight,
+  Home,
+  User,
+  Award,
+  Layers,
+  Rocket,
+  ExternalLink,
+} from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { PROFILE_INFO } from '@/data/projects';
 
@@ -30,14 +42,61 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, []);
 
-  const navLinks = [
-    { name: 'Inicio', href: '/#inicio' },
-    { name: 'Sobre mí', href: '/#sobre-mi' },
-    { name: 'Certificados', href: '/#certificados' },
-    { name: 'Proyectos', href: '/#proyectos' },
-    { name: 'Mexicali', href: '/mexicali' },
-    { name: 'Paquetes', href: '/#paquetes' },
-    { name: 'Contacto', href: '/#contacto' },
+  const navItems = [
+    {
+      name: 'Inicio',
+      subtitle: 'Bienvenida',
+      href: '/#inicio',
+      icon: Home,
+      gradient: 'from-sky-400 to-blue-600',
+      glow: 'hover:border-sky-400/50',
+      external: false,
+    },
+    {
+      name: 'Sobre mí',
+      subtitle: 'Perfil',
+      href: '/#sobre-mi',
+      icon: User,
+      gradient: 'from-indigo-400 to-purple-600',
+      glow: 'hover:border-indigo-400/50',
+      external: false,
+    },
+    {
+      name: 'Proyectos',
+      subtitle: '21 demos',
+      href: '/#proyectos',
+      icon: Layers,
+      gradient: 'from-cyan-400 to-teal-600',
+      glow: 'hover:border-cyan-400/50',
+      external: false,
+    },
+    {
+      name: 'Paquetes',
+      subtitle: '$4,900+',
+      href: '/#paquetes',
+      icon: Rocket,
+      gradient: 'from-emerald-400 to-teal-600',
+      glow: 'hover:border-emerald-400/50',
+      external: false,
+    },
+    {
+      name: 'Certificados',
+      subtitle: 'Avalados',
+      href: '/#certificados',
+      icon: Award,
+      gradient: 'from-amber-400 to-orange-500',
+      glow: 'hover:border-amber-400/50',
+      external: false,
+    },
+    {
+      name: 'Agencia',
+      subtitle: 'Web & IA ↗',
+      href: 'https://agencia-liquid-glass.agencia-liquid-glass.workers.dev',
+      icon: ExternalLink,
+      gradient: 'from-rose-400 to-purple-600',
+      glow: 'hover:border-rose-400/50',
+      external: true,
+    },
   ];
 
   if (pathname?.startsWith('/demo/animalia-esencial')) {
@@ -93,17 +152,34 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-white/10 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+          {/* Desktop Navigation Links — Cuadros Liquid Glass (iOS / macOS) */}
+          <nav aria-label="Menú principal" className="hidden lg:flex items-center gap-1.5">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/5 dark:bg-white/[0.05] hover:bg-slate-900/10 dark:hover:bg-white/[0.1] border border-slate-300/50 dark:border-white/10 ${item.glow} transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0`}
+                >
+                  <span
+                    className={`w-7 h-7 rounded-lg bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-[11px] font-extrabold text-slate-800 dark:text-white">
+                      {item.name}
+                    </span>
+                    <span className="text-[9px] text-slate-500 dark:text-slate-400 font-medium hidden xl:block">
+                      {item.subtitle}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Action Icons: Theme Toggle & Contact CTA */}
@@ -126,20 +202,9 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Agencia Link */}
-            <a
-              href="https://agencia-liquid-glass.agencia-liquid-glass.workers.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-3 py-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Agencia</span>
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-            </a>
-
             {/* CTA Button */}
             <a
-              href="#contacto"
+              href="/#contacto"
               className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/20 hover:shadow-sky-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               <span>Cotizar Proyecto</span>
@@ -157,27 +222,52 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Navigation Drawer — Cuadros 2x3 estilo iOS / macOS */}
         {mobileMenuOpen && (
-          <div className="lg:hidden pt-4 pb-2 border-t border-slate-200/50 dark:border-white/10 mt-3 flex flex-col gap-1">
-            {navLinks.map((link) => (
+          <div className="lg:hidden pt-3 pb-2 border-t border-slate-200/50 dark:border-white/10 mt-3 space-y-3">
+            <nav aria-label="Menú principal móvil" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="glass-panel-interactive rounded-2xl p-3 flex items-center gap-3"
+                  >
+                    <span
+                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-md shrink-0`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="flex flex-col leading-tight min-w-0">
+                      <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                        {item.name}
+                      </span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                        {item.subtitle}
+                      </span>
+                    </span>
+                  </a>
+                );
+              })}
+            </nav>
+            <div className="grid grid-cols-2 gap-2.5">
               <a
-                key={link.name}
-                href={link.href}
+                href="/mexicali"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors"
+                className="px-3.5 py-2.5 rounded-xl glass-panel text-center text-xs font-bold text-slate-800 dark:text-slate-200"
               >
-                {link.name}
+                Demos Mexicali
               </a>
-            ))}
-            <div className="pt-2">
               <a
-                href="#contacto"
+                href="/#contacto"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center flex items-center justify-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/20"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-semibold"
               >
-                Cotizar Proyecto
-                <ArrowUpRight className="w-4 h-4" />
+                Cotizar Proyecto <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
