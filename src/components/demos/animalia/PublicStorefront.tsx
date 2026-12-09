@@ -9,6 +9,8 @@ import {
   CreditCard,
   Crown,
   HeartPulse,
+  MapPin,
+  MessageCircle,
   Moon,
   PawPrint,
   Pill,
@@ -16,6 +18,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Sparkles,
+  Star,
   Tag,
   Trash2,
   X,
@@ -848,6 +851,87 @@ export default function PublicStorefront({
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* RESEÑAS VERIFICADAS Y UBICACIÓN */}
+      <section id="resenas" className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Confianza Comprobada
+            </p>
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+              Reseñas de Familias en Guaymas
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> 4.9 / 5.0 en Google Maps
+          </span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            {
+              author: 'Laura M.',
+              pet: 'Mamá de Max (Golden)',
+              quote:
+                'Excelente trato desde que entras. Nos explicaron cada vacuna con mucha paciencia y su expediente quedó listo en línea.',
+            },
+            {
+              author: 'Carlos R.',
+              pet: 'Papá de Luna (Gata)',
+              quote:
+                'El agente de citas nos atendió de noche por WhatsApp y resolvieron la urgencia de nuestra gatita a primera hora.',
+            },
+            {
+              author: 'Sofía G.',
+              pet: 'Mamá de Toby (Schnauzer)',
+              quote:
+                'La mejor clínica en Col. Petrolera. Con la membresía ahorramos en baño, farmacia y siempre hay espacio.',
+            },
+          ].map((rev) => (
+            <article
+              key={rev.author}
+              className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/60"
+            >
+              <div className="flex items-center gap-0.5 text-amber-400">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-amber-400" />
+                ))}
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                “{rev.quote}”
+              </p>
+              <div className="mt-4 border-t border-slate-100 pt-3 dark:border-white/10">
+                <p className="text-xs font-extrabold text-slate-900 dark:text-white">{rev.author}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{rev.pet}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 to-cyan-50/80 p-5 dark:border-teal-500/25 dark:from-slate-900/80 dark:to-slate-900/60">
+          <div className="space-y-1">
+            <p className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+              <MapPin className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+              Col. Petrolera, Guaymas, Sonora · Lunes a Sábado 9:00 AM – 7:00 PM
+            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Urgencias nocturnas y citas directas al {CLINIC_WHATSAPP}
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/${CLINIC_WHATSAPP_WA}?text=${encodeURIComponent(
+              'Hola Animalia, vi su portal web y me gustaría agendar una cita o pedir información.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:bg-emerald-500"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Directo
+          </a>
         </div>
       </section>
 
