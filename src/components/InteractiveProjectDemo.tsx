@@ -24,6 +24,8 @@ import {
   Tv,
 } from 'lucide-react';
 import { Project } from '@/types';
+import { PROJECTS } from '@/data/projects';
+import { DemoTier, DemoTierBar, EscalableAiPanel, EsencialLandingPreview } from './DemoTierBar';
 import InteractiveNicheBoceto from './InteractiveNicheBoceto';
 import MexicaliDentalDemo from './mexicali/MexicaliDentalDemo';
 import MexicaliTallerDemo from './mexicali/MexicaliTallerDemo';
@@ -34,7 +36,10 @@ interface InteractiveProjectDemoProps {
   project: Project;
 }
 
-export default function InteractiveProjectDemo({ project }: InteractiveProjectDemoProps) {
+export default function InteractiveProjectDemo({ project: initialProject }: InteractiveProjectDemoProps) {
+  const [activeSlug, setActiveSlug] = useState<string>(initialProject.slug);
+  const [tier, setTier] = useState<DemoTier>('pro');
+  const project = PROJECTS.find((p) => p.slug === activeSlug) ?? initialProject;
   // E-commerce Interactive State
   const [cartCount, setCartCount] = useState<number>(1);
   const [selectedColor, setSelectedColor] = useState<string>('Cristal Cian');
@@ -114,6 +119,19 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
         </span>
       </div>
 
+      {/* BARRA UNIFICADA: SELECTOR DE NICHO + TIPO DE PÁGINA (ESENCIAL / PRO / ESCALABLE) */}
+      <DemoTierBar
+        projects={PROJECTS}
+        activeSlug={activeSlug}
+        onSelectSlug={setActiveSlug}
+        tier={tier}
+        onSelectTier={setTier}
+      />
+
+      {tier === 'esencial' ? (
+        <EsencialLandingPreview project={project} />
+      ) : (
+        <>
       {/* SWITCH MAESTRO DE TRANSFORMACIÓN: BOCETO ⇄ LIQUID GLASS */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-slate-900/90 via-slate-950/95 to-slate-900/90 border border-white/15 backdrop-blur-2xl shadow-xl mb-6">
         <div className="flex items-center gap-2">
@@ -817,6 +835,10 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
           </div>
         </div>
       )}
+        </>
+      )}
+
+      {tier === 'escalable' && <EscalableAiPanel project={project} />}
     </div>
   );
 }
