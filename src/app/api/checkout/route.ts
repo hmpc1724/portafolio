@@ -66,8 +66,7 @@ export async function POST(req: Request) {
     if (business) form.set('metadata[business]', business);
 
     const idempotencyKey =
-      req.headers.get('x-idempotency-key')?.slice(0, 64) ||
-      `checkout_${ip}_${tier}_${kind}_${Math.floor(Date.now() / 30_000)}`;
+      req.headers.get('x-idempotency-key')?.slice(0, 64) || crypto.randomUUID();
 
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',

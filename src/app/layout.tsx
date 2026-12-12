@@ -77,7 +77,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                   '@type': 'LocalBusiness',
                   name: 'Liquid Glass Digital & AI Agency — Héctor Palomares',
                   url: SITE_URL,
-                  telephone: '+526222259974',
                   address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Guaymas',

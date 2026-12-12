@@ -5,9 +5,14 @@
 const buckets = new Map<string, number[]>();
 
 export function getClientIp(req: Request): string {
+  // Prioriza encabezados inyectados por el edge proxy (Cloudflare / Vercel / Nginx)
+  const cfIp = req.headers.get('cf-connecting-ip');
+  if (cfIp) return cfIp.trim();
+  const realIp = req.headers.get('x-real-ip');
+  if (realIp) return realIp.trim();
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
-  return req.headers.get('cf-connecting-ip') || 'unknown';
+  return 'unknown';
 }
 
 export function checkRateLimit(key: string, maxRequests: number, windowMs: number): boolean {
