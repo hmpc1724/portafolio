@@ -98,7 +98,8 @@ export async function POST(req: Request) {
       emailSent = true;
     }
 
-    if (!emailSent && !savedLocally) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    if (!emailSent && (isProduction || !savedLocally)) {
       return NextResponse.json<ApiResponse>(
         {
           success: false,
@@ -114,7 +115,7 @@ export async function POST(req: Request) {
       {
         success: true,
         message: '¡Mensaje recibido! Te contactaré pronto para mostrarte tu boceto en Google Stitch.',
-        data: safeData,
+        data: { id: safeData.id },
       },
       { status: 200 }
     );

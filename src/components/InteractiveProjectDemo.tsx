@@ -29,6 +29,7 @@ import MexicaliDentalDemo from './mexicali/MexicaliDentalDemo';
 import MexicaliTallerDemo from './mexicali/MexicaliTallerDemo';
 import MexicaliB2BDemo from './mexicali/MexicaliB2BDemo';
 import NightAgentBookingDemo from './NightAgentBookingDemo';
+import DataAnalyticsDemo from './DataAnalyticsDemo';
 
 interface InteractiveProjectDemoProps {
   project: Project;
@@ -817,6 +818,8 @@ export default function InteractiveProjectDemo({ project }: InteractiveProjectDe
           </div>
         </div>
       )}
+      {/* 📊 11. ANÁLISIS DE DATOS & BI */}
+      {project.category === 'analisis-datos' && <DataAnalyticsDemo slug={project.slug} />}
     </div>
   );
 }
