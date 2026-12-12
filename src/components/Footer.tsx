@@ -43,7 +43,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-[220px]">
-              Diseñador y Desarrollador Full Stack Senior. Cristal Líquido UI + Código de Alto Rendimiento.
+              Desarrollador Web Full Stack & Analista de Datos. Diseño Liquid Glass + Soluciones con Datos.
             </p>
             <div className="flex items-center gap-2">
               {Object.entries(PROFILE_INFO.social).map(([name, url]) => {

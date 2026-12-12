@@ -12,7 +12,8 @@ export type ProjectCategory =
   | 'construccion'
   | 'servicios'
   | 'sustentabilidad'
-  | 'media';
+  | 'media'
+  | 'analisis-datos';
 
 export interface Project {
   id: string;

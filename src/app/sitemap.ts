@@ -1,7 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { PROJECTS } from '@/data/projects';
 
-const SITE_URL = 'https://portafolio.agencia-liquid-glass.workers.dev';
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://portafolio.agencia-liquid-glass.workers.dev');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -2,6 +2,7 @@ import { Project, Certificate } from '@/types';
 
 export const CATEGORIES = [
   { id: 'all', label: 'Todos los Nichos' },
+  { id: 'analisis-datos', label: '📊 Análisis de Datos & BI' },
   { id: 'saas-ia', label: '🏢 SaaS & IA' },
   { id: 'gastronomia', label: '🍲 Restaurantes & Guisos' },
   { id: 'salud', label: '🏥 Salud & Dental' },
@@ -15,6 +16,94 @@ export const CATEGORIES = [
 ] as const;
 
 export const PROJECTS: Project[] = [
+  // 📊 ANÁLISIS DE DATOS & BI
+  {
+    id: 'proj-data-comercial',
+    slug: 'analisis-comercial-refaccionaria',
+    title: 'Análisis Comercial — Refaccionaria Automotriz',
+    category: 'analisis-datos',
+    categoryLabel: 'Análisis de Datos & BI',
+    nicheLabel: 'Ventas, Rentabilidad & Pareto 80/20',
+    description: 'Pipeline completo SQL + Python (pandas) + Excel + Streamlit sobre 210 órdenes reales de refacciones con limpieza de datos, margen bruto y retención.',
+    longDescription: 'Proyecto integrador de Análisis Comercial (Jul–Dic 2026) sobre una refaccionaria automotriz en Guaymas/Empalme/San Carlos. Incluye auditoría de duplicados, normalización de zonas, imputación consistente de precios nulos entre SQLite y pandas, análisis Pareto 80/20 (79.15% del ingreso en 7 clientes), reporte Excel multi-hoja con fórmulas y dashboard interactivo en Streamlit.',
+    image: '/images/projects/analisis-comercial.png',
+    stack: ['SQL (SQLite)', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
+    features: [
+      'Auditoría de calidad y deduplicación con ROW_NUMBER() y drop_duplicates()',
+      'Cálculo de margen bruto (41.29%) y utilidad neta por categoría y zona',
+      'Análisis Pareto 80/20 de clientes y detección de cuentas inactivas con LEFT JOIN',
+      'Libro Excel automatizado con fórmulas SUMIF/COUNTIF/IFERROR y 3 gráficas PNG',
+      'Dashboard interactivo en Streamlit con filtros por zona, segmento y mes'
+    ],
+    demoUrl: '/proyecto/analisis-comercial-refaccionaria',
+    githubUrl: 'https://github.com/hmpc1724/sql-y-pandas-ordenes',
+    clientGoal: 'Identificar fugas por cancelaciones (12.38%), reactivar talleres sin compras y priorizar categorías de mayor margen.',
+    metrics: [
+      { label: 'Ingresos', value: '$506,985' },
+      { label: 'Margen Bruto', value: '41.29%' },
+      { label: 'Pareto Top 7', value: '79.15%' }
+    ],
+    featured: true,
+    accentColor: '#10b981'
+  },
+  {
+    id: 'proj-data-mantenimiento',
+    slug: 'analisis-mantenimiento-industrial',
+    title: 'Analista de Mantenimiento Industrial (MTTR / MTBF)',
+    category: 'analisis-datos',
+    categoryLabel: 'Análisis de Datos & BI',
+    nicheLabel: 'Confiabilidad, Fallas & Costos de Paro',
+    description: 'Evaluación de confiabilidad industrial sobre 10 equipos críticos y 180 órdenes de trabajo: MTTR, MTBF, disponibilidad (%) y costo preventivo vs. correctivo.',
+    longDescription: 'Análisis de confiabilidad y costos de mantenimiento para planta industrial (Jul–Dic 2026). Modela el impacto real sumando gasto directo ($1.53M MXN) y lucro cesante por paros ($3.11M MXN). Detecta equipos críticos bajo meta 97.5% (EQ-03 Empacadora en 95.60%), modos de falla dominantes (Falla Eléctrica vs. Fuga/Sello) y backlog abierto.',
+    image: '/images/projects/analisis-mantenimiento.png',
+    stack: ['SQL (SQLite)', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
+    features: [
+      'Cálculo en SQL y pandas de MTTR, MTBF y Disponibilidad (%) por equipo',
+      'Matriz de criticidad automática y Pareto de modos de falla correctivos',
+      'Comparativa financiera Preventivo vs. Correctivo (4.6x más caro por emergencia)',
+      'Control de backlog operativo (18 órdenes abiertas / 64.9 h pendientes)',
+      'Dashboard Streamlit para Gerencia de Planta con filtros por área y criticidad'
+    ],
+    demoUrl: '/proyecto/analisis-mantenimiento-industrial',
+    githubUrl: 'https://github.com/hmpc1724/analisis-mantenimiento-industrial',
+    clientGoal: 'Reducir el 84.89% de gasto reactivo en emergencias y elevar la disponibilidad de equipos Criticidad A sobre 97.5%.',
+    metrics: [
+      { label: 'Impacto Total', value: '$4.64M' },
+      { label: 'Gasto Reactivo', value: '84.89%' },
+      { label: 'EQ-03 Disp.', value: '95.60%' }
+    ],
+    featured: true,
+    accentColor: '#f59e0b'
+  },
+  {
+    id: 'proj-data-operaciones',
+    slug: 'analisis-operaciones-modelo-estrella',
+    title: 'Analista de Operaciones — Modelo Estrella & OEE',
+    category: 'analisis-datos',
+    categoryLabel: 'Análisis de Datos & BI',
+    nicheLabel: 'Producción OEE, Inventarios ABC & Costeo',
+    description: 'Modelo dimensional Estrella (2 dimensiones, 3 tablas de hechos) integrando OEE por turno, inventarios ABC/DOH y desviación de costeo real vs. estándar.',
+    longDescription: 'Proyecto avanzado de Operaciones que cruza 240 corridas de producción, 48 cortes de inventario y 48 cierres de costeo (Jul–Dic 2026). Identifica la brecha de OEE entre turno Matutino (85–86%) y Nocturno (63–65%), 27 días de quiebre de stock en SKUs clave y $645,603 MXN de fuga operativa entre sobrecosto y scrap.',
+    image: '/images/projects/analisis-operaciones.png',
+    stack: ['Star Schema SQL', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
+    features: [
+      'Modelo Estrella con dim_skus, dim_lineas y 3 tablas de hechos conectadas',
+      'Cálculo de OEE (Disponibilidad × Rendimiento × Calidad) y Pzas/Hora-Hombre',
+      'Clasificación ABC de inventarios, rotación semestral, DOH y quiebres de stock',
+      'Análisis de Costeo Real vs. Estándar y cuantificación de merma/scrap',
+      'Dashboard Streamlit multi-pestaña (Producción, Inventarios y Costeo)'
+    ],
+    demoUrl: '/proyecto/analisis-operaciones-modelo-estrella',
+    githubUrl: 'https://github.com/hmpc1724/analisis-operaciones-avanzado',
+    clientGoal: 'Estabilizar el turno nocturno (L3), eliminar quiebres de stock en SKU-05/SKU-02 y frenar el sobrecosto de fin de año.',
+    metrics: [
+      { label: 'OEE Nocturno', value: '63.4%' },
+      { label: 'Fuga Operativa', value: '$645.6K' },
+      { label: 'Quiebres Crít.', value: '2 SKUs' }
+    ],
+    featured: true,
+    accentColor: '#38bdf8'
+  },
   // 🏢 NICHO 1: SAAS & IA
   {
     id: 'proj-pulse',
@@ -37,7 +126,7 @@ export const PROJECTS: Project[] = [
       'Autenticación multifactor y roles granulares de equipo'
     ],
     demoUrl: '/proyecto/pulse-metrics?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Reducir el tiempo necesario para tomar decisiones de negocio mediante analítica predictiva accesible.',
     metrics: [
       { label: 'Eventos/seg', value: '15.000+' },
@@ -68,7 +157,7 @@ export const PROJECTS: Project[] = [
       'Alertas de retención preventiva antes de la fecha de expiración de tarjetas'
     ],
     demoUrl: '/proyecto/novapay-billing?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Automatizar la facturación empresarial reduciendo la fricción de pago a cero.',
     metrics: [
       { label: 'Volumen procesado', value: '$2.4M+' },
@@ -101,7 +190,7 @@ export const PROJECTS: Project[] = [
       'Diseño mobile-first ultra ligero adaptado para pantallas de celular'
     ],
     demoUrl: '/demos/la-olla-de-barro.html',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Eliminar el pago de altas comisiones a apps de delivery y centralizar los pedidos por WhatsApp.',
     metrics: [
       { label: 'Ahorro Comisión', value: '30% por orden' },
@@ -134,7 +223,7 @@ export const PROJECTS: Project[] = [
       'Optimización SEO local para dominar las búsquedas en Google Maps'
     ],
     demoUrl: '/proyecto/dentcare-clinica?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Multiplicar las citas de pacientes cualificados para tratamientos de alto valor.',
     metrics: [
       { label: 'Nuevos Pacientes', value: '+45%' },
@@ -165,7 +254,7 @@ export const PROJECTS: Project[] = [
       'Modo Boceto Wireframe y acabado Liquid Glass listo para producción'
     ],
     demoUrl: '/proyecto/huellacare-veterinaria-24-7?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Capturar el 100% de citas nocturnas y de fin de semana sin pagar recepcionista 24 horas.',
     metrics: [
       { label: 'Citas Nocturnas', value: '+58%' },
@@ -196,7 +285,7 @@ export const PROJECTS: Project[] = [
       'Integración con paquetes mensuales y seguimiento de prospectos'
     ],
     demoUrl: '/proyecto/apexfit-gimnasio-ia?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Convertir mensajes nocturnos de redes sociales en visitas presenciales e inscripciones al día siguiente.',
     metrics: [
       { label: 'Clases Muestra', value: '+64%' },
@@ -229,7 +318,7 @@ export const PROJECTS: Project[] = [
       'Exportación de planos acotados en PDF para presentación ante clientes'
     ],
     demoUrl: '/proyecto/obramaestra-cad?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Reducir el desperdicio de insumos en obra hasta en un 18% y acelerar presupuestos.',
     metrics: [
       { label: 'Modelos Escalera', value: '+35 SVG' },
@@ -260,7 +349,7 @@ export const PROJECTS: Project[] = [
       'Integración con reseñas verificadas de Google Maps'
     ],
     demoUrl: '/proyecto/aircon-climas?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Captar llamadas de emergencia de refrigeración y cerrar servicios al instante.',
     metrics: [
       { label: 'Tiempo Respuesta', value: '< 45 min' },
@@ -291,7 +380,7 @@ export const PROJECTS: Project[] = [
       'Descarga segura de pliegos técnicos mediante enlace con caducidad'
     ],
     demoUrl: '/proyecto/zenith-architects?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Transmitir vanguardia tecnológica y rigor constructivo para licitaciones internacionales.',
     metrics: [
       { label: 'Proyectos expuestos', value: '45+' },
@@ -324,7 +413,7 @@ export const PROJECTS: Project[] = [
       'Soporte bilingüe automático (Español / Inglés)'
     ],
     demoUrl: '/proyecto/luxury-hotel-guest-app?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Elevar la valoración en TripAdvisor y Airbnb a 5 estrellas brindando una experiencia ultra premium.',
     metrics: [
       { label: 'Check-in Veloz', value: '< 30s' },
@@ -357,7 +446,7 @@ export const PROJECTS: Project[] = [
       'Panel de control de turnos y agenda semanal para el equipo de operaciones'
     ],
     demoUrl: '/proyecto/limpiapro-servicios?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Automatizar el 100% de las cotizaciones y recibir clientes decididos por WhatsApp.',
     metrics: [
       { label: 'Tiempo Cotización', value: '15 seg' },
@@ -390,12 +479,12 @@ export const PROJECTS: Project[] = [
       'Arquitectura responsive diseñada para una experiencia móvil ultra veloz'
     ],
     demoUrl: '/proyecto/lumina-store?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Elevar el valor percibido de marca y maximizar la conversión en dispositivos móviles.',
     metrics: [
       { label: 'Velocidad de carga', value: '0.8s' },
       { label: 'Conversión móvil', value: '+28%' },
-      { label: 'Puntaje Lighthouse', value: '99/100' }
+      { label: 'Arquitectura', value: 'SSR + Static' }
     ],
     featured: true,
     accentColor: '#38bdf8'
@@ -454,7 +543,7 @@ export const PROJECTS: Project[] = [
       'Formulario de validación para trámite de interconexión oficial con CFE'
     ],
     demoUrl: '/proyecto/solartec-energia?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Multiplicar los prospectos residenciales e industriales interesados en energía solar.',
     metrics: [
       { label: 'Ahorro Promedio', value: 'Hasta 95%' },
@@ -487,7 +576,7 @@ export const PROJECTS: Project[] = [
       'Diseño Glass Dark ultra fluido adaptado para TV, desktop y móvil'
     ],
     demoUrl: '/proyecto/cinevault-v3?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Proporcionar una experiencia de consumo multimedia inmersiva y de alto rendimiento.',
     metrics: [
       { label: 'Framerate', value: '60 FPS' },
@@ -518,7 +607,7 @@ export const PROJECTS: Project[] = [
       'Rendimiento optimizado a 60 FPS garantizado en pantallas Retina y ProMotion'
     ],
     demoUrl: '/proyecto/kroma-visuals?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Demostrar capacidades técnicas y visuales insuperables para contratos de diseño experimental.',
     metrics: [
       { label: 'Framerate', value: '60 FPS' },
@@ -551,7 +640,7 @@ export const PROJECTS: Project[] = [
       'Formularios de contacto de alta conversión con validaciones tipadas'
     ],
     demoUrl: '/proyecto/studio-veloce?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Multiplicar las solicitudes de clientes cualificados con presupuestos superiores a 5 dígitos.',
     metrics: [
       { label: 'Leads generados', value: '+64%' },
@@ -582,7 +671,7 @@ export const PROJECTS: Project[] = [
       'Optimización de imágenes con carga progresiva y blur placeholder'
     ],
     demoUrl: '/proyecto/aura-creative?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Crear una presencia digital inolvidable para atraer marcas de lujo y editoriales de moda.',
     metrics: [
       { label: 'Premios ganados', value: 'Awwwards' },
@@ -614,7 +703,7 @@ export const PROJECTS: Project[] = [
       'Sección de credenciales UABC, tomografía 3D CBCT y transporte desde Garita'
     ],
     demoUrl: '/proyecto/mexicali-dental-binacional?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Captar pacientes de California y Arizona eliminando la fricción de cotización y generando confianza inmediata.',
     metrics: [
       { label: 'Ahorro paciente', value: '50-70%' },
@@ -644,7 +733,7 @@ export const PROJECTS: Project[] = [
       'Optimización para búsquedas locales en Blvd. Lázaro Cárdenas y zonas clave'
     ],
     demoUrl: '/proyecto/mexicali-taller-confianza?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Convertir reseñas de 4.9★ en citas reales eliminando la desconfianza del cliente local.',
     metrics: [
       { label: 'Cierre en 1ra cita', value: '+68%' },
@@ -674,7 +763,7 @@ export const PROJECTS: Project[] = [
       'Sellos de cumplimiento ISO 9001:2015, CTPAT, OEA y facturación CFDI 4.0'
     ],
     demoUrl: '/proyecto/mexicali-b2b-industrial?demo=live',
-    githubUrl: 'https://github.com/abrakza03-jpg',
+    githubUrl: 'https://github.com/hmpc1724',
     clientGoal: 'Aprobar licitaciones con plantas IMMEX mostrando nivel técnico internacional.',
     metrics: [
       { label: 'Aprobación corp.', value: '2x rápida' },
@@ -770,7 +859,7 @@ export const CERTIFICATES: Certificate[] = [
 
 export const PROFILE_INFO = {
   name: 'Hector Miguel Palomares Cota',
-  role: 'Diseñador & Desarrollador Web Full Stack Senior | AI & SaaS Architect',
+  role: 'Desarrollador Web Full Stack & Analista de Datos (SQL · Python · BI)',
   tagline: 'Construyo experiencias digitales que fusionan la estética de cristal líquido con código robusto y rendimiento excepcional.',
   bio: 'Especialista en interfaces web de alto impacto, diseño UI/UX Liquid Glass y arquitectura full stack moderna con Next.js, React, TypeScript e Inteligencia Artificial (Google AI Studio / Gemini). Implemento un flujo sin riesgo para empresas: 1. Boceto visual en Google Stitch → 2. Demo interactivo en vivo → 3. Producción en Google Antigravity.',
   location: 'Guaymas, Sonora, México',
@@ -782,13 +871,13 @@ export const PROFILE_INFO = {
   status: 'Disponible para nuevos proyectos',
   email: 'abrakza03@gmail.com',
   social: {
-    github: 'https://github.com/abrakza03-jpg',
+    github: 'https://github.com/hmpc1724',
     whatsapp: 'https://wa.me/526222259974',
     stitch: 'https://stitch.withgoogle.com',
     aistudio: 'https://aistudio.google.com'
   },
   stats: [
-    { value: '100+', label: 'Soluciones comerciales por nicho' },
+    { value: '24', label: 'Demos y proyectos de portafolio' },
     { value: '16', label: 'Demos interactivos por nicho' },
     { value: '5', label: 'Certificaciones profesionales' },
     { value: '97+', label: 'Horas de formación certificada' }
