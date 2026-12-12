@@ -43,7 +43,7 @@ export interface Certificate {
   instructors: string;
   date: string;
   duration: string;
-  category: 'frontend' | 'ai' | 'security' | 'web';
+  category: 'frontend' | 'ai' | 'security' | 'web' | 'data';
   categoryLabel: string;
   image: string;
   pdfUrl: string;

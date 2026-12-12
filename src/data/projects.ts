@@ -688,6 +688,22 @@ export const PROJECTS: Project[] = [
 
 export const CERTIFICATES: Certificate[] = [
   {
+    id: 'analista-datos-integral',
+    title: 'Analista de Datos Integral: Comercial, Mantenimiento y Operaciones',
+    issuer: 'Acreditación Práctica Antigravity',
+    instructors: 'Track Intensivo (3 Proyectos Integradores)',
+    date: '12 de diciembre de 2026',
+    duration: '35 días prácticos',
+    category: 'data',
+    categoryLabel: 'Análisis de Datos & BI',
+    image: '/certificates/analista-datos-integral.webp',
+    pdfUrl: '/certificates/analista-datos-integral.pdf',
+    credentialId: 'AGY-DATA-2026-01',
+    description: 'Acreditación integral tras completar y defender 3 proyectos reales: Análisis Comercial (Refaccionaria), Confiabilidad Industrial (MTTR, MTBF, Disponibilidad) y Operaciones Avanzadas (Modelo Estrella, OEE, Inventarios ABC/DOH y Costeo).',
+    badgeColor: 'from-emerald-500 to-cyan-600',
+    topics: ['SQL & Modelo Estrella', 'Python (pandas)', 'OEE / MTBF / MTTR', 'Inventarios ABC/DOH', 'Excel & Fórmulas', 'Streamlit']
+  },
+  {
     id: 'master-frameworks-javascript',
     title: 'Master en Frameworks JavaScript: Aprende Angular, React, Vue',
     issuer: 'Udemy',
