@@ -15,12 +15,11 @@ import {
   Bot,
   Code2,
   Download,
-  BarChart3,
 } from 'lucide-react';
 import { CERTIFICATES } from '@/data/projects';
 import { Certificate } from '@/types';
 
-type CategoryFilter = 'all' | 'frontend' | 'ai' | 'security' | 'data';
+type CategoryFilter = 'all' | 'frontend' | 'ai' | 'security';
 
 export default function CertificatesSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
@@ -28,7 +27,6 @@ export default function CertificatesSection() {
 
   const categories = [
     { id: 'all', label: 'Todos' },
-    { id: 'data', label: 'Análisis de Datos' },
     { id: 'frontend', label: 'Frontend & Web' },
     { id: 'ai', label: 'Inteligencia Artificial' },
     { id: 'security', label: 'Ciberseguridad' },
@@ -45,7 +43,6 @@ export default function CertificatesSection() {
   const categoryCounts = useMemo(() => {
     return {
       all: CERTIFICATES.length,
-      data: CERTIFICATES.filter((c) => c.category === 'data').length,
       frontend: CERTIFICATES.filter((c) => c.category === 'frontend' || c.category === 'web').length,
       ai: CERTIFICATES.filter((c) => c.category === 'ai').length,
       security: CERTIFICATES.filter((c) => c.category === 'security').length,
@@ -54,8 +51,6 @@ export default function CertificatesSection() {
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'data':
-        return <BarChart3 className="w-3.5 h-3.5" />;
       case 'frontend':
       case 'web':
         return <Code2 className="w-3.5 h-3.5" />;

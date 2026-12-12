@@ -688,22 +688,6 @@ export const PROJECTS: Project[] = [
 
 export const CERTIFICATES: Certificate[] = [
   {
-    id: 'analista-datos-integral',
-    title: 'Analista de Datos Integral: Comercial, Mantenimiento y Operaciones',
-    issuer: 'Acreditación Práctica Antigravity',
-    instructors: 'Track Intensivo (3 Proyectos Integradores)',
-    date: '12 de diciembre de 2026',
-    duration: '40 horas',
-    category: 'data',
-    categoryLabel: 'Análisis de Datos & BI',
-    image: '/certificates/analista-datos-integral.webp',
-    pdfUrl: '/certificates/analista-datos-integral.pdf',
-    credentialId: 'AGY-DATA-2026-01',
-    description: 'Acreditación integral tras completar y defender 3 proyectos reales: Análisis Comercial (Refaccionaria), Confiabilidad Industrial (MTTR, MTBF, Disponibilidad) y Operaciones Avanzadas (Modelo Estrella, OEE, Inventarios ABC/DOH y Costeo).',
-    badgeColor: 'from-emerald-500 to-cyan-600',
-    topics: ['SQL & Modelo Estrella', 'Python (pandas)', 'OEE / MTBF / MTTR', 'Inventarios ABC/DOH', 'Excel & Fórmulas', 'Streamlit']
-  },
-  {
     id: 'master-frameworks-javascript',
     title: 'Master en Frameworks JavaScript: Aprende Angular, React, Vue',
     issuer: 'Udemy',
@@ -806,8 +790,8 @@ export const PROFILE_INFO = {
   stats: [
     { value: '100+', label: 'Soluciones comerciales por nicho' },
     { value: '16', label: 'Demos interactivos por nicho' },
-    { value: '6', label: 'Certificaciones profesionales' },
-    { value: '137+', label: 'Horas de formación certificada' }
+    { value: '5', label: 'Certificaciones profesionales' },
+    { value: '97+', label: 'Horas de formación certificada' }
   ],
   skills: [
     { category: 'Frontend & Liquid Glass UI', items: ['Next.js 16', 'React 19', 'TypeScript', 'Angular', 'Vue.js', 'Tailwind CSS', 'Liquid Glass UI', 'Google Stitch'] },
