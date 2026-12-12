@@ -2,9 +2,18 @@ import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { ApiResponse } from '@/types';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (!checkRateLimit(`contact:${ip}`, 5, 60_000)) {
+      return NextResponse.json<ApiResponse>(
+        { success: false, message: 'Demasiadas solicitudes. Intenta de nuevo en un minuto.' },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { name, email, message, packageInterest } = body as {
       name?: string;
@@ -15,10 +24,12 @@ export async function POST(req: Request) {
 
     // Server-side validation
     const errors: Record<string, string> = {};
-    if (!name || name.trim().length < 2) errors.name = 'Nombre obligatorio (mínimo 2 caracteres).';
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Email inválido.';
-    if (!message || message.trim().length < 10)
-      errors.message = 'Mensaje obligatorio (mínimo 10 caracteres).';
+    if (!name || name.trim().length < 2 || name.trim().length > 120)
+      errors.name = 'Nombre obligatorio (entre 2 y 120 caracteres).';
+    if (!email || email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      errors.email = 'Email inválido.';
+    if (!message || message.trim().length < 10 || message.trim().length > 2000)
+      errors.message = 'Mensaje obligatorio (entre 10 y 2000 caracteres).';
 
     if (Object.keys(errors).length > 0) {
       return NextResponse.json<ApiResponse>(

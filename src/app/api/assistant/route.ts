@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -70,6 +71,14 @@ function fallbackReply(lastUserText: string): string {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (!checkRateLimit(`assistant:${ip}`, 12, 60_000)) {
+      return NextResponse.json(
+        { error: 'Límite de solicitudes alcanzado. Espera un minuto antes de continuar.' },
+        { status: 429 }
+      );
+    }
+
     const body = (await req.json().catch(() => null)) as { messages?: ChatMessage[] } | null;
     const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
     const messages = rawMessages
