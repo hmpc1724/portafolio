@@ -693,7 +693,7 @@ export const CERTIFICATES: Certificate[] = [
     issuer: 'Acreditación Práctica Antigravity',
     instructors: 'Track Intensivo (3 Proyectos Integradores)',
     date: '12 de diciembre de 2026',
-    duration: '35 días prácticos',
+    duration: '40 horas',
     category: 'data',
     categoryLabel: 'Análisis de Datos & BI',
     image: '/certificates/analista-datos-integral.webp',
@@ -806,8 +806,8 @@ export const PROFILE_INFO = {
   stats: [
     { value: '100+', label: 'Soluciones comerciales por nicho' },
     { value: '16', label: 'Demos interactivos por nicho' },
-    { value: '5', label: 'Certificaciones profesionales' },
-    { value: '97+', label: 'Horas de formación certificada' }
+    { value: '6', label: 'Certificaciones profesionales' },
+    { value: '137+', label: 'Horas de formación certificada' }
   ],
   skills: [
     { category: 'Frontend & Liquid Glass UI', items: ['Next.js 16', 'React 19', 'TypeScript', 'Angular', 'Vue.js', 'Tailwind CSS', 'Liquid Glass UI', 'Google Stitch'] },
