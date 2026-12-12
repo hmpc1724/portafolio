@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 const PRICES = {
   esencial: { nombre: 'Esencial', totalMxn: 4900, anticipoMxn: 2450 },
@@ -11,6 +12,14 @@ type Kind = 'anticipo' | 'liquidacion';
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (!checkRateLimit(`checkout:${ip}`, 5, 60_000)) {
+      return NextResponse.json(
+        { error: 'Demasiados intentos de pago. Espera un minuto antes de reintentar.' },
+        { status: 429 }
+      );
+    }
+
     const body = (await req.json().catch(() => null)) as {
       tierId?: string;
       kind?: string;
@@ -56,11 +65,16 @@ export async function POST(req: Request) {
     form.set('metadata[kind]', kind);
     if (business) form.set('metadata[business]', business);
 
+    const idempotencyKey =
+      req.headers.get('x-idempotency-key')?.slice(0, 64) ||
+      `checkout_${ip}_${tier}_${kind}_${Math.floor(Date.now() / 30_000)}`;
+
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${key}`,
         'Content-Type': 'application/x-www-form-urlencoded',
+        'Idempotency-Key': idempotencyKey,
       },
       body: form.toString(),
     });
