@@ -39,6 +39,7 @@ export async function POST(req: Request) {
     };
 
     // Persist locally in data/contact-submissions.json when running on Node/local
+    let savedLocally = false;
     try {
       const dataDir = path.join(process.cwd(), 'data');
       await fs.mkdir(dataDir, { recursive: true });
@@ -52,14 +53,16 @@ export async function POST(req: Request) {
       }
       existing.unshift(safeData);
       await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
+      savedLocally = true;
     } catch {
-      // Cloudflare Workers no tiene sistema de archivos persistente
+      // Cloudflare Workers / Vercel serverless no tiene sistema de archivos persistente
     }
 
-    // Enviar aviso por correo con Resend si está configurado en Cloudflare Secrets / .env
+    // Enviar aviso por correo con Resend si está configurado en Secrets / .env
     const resendKey = process.env.RESEND_API_KEY;
     const toEmail = process.env.LEADS_TO_EMAIL;
     const fromEmail = process.env.LEADS_FROM_EMAIL || 'Portafolio Liquid Glass <onboarding@resend.dev>';
+    let emailSent = false;
     if (resendKey && toEmail) {
       const esc = (s: string) =>
         s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -84,7 +87,25 @@ export async function POST(req: Request) {
       });
       if (!r.ok) {
         console.error('[CONTACT FORM] Resend respondió', r.status);
+        return NextResponse.json<ApiResponse>(
+          {
+            success: false,
+            message: 'No pudimos enviar tu mensaje por correo en este momento. Escríbenos directo por WhatsApp.',
+          },
+          { status: 502 }
+        );
       }
+      emailSent = true;
+    }
+
+    if (!emailSent && !savedLocally) {
+      return NextResponse.json<ApiResponse>(
+        {
+          success: false,
+          message: 'El envío por correo no está configurado en este entorno. Por favor contáctanos vía WhatsApp.',
+        },
+        { status: 503 }
+      );
     }
 
     console.log('[CONTACT FORM] New message received:', safeData.id);

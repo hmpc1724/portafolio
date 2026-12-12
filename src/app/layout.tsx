@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   title: 'Héctor Palomares | Desarrollador Full Stack & UI',
   description:
-    'Portafolio Full Stack de Héctor Palomares: interfaces Liquid Glass con Next.js, React y TypeScript. 21 demos interactivos de alta conversión.',
+    'Portafolio de Héctor Palomares: interfaces Liquid Glass con Next.js, React y TypeScript, más proyectos de Análisis de Datos (SQL, Python, BI). 24 proyectos y demos interactivos.',
   keywords: [
     'portafolio web',
     'diseñador web',

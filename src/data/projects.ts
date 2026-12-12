@@ -24,8 +24,8 @@ export const PROJECTS: Project[] = [
     category: 'analisis-datos',
     categoryLabel: 'Análisis de Datos & BI',
     nicheLabel: 'Ventas, Rentabilidad & Pareto 80/20',
-    description: 'Pipeline completo SQL + Python (pandas) + Excel + Streamlit sobre 210 órdenes reales de refacciones con limpieza de datos, margen bruto y retención.',
-    longDescription: 'Proyecto integrador de Análisis Comercial (Jul–Dic 2026) sobre una refaccionaria automotriz en Guaymas/Empalme/San Carlos. Incluye auditoría de duplicados, normalización de zonas, imputación consistente de precios nulos entre SQLite y pandas, análisis Pareto 80/20 (79.15% del ingreso en 7 clientes), reporte Excel multi-hoja con fórmulas y dashboard interactivo en Streamlit.',
+    description: 'Caso de estudio (datos simulados): pipeline SQL + Python (pandas) + Excel + Streamlit sobre 210 órdenes de refacciones con limpieza, margen bruto y Pareto.',
+    longDescription: 'Caso de estudio de portafolio con datos sintéticos simulados (Jul–Dic 2026) sobre una refaccionaria automotriz en Guaymas/Empalme/San Carlos. Incluye auditoría de duplicados, normalización de zonas, imputación consistente de precios nulos entre SQLite y pandas, análisis Pareto 80/20 (79.15% del ingreso en 7 clientes), reporte Excel multi-hoja con fórmulas y dashboard interactivo en Streamlit.',
     image: '/images/projects/analisis-comercial.png',
     stack: ['SQL (SQLite)', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
     features: [
@@ -53,8 +53,8 @@ export const PROJECTS: Project[] = [
     category: 'analisis-datos',
     categoryLabel: 'Análisis de Datos & BI',
     nicheLabel: 'Confiabilidad, Fallas & Costos de Paro',
-    description: 'Evaluación de confiabilidad industrial sobre 10 equipos críticos y 180 órdenes de trabajo: MTTR, MTBF, disponibilidad (%) y costo preventivo vs. correctivo.',
-    longDescription: 'Análisis de confiabilidad y costos de mantenimiento para planta industrial (Jul–Dic 2026). Modela el impacto real sumando gasto directo ($1.53M MXN) y lucro cesante por paros ($3.11M MXN). Detecta equipos críticos bajo meta 97.5% (EQ-03 Empacadora en 95.60%), modos de falla dominantes (Falla Eléctrica vs. Fuga/Sello) y backlog abierto.',
+    description: 'Caso de estudio (datos simulados): evaluación de confiabilidad industrial sobre 10 equipos críticos y 180 OT (MTTR, MTBF, disponibilidad y costos).',
+    longDescription: 'Caso de estudio de portafolio con datos sintéticos simulados para planta industrial (Jul–Dic 2026). Modela el impacto sumando gasto directo ($1.53M MXN) y lucro cesante por paros ($3.11M MXN). Detecta equipos críticos bajo meta 97.5% (EQ-03 Empacadora en 95.60%), modos de falla dominantes (Falla Eléctrica vs. Fuga/Sello) y backlog abierto.',
     image: '/images/projects/analisis-mantenimiento.png',
     stack: ['SQL (SQLite)', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
     features: [
@@ -82,8 +82,8 @@ export const PROJECTS: Project[] = [
     category: 'analisis-datos',
     categoryLabel: 'Análisis de Datos & BI',
     nicheLabel: 'Producción OEE, Inventarios ABC & Costeo',
-    description: 'Modelo dimensional Estrella (2 dimensiones, 3 tablas de hechos) integrando OEE por turno, inventarios ABC/DOH y desviación de costeo real vs. estándar.',
-    longDescription: 'Proyecto avanzado de Operaciones que cruza 240 corridas de producción, 48 cortes de inventario y 48 cierres de costeo (Jul–Dic 2026). Identifica la brecha de OEE entre turno Matutino (85–86%) y Nocturno (63–65%), 27 días de quiebre de stock en SKUs clave y $645,603 MXN de fuga operativa entre sobrecosto y scrap.',
+    description: 'Caso de estudio (datos simulados): Modelo Estrella (2 dimensiones, 3 tablas de hechos) integrando OEE por turno, inventarios ABC/DOH y costeo.',
+    longDescription: 'Caso de estudio de portafolio con datos sintéticos simulados de Operaciones que cruza 240 corridas de producción, 48 cortes de inventario y 48 cierres de costeo (Jul–Dic 2026). Identifica la brecha de OEE entre turno Matutino (85–86%) y Nocturno (63–65%), 27 días de quiebre de stock en SKUs clave y $645,603 MXN de fuga operativa entre sobrecosto y scrap.',
     image: '/images/projects/analisis-operaciones.png',
     stack: ['Star Schema SQL', 'Python', 'pandas', 'matplotlib', 'Excel (openpyxl)', 'Streamlit'],
     features: [

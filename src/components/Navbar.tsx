@@ -63,7 +63,7 @@ export default function Navbar() {
     },
     {
       name: 'Proyectos',
-      subtitle: '21 demos',
+      subtitle: '24 proyectos',
       href: '/#proyectos',
       icon: Layers,
       gradient: 'from-cyan-400 to-teal-600 shadow-cyan-500/30',
