@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     // Enviar aviso por correo con Resend si está configurado en Secrets / .env
     const resendKey = process.env.RESEND_API_KEY;
     const toEmail = process.env.LEADS_TO_EMAIL;
-    const fromEmail = process.env.LEADS_FROM_EMAIL || 'Portafolio Liquid Glass <onboarding@resend.dev>';
+    const fromEmail = process.env.LEADS_FROM_EMAIL || 'HP Digital & AI Agency <onboarding@resend.dev>';
     let emailSent = false;
     if (resendKey && toEmail) {
       const esc = (s: string) =>

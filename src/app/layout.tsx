@@ -75,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               '@graph': [
                 {
                   '@type': 'LocalBusiness',
-                  name: 'Liquid Glass Digital & AI Agency — Héctor Palomares',
+                  name: 'HP Digital & AI Agency — Héctor Palomares',
                   url: SITE_URL,
                   address: {
                     '@type': 'PostalAddress',

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import MexicaliHubClient from '@/components/mexicali/MexicaliHubClient';
 
 export const metadata: Metadata = {
-  title: 'Demos Mexicali — Liquid Glass Digital & AI Agency',
+  title: 'Demos Mexicali — HP Digital & AI Agency',
   description:
     'Demos interactivos diseñados para Turismo Médico, PyMEs locales e Industria IMMEX B2B en Mexicali, Baja California.',
 };
