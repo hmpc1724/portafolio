@@ -30,7 +30,7 @@ export default function MexicaliPage() {
           Suite de Demos en Vivo — Mexicali 2027
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
-          Tres prototipos interactivos para ilustrar soluciones digitales en salud, servicios locales e industria de Mexicali. Son demostraciones conceptuales; el alcance y la cotización se adaptan a cada negocio.
+          Tres prototipos interactivos para ilustrar soluciones digitales en salud, servicios locales e industria de Mexicali. Son demostraciones conceptuales: los nombres, métricas y testimonios visibles son datos de ejemplo, no reseñas ni clientes activos. Los rangos mostrados corresponden a proyectos a medida; la cotización final depende del alcance.
         </p>
       </div>
 
