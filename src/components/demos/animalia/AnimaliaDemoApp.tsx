@@ -48,22 +48,25 @@ export default function AnimaliaDemoApp() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<StoredState>;
-        if (parsed.products?.length) setProducts(parsed.products);
-        if (parsed.clients?.length) setClients(parsed.clients);
-        if (parsed.appointments?.length) setAppointments(parsed.appointments);
-        if (parsed.finances?.length) setFinances(parsed.finances);
-        if (parsed.invoices?.length) setInvoices(parsed.invoices);
-        if (parsed.memberships?.length) setMemberships(parsed.memberships);
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<StoredState>;
+          if (parsed.products?.length) setProducts(parsed.products);
+          if (parsed.clients?.length) setClients(parsed.clients);
+          if (parsed.appointments?.length) setAppointments(parsed.appointments);
+          if (parsed.finances?.length) setFinances(parsed.finances);
+          if (parsed.invoices?.length) setInvoices(parsed.invoices);
+          if (parsed.memberships?.length) setMemberships(parsed.memberships);
+        }
+      } catch {
+        // Ignora estado corrupto y usa los datos iniciales
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignora estado corrupto y usa los datos iniciales
-    } finally {
-      setHydrated(true);
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
