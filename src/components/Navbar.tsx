@@ -203,13 +203,13 @@ export default function Navbar() {
             </button>
 
             {/* CTA Button */}
-            <a
+            <Link
               href="/#contacto"
               className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/20 hover:shadow-sky-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               <span>Cotizar Proyecto</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-            </a>
+            </Link>
 
             {/* Mobile Menu Button */}
             <button
@@ -262,13 +262,13 @@ export default function Navbar() {
               >
                 Demos Mexicali
               </a>
-              <a
+              <Link
                 href="/#contacto"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-semibold"
               >
                 Cotizar Proyecto <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              </Link>
             </div>
           </div>
         )}
