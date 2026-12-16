@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Sparkles,
   CheckCircle2,
@@ -19,14 +19,6 @@ import {
 export default function ServicesAndPricingSection() {
   const [selectedPkgId, setSelectedPkgId] = useState<string>('profesional');
   const [selectedRecurringId, setSelectedRecurringId] = useState<string>('ninguno');
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const tierParam = new URLSearchParams(window.location.search).get('tier');
-    if (tierParam && OFFICIAL_AGENCY_PACKAGES.some((p) => p.id === tierParam)) {
-      setSelectedPkgId(tierParam);
-    }
-  }, []);
 
   const formatMxn = (val: number) =>
     new Intl.NumberFormat('es-MX', {
