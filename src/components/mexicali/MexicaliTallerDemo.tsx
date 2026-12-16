@@ -138,7 +138,7 @@ export default function MexicaliTallerDemo({
 
         <div className="space-y-2">
           <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
-            /// COMPONENT: FOLIO_LIVE_TRACKER &amp; PHOTO_EVIDENCE
+            {'/// COMPONENT: FOLIO_LIVE_TRACKER & PHOTO_EVIDENCE'}
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {t.stages.map((st, idx) => (
