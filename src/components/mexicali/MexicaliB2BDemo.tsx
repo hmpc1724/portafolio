@@ -104,7 +104,7 @@ export default function MexicaliB2BDemo({
 
         <div className="space-y-2">
           <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
-            /// COMPONENT: TECHNICAL_SKU_SELECTOR ({t.catalogTitle})
+            {'/// COMPONENT: TECHNICAL_SKU_SELECTOR ('}{t.catalogTitle}{')'}
           </span>
           {CATALOG.map((prod) => {
             const active = prod.sku === selectedSku;
