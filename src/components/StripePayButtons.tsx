@@ -44,7 +44,7 @@ export function StripePayButtons({ tierId, businessName }: Props) {
     setError(null);
     setBusy(kind);
     try {
-      window.location.href = await createCheckout(pkg.id, kind, businessName);
+      window.location.assign(await createCheckout(pkg.id, kind, businessName));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo iniciar el pago');
       setBusy(null);
