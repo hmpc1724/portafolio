@@ -102,7 +102,7 @@ export default function MexicaliDentalDemo({
 
         <div className="space-y-2">
           <span className="text-[10px] text-sky-700 dark:text-sky-400/80 block">
-            /// COMPONENT: TRANSPARENT_TREATMENT_PICKER ({t.selectTitle})
+            {'/// COMPONENT: TRANSPARENT_TREATMENT_PICKER ('}{t.selectTitle}{')'}
           </span>
           {TREATMENTS.map((item) => {
             const active = item.id === selectedId;
