@@ -238,21 +238,20 @@ export default function ServicesAndPricingSection() {
               Beneficio de Arranque (Día 1) + Reglas Claras de Alcance
             </div>
             <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-              Activa tu póliza mensual desde el arranque y obtén{' '}
-              <strong>entrega prioritaria + 1.er mes de optimización SEO/IA bonificado</strong>. Sin plazos forzosos: ajustes menores en 24–48 h hábiles; nuevas vistas, rediseños o integraciones externas se cotizan aparte.
+              Las pólizas son opcionales. Antes de contratar, se detallan por escrito los ajustes incluidos, tiempos de atención y trabajos adicionales.
             </p>
           </div>
           <span className="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/5 dark:bg-white/10 border border-slate-300/60 dark:border-white/15 font-mono text-[11px] text-sky-700 dark:text-cyan-200 font-bold text-center">
-            Cancela con 10 días de aviso
+            Condiciones por escrito
           </span>
         </div>
 
         {/* Summary Bar */}
         <div className="mt-6 pt-5 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-            Selección actual: <strong>{selectedPkg.name} ({formatMxn(selectedPkg.priceMxn)} MXN)</strong> +{' '}
+            Selección actual: <strong>{selectedPkg.name} ({formatMxn(selectedPkg.priceMxn)} MXN)</strong>{' '}
             <strong className="text-emerald-600 dark:text-emerald-400">
-              {selectedRec ? `${selectedRec.name} (${formatMxn(selectedRec.priceMxn)} / ${selectedRec.period})` : 'Sin póliza mensual adicional'}
+              {selectedRec ? `+ ${selectedRec.name} (${formatMxn(selectedRec.priceMxn)} / ${selectedRec.period})` : '· Sin póliza mensual adicional'}
             </strong>
           </div>
           <a
