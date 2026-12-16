@@ -183,7 +183,7 @@ export default function ServicesAndPricingSection() {
               Renovación Anual, Pólizas de Crecimiento y Tráfico Digital
             </h3>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Elige si prefieres únicamente renovar tu hosting/dominio cada año o contar con nuestro equipo mes a mes para actualizar promos, posicionar en Google Maps y operar tu IA.
+              Elige si prefieres únicamente renovar tu hosting/dominio cada año o contar con nuestro equipo mes a mes para actualizar promociones, mejorar la información local y operar tu IA.
             </p>
           </div>
         </div>
