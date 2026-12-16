@@ -58,7 +58,7 @@ export default function WhatsAppFloatingWidget() {
           role: 'assistant',
           text:
             data?.reply ||
-            'Escríbenos directo por WhatsApp al ${PROFILE_INFO.phoneFormatted} y con gusto te atendemos.',
+            `Escríbenos directo por WhatsApp al ${PROFILE_INFO.phoneFormatted} y con gusto te atendemos.`,
         },
       ]);
     } catch {
@@ -66,7 +66,7 @@ export default function WhatsAppFloatingWidget() {
         ...prev,
         {
           role: 'assistant',
-          text: 'Hubo un problema de conexión. Puedes escribirnos por WhatsApp al ${PROFILE_INFO.phoneFormatted}.',
+          text: `Hubo un problema de conexión. Puedes escribirnos por WhatsApp al ${PROFILE_INFO.phoneFormatted}.`,
         },
       ]);
     } finally {
