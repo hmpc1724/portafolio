@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, X, Sparkles, Send, CreditCard, Phone, Loader2 } from 'lucide-react';
+import { MessageCircle, X, Sparkles, Send, Phone, Loader2 } from 'lucide-react';
 import { PROFILE_INFO } from '@/data/projects';
 
 interface ChatMsg {
@@ -11,10 +11,10 @@ interface ChatMsg {
 }
 
 const QUICK_PROMPTS = [
-  { label: '💳 CLABE / Tarjeta', prompt: '¿Me pasas la CLABE o número de tarjeta para transferir?' },
+  { label: '💳 Datos de pago', prompt: '¿Cómo confirmo el importe y solicito los datos de pago por WhatsApp?' },
   { label: '💰 Precios', prompt: '¿Cuáles son los precios de los paquetes y qué incluyen?' },
   { label: '🎨 Boceto gratis', prompt: 'Quiero solicitar un boceto o demo gratis para mi negocio' },
-  { label: '🚀 Pagar con tarjeta', prompt: '¿Cómo puedo pagar el anticipo con tarjeta en Stripe?' },
+  { label: '💬 Coordinar pago', prompt: 'Quiero coordinar el pago por WhatsApp y solicitar los datos en privado.' },
 ];
 
 export default function WhatsAppFloatingWidget() {
@@ -23,7 +23,7 @@ export default function WhatsAppFloatingWidget() {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: 'assistant',
-      text: '¡Hola! 👋 Soy el Asistente IA de HP Digital & AI Agency. Puedo darte precios, nuestra CLABE/tarjeta para transferir, ayudarte con un boceto gratis o guiarte al pago con tarjeta.',
+      text: '¡Hola! 👋 Soy el asistente virtual de HP Digital & AI Agency. Puedo orientarte sobre precios, bocetos y demos. La contratación y el pago se coordinan por WhatsApp; los datos bancarios se comparten en privado.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -58,7 +58,7 @@ export default function WhatsAppFloatingWidget() {
           role: 'assistant',
           text:
             data?.reply ||
-            'Escríbenos directo por WhatsApp al +52 622 225 9974 y con gusto te atendemos.',
+            `Escríbenos directo por WhatsApp al ${PROFILE_INFO.phoneFormatted} y con gusto te atendemos.`,
         },
       ]);
     } catch {
@@ -66,7 +66,7 @@ export default function WhatsAppFloatingWidget() {
         ...prev,
         {
           role: 'assistant',
-          text: 'Hubo un problema de conexión. Puedes escribirnos directo por WhatsApp al +52 622 225 9974.',
+          text: `Hubo un problema de conexión. Puedes escribirnos por WhatsApp al ${PROFILE_INFO.phoneFormatted}.`,
         },
       ]);
     } finally {
@@ -100,7 +100,7 @@ export default function WhatsAppFloatingWidget() {
                   Asistente IA · HP Digital
                 </div>
                 <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                  En línea 24/7 • Respuesta inmediata
+                  Asistente virtual · Atención por WhatsApp
                 </div>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function WhatsAppFloatingWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Pregunta precios, CLABE, boceto…"
+              placeholder="Pregunta precios, pagos o bocetos…"
               className="flex-1 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-300/60 dark:border-white/15 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400"
             />
             <button
@@ -182,23 +182,15 @@ export default function WhatsAppFloatingWidget() {
             </button>
           </form>
 
-          <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/40 dark:border-white/10">
-            <a
-              href="#modo-pago"
-              onClick={() => setOpen(false)}
-              className="px-2.5 py-2 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-[11px] font-bold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-500/25 flex items-center justify-center gap-1.5 transition-all"
-            >
-              <CreditCard className="w-3.5 h-3.5" />
-              <span>Pagar con Tarjeta</span>
-            </a>
+          <div className="pt-1 border-t border-slate-200/40 dark:border-white/10">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-700 dark:text-emerald-200 hover:bg-emerald-500/25 flex items-center justify-center gap-1.5 transition-all"
+              className="w-full px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-700 dark:text-emerald-200 hover:bg-emerald-500/25 flex items-center justify-center gap-1.5 transition-all"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>Ir a WhatsApp</span>
+              <span>Coordinar por WhatsApp</span>
             </a>
           </div>
         </div>

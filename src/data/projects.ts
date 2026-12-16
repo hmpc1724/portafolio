@@ -862,7 +862,7 @@ export const PROFILE_INFO = {
   role: 'Desarrollador Web Full Stack & Analista de Datos (SQL · Python · BI)',
   tagline: 'Construyo experiencias digitales que fusionan la estética de cristal líquido con código robusto y rendimiento excepcional.',
   bio: 'Especialista en interfaces web de alto impacto, diseño UI/UX Liquid Glass y arquitectura full stack moderna con Next.js, React, TypeScript e Inteligencia Artificial (Google AI Studio / Gemini). Implemento un flujo sin riesgo para empresas: 1. Boceto visual en Google Stitch → 2. Demo interactivo en vivo → 3. Producción en Google Antigravity.',
-  location: 'Guaymas, Sonora, México',
+  location: 'Mexicali, Baja California, México · Atención remota en México',
   phone: '622 225 9974',
   phoneFormatted: '+52 (622) 225-9974',
   phoneTel: 'tel:+526222259974',
@@ -943,12 +943,12 @@ export const OFFICIAL_AGENCY_PACKAGES = [
     highlighted: true,
     continuityNote: 'Continuidad natural: Póliza Crecimiento + SEO Maps ($890/mes)',
     description:
-      'Solución integral para negocios que buscan liderar en su ciudad, recibir citas/pedidos en línea y aparecer primero en Google Maps.',
+      'Solución integral para negocios que buscan fortalecer su presencia digital, recibir citas/pedidos en línea y facilitar el contacto con clientes locales.',
     features: [
-      'Todo lo incluido en el Paquete Esencial (+ 1.er año Hosting y Dominio gratis)',
+      'Todo lo incluido en el Paquete Esencial (+ primer año de Hosting y Dominio incluido en el precio)',
       'Arquitectura completa de hasta 6 secciones/vistas en React / Next.js + Tailwind',
       'Sistema interactivo de agenda de citas, cotizador o pedidos por WhatsApp',
-      'Optimización SEO Local para posicionamiento en Google Maps (Sonora)',
+      'Optimización de la información del Perfil de Negocio y SEO local en la zona contratada',
       'Respuestas rápidas automatizadas para preguntas frecuentes de clientes',
       'Panel de métricas de clics a WhatsApp, llamadas y visitas móviles'
     ]
@@ -965,7 +965,7 @@ export const OFFICIAL_AGENCY_PACKAGES = [
     description:
       'Plataforma digital autónoma con Inteligencia Artificial integrada (Google Gemini) para calificar prospectos, cotizar y agendar 24/7.',
     features: [
-      'Todo lo incluido en el Paquete Profesional (+ 1.er año Hosting y Dominio gratis)',
+      'Todo lo incluido en el Paquete Profesional (+ primer año de Hosting y Dominio incluido en el precio)',
       'Asistente de Inteligencia Artificial (Gemini) entrenado con tus precios y servicios',
       'Panel autoadministrable (Base de datos en la nube) para editar catálogo y promos',
       'Sistema multi-sucursal o control de citas/pedidos con exportación de reportes',
@@ -981,14 +981,14 @@ export const OFFICIAL_RECURRING_PLANS = [
     name: 'Renovación Anual Básica',
     priceMxn: 1950,
     period: 'año (desde 2.º año)',
-    badge: '1.er Año Gratis',
+    badge: 'Desde 2.º año',
     highlighted: false,
     description:
-      'Primer año GRATIS incluido en Esencial y Profesional. Desde el 2.º año mantén tu web informativa activa sin rentas mensuales.',
+      'El primer año de hosting y dominio está incluido en el precio del paquete. Desde el segundo año se aplica la renovación anual.',
     features: [
       'Renovación anual de tu dominio oficial (.com / .com.mx)',
-      'Alojamiento Cloud de ultra velocidad (99.9% uptime)',
-      'Certificado SSL de seguridad y copias de seguridad automáticas',
+      'Alojamiento Cloud; la disponibilidad depende del proveedor y del plan contratado',
+      'Certificado SSL; las copias de seguridad dependen del proveedor y del plan contratado',
       'Sin rentas mensuales forzadas para sitios informativos'
     ]
   },
@@ -1000,7 +1000,7 @@ export const OFFICIAL_RECURRING_PLANS = [
     badge: 'Recomendado',
     highlighted: true,
     description:
-      'Continuidad natural del Plan Profesional: actualiza promociones cada mes y sube posiciones en Google Maps.',
+      'Continuidad natural del Plan Profesional: actualiza promociones y mejora la información de su Perfil de Negocio en Google Maps.',
     features: [
       'Hasta 2 ajustes menores/mes (precios, textos, fotos o promos)',
       'Optimización mensual de tu Perfil de Negocio en Google Maps',
@@ -1019,7 +1019,7 @@ export const OFFICIAL_RECURRING_PLANS = [
       'Continuidad operativa del Plan Escalable + IA para sostener el consumo en la nube y evolución del asistente.',
     features: [
       'Todo lo incluido en la Póliza Crecimiento + SEO Maps',
-      'Consumo y operación de Agente IA Gemini (hasta 3,000 chats/mes)',
+      'Consumo y operación de Agente IA Gemini (hasta 3,000 chats/mes sujeto a límites del proveedor; excedentes se cotizan)',
       '1 actualización mensual de catálogo/FAQ + hasta 4 ajustes menores',
       'Soporte urgente por WhatsApp (nuevos flujos/APIs se cotizan aparte)'
     ]
@@ -1034,7 +1034,7 @@ export const OFFICIAL_RECURRING_PLANS = [
     description:
       'Gestión profesional de campañas locales en Facebook, Instagram y Google para atraer clientes todos los días.',
     features: [
-      'Diseño de anuncios persuasivos y segmentación local en Sonora',
+      'Diseño de anuncios persuasivos y segmentación en la zona contratada',
       'Configuración y optimización semanal en Meta / Google Ads',
       'Embudo conectado directo a tu Landing Page y WhatsApp',
       'Pauta directa a Meta/Google (mín. sugerido $3,000/mes; si pausas, optimizamos embudo)'

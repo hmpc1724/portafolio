@@ -38,6 +38,8 @@ const jsonLd = {
 };
 
 export default function AnimaliaEsencialRoute() {
+  // La vigencia se evalúa en cada petición porque esta ruta es dinámica.
+  // eslint-disable-next-line react-hooks/purity
   const isExpired = Date.now() >= DEMO_EXPIRATION.getTime();
 
   if (isExpired) {

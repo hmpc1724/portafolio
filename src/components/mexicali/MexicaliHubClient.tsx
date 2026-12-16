@@ -71,7 +71,7 @@ export default function MexicaliHubClient() {
 
   return (
     <div className="space-y-6">
-      {/* Switch Maestro: Boceto ⇄ Liquid Glass (Igual que Guaymas) */}
+      {/* Selector de vista: Boceto ⇄ Liquid Glass */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-slate-900/95 via-slate-950 to-slate-900/95 border border-white/15 backdrop-blur-2xl shadow-xl">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono text-slate-400">
@@ -171,7 +171,7 @@ export default function MexicaliHubClient() {
         <div className="space-y-0.5">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-300">
             <Sparkles className="w-3.5 h-3.5" />
-            Solución a área de oportunidad detectada en reseñas de Mexicali
+            Ejemplo de necesidad comercial en Mexicali
           </span>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">{current.painSolved}</p>
         </div>

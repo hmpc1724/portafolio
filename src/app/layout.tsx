@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="es"
@@ -74,21 +75,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               '@context': 'https://schema.org',
               '@graph': [
                 {
-                  '@type': 'LocalBusiness',
+                  '@type': 'Organization',
                   name: 'HP Digital & AI Agency — Héctor Palomares',
                   url: SITE_URL,
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Guaymas',
-                    addressRegion: 'Sonora',
-                    addressCountry: 'MX',
-                  },
                 },
                 {
                   '@type': 'Service',
                   name: 'Diseño UI/UX Liquid Glass y Desarrollo Full Stack',
                   serviceType: 'Sitios Web, PWA y Agentes IA',
-                  areaServed: 'Guaymas, San Carlos, Sonora, México',
+                  areaServed: ['Mexicali, Baja California, México', 'México (atención remota)'],
                 },
               ],
             }),

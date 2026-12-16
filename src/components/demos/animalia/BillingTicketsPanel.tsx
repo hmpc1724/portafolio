@@ -53,11 +53,14 @@ export default function BillingTicketsPanel({
 
   useEffect(() => {
     if (!prefill) return;
-    setClientName(prefill.clientName);
-    setPetName(prefill.petName);
-    setItems([{ description: prefill.serviceName, qty: 1, unitPrice: prefill.unitPrice }]);
-    setCreateOpen(true);
-    onClearPrefill?.();
+    const timer = window.setTimeout(() => {
+      setClientName(prefill.clientName);
+      setPetName(prefill.petName);
+      setItems([{ description: prefill.serviceName, qty: 1, unitPrice: prefill.unitPrice }]);
+      setCreateOpen(true);
+      onClearPrefill?.();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [prefill, onClearPrefill]);
 
   const filtered = useMemo(
@@ -99,7 +102,7 @@ export default function BillingTicketsPanel({
         : `FAC-${String(nextNum).padStart(4, '0')}`;
 
     const record: InvoiceRecord = {
-      id: `inv-${Date.now()}`,
+      id: `inv-${folio}`,
       folio,
       docType,
       clientName: clientName.trim() || 'Público en General',

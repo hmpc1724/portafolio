@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle, AlertCircle, MessageSquare, Mail, User, Loader2, Phone, MapPin, MessageCircle, CreditCard, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, MessageSquare, Mail, User, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { PROFILE_INFO } from '@/data/projects';
 
 interface FormState {
@@ -17,7 +17,7 @@ interface FormErrors {
   message?: string;
 }
 
-type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
+type SubmitStatus = 'idle' | 'success';
 
 function validate(data: FormState): FormErrors {
   const errors: FormErrors = {};
@@ -64,7 +64,7 @@ export default function ContactForm() {
     setErrors((prev) => ({ ...prev, [name]: newErrors[name as keyof FormErrors] }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -73,31 +73,8 @@ export default function ContactForm() {
       return;
     }
 
-    setSubmitStatus('loading');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setLastSubmitted(form);
-        setSubmitStatus('success');
-        setForm({
-          name: '',
-          email: '',
-          packageInterest: 'Plan Profesional ($8,900 MXN)',
-          message: '',
-        });
-        setErrors({});
-        setTouched({});
-      } else {
-        setSubmitStatus('error');
-      }
-    } catch {
-      setSubmitStatus('error');
-    }
+    setLastSubmitted(form);
+    setSubmitStatus('success');
   };
 
   return (
@@ -113,7 +90,7 @@ export default function ContactForm() {
           <span className="text-gradient-liquid">mente</span>?
         </h2>
         <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl">
-          Cuéntame tu idea. Respondo en menos de 24 horas laborales y la consulta inicial es completamente gratuita.
+          Cuéntame tu idea. La consulta inicial es gratuita y podemos revisar el alcance por WhatsApp.
         </p>
       </div>
 
@@ -223,48 +200,24 @@ export default function ContactForm() {
                 <CheckCircle className="w-8 h-8 text-emerald-400" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                ¡Solicitud registrada!
+                Tu mensaje está listo para WhatsApp
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md">
-                Tu mensaje quedó guardado para preparar tu <strong>boceto en Google Stitch</strong>. Si quieres atención inmediata, envíame el resumen directo a mi WhatsApp:
+                Revisa el resumen y abre WhatsApp. El mensaje no se envía automáticamente: tendrás que pulsar <strong>Enviar</strong> en WhatsApp para completar tu solicitud.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
                 {lastSubmitted && (
-                  <>
-                    <a
-                      href={`${
-                        typeof window !== 'undefined' && window.location.hostname === 'localhost'
-                          ? 'http://localhost:3240'
-                          : 'https://agencia-liquid-glass.agencia-liquid-glass.workers.dev'
-                      }/?inbound=1&name=${encodeURIComponent(
-                        lastSubmitted.name
-                      )}&tier=${encodeURIComponent(
-                        lastSubmitted.packageInterest.toLowerCase().includes('esencial')
-                          ? 'esencial'
-                          : lastSubmitted.packageInterest.toLowerCase().includes('escalable')
-                          ? 'escalable'
-                          : 'profesional'
-                      )}&message=${encodeURIComponent(
-                        `${lastSubmitted.packageInterest} | Email: ${lastSubmitted.email} | ${lastSubmitted.message}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-2.5 text-xs sm:text-sm rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold flex items-center gap-2 shadow-lg transition-all"
-                    >
-                      <span>🚀 Enviar a Agencia Liquid Glass (Stitch → Demo)</span>
-                    </a>
-                    <a
-                      href={`https://wa.me/526222259974?text=${encodeURIComponent(
-                        `Hola Hector 👋, soy *${lastSubmitted.name}* (${lastSubmitted.email}). Me interesa el *${lastSubmitted.packageInterest}*. Detalles: ${lastSubmitted.message}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-2.5 text-xs sm:text-sm rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold flex items-center gap-2 shadow-lg transition-all"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Abrir en WhatsApp Ahora</span>
-                    </a>
-                  </>
+                  <a
+                    href={`${PROFILE_INFO.whatsappUrl.split('?')[0]}?text=${encodeURIComponent(
+                      `Hola, soy *${lastSubmitted.name}* (${lastSubmitted.email}). Me interesa el *${lastSubmitted.packageInterest}*. Detalles: ${lastSubmitted.message}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 text-xs sm:text-sm rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold flex items-center gap-2 shadow-lg transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Revisar y enviar por WhatsApp</span>
+                  </a>
                 )}
                 <button
                   onClick={() => setSubmitStatus('idle')}
@@ -391,31 +344,13 @@ export default function ContactForm() {
               </div>
 
               {/* Error Banner */}
-              {submitStatus === 'error' && (
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-400/10 border border-rose-400/30 text-sm text-rose-600 dark:text-rose-400">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                  Hubo un error al enviar. Puedes escribirme directamente a {PROFILE_INFO.email}
-                </div>
-              )}
-
               {/* Submit Button */}
               <button
                 type="submit"
                 id="contact-submit-btn"
-                disabled={submitStatus === 'loading'}
                 className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 hover:shadow-sky-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
               >
-                {submitStatus === 'loading' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Enviando...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Enviar Mensaje
-                  </>
-                )}
+                <><Send className="w-4 h-4" /> Preparar mensaje para WhatsApp</>
               </button>
 
               <p className="text-[11px] text-center text-slate-400">
@@ -426,44 +361,27 @@ export default function ContactForm() {
         </div>
       </div>
 
-      {/* Modo de Pago Seguro con Stripe (Ancho completo uniforme sin huecos) */}
-      <div className="max-w-5xl mx-auto mt-6 glass-panel-elevated p-6 sm:p-7 border border-sky-400/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="max-w-5xl mx-auto mt-6 glass-panel-elevated p-6 sm:p-7 border border-emerald-400/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-xl">
           <div className="flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-sky-500" />
+            <MessageCircle className="w-4 h-4 text-emerald-500" />
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-              Pago en Línea Seguro con Stripe
+              Pagos y datos bancarios por WhatsApp
             </h3>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Paga tu anticipo del 50% o liquidación con tarjeta de forma segura sin exponer tus datos bancarios.
-          </p>
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-            <span>Procesado por Stripe. Nunca guardamos datos de tarjetas.</span>
+            Antes de realizar un depósito o transferencia, confirma por WhatsApp el paquete, el importe del anticipo y los datos bancarios vigentes. No publicamos CLABE ni números de cuenta en el portafolio.
           </p>
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
-          <a
-            href="#modo-pago"
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-all"
-          >
-            <CreditCard className="w-4 h-4" />
-            <span>Pagar con Stripe</span>
-          </a>
-          <a
-            href={`${PROFILE_INFO.whatsappUrl}?text=${encodeURIComponent(
-              'Hola 👋, prefiero pagar por transferencia bancaria. ¿Me compartes los datos?'
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all"
-          >
-            <Phone className="w-4 h-4" />
-            <span>Transferencia por WhatsApp</span>
-          </a>
-        </div>
+        <a
+          href={`${PROFILE_INFO.whatsappUrl.split('?')[0]}?text=${encodeURIComponent('Hola, quiero confirmar el método de pago y solicitar los datos bancarios vigentes para mi proyecto.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition-all"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Solicitar datos de pago
+        </a>
       </div>
     </section>
   );

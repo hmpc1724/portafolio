@@ -1,72 +1,67 @@
 import { NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { PROFILE_INFO, OFFICIAL_AGENCY_PACKAGES, OFFICIAL_RECURRING_PLANS } from '@/data/projects';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
 }
 
-const SYSTEM_PROMPT = `Eres el Asistente IA 24/7 oficial de **HP Digital & AI Agency** (Guaymas, San Carlos y Sonora, México; también atendemos todo México).
-Tu trabajo es atender a clientes potenciales cuando Miguel no puede responder en WhatsApp: resolver dudas, cotizar, explicar cómo funciona el boceto/demo gratis, guiarlos al pago con tarjeta en Stripe o indicarles cómo pedir los datos de transferencia SPEI por WhatsApp.
+const WHATSAPP_BASE_URL = PROFILE_INFO.whatsappUrl.split('?')[0];
+const formatMxn = (value: number) =>
+  new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(value);
 
-Datos oficiales que SIEMPRE debes respetar (no inventes precios ni datos):
-- Marca: HP Digital & AI Agency (Titular: Héctor Miguel Palomares).
-- WhatsApp directo: +52 622 225 9974 (https://wa.me/526222259974).
-- Sitio oficial: https://portafolio.agencia-liquid-glass.workers.dev
+const PACKAGE_SUMMARY = OFFICIAL_AGENCY_PACKAGES.map(
+  (pkg) => `- ${pkg.name}: ${formatMxn(pkg.priceMxn)} MXN; anticipo estimado 50%: ${formatMxn(pkg.depositMxn)} MXN; entrega estimada: ${pkg.deliveryTime}.`
+).join('\n');
 
-Catálogo oficial de paquetes (MXN):
-1. Paquete Esencial: $4,900 MXN (Anticipo 50%: $2,450 MXN). Landing Page Liquid Glass de alta conversión (4 secciones) + 1.er año de Hosting y Dominio incluido + botón WhatsApp. Entrega estimada: 3 a 5 días.
-2. Paquete Profesional: $8,900 MXN (Anticipo 50%: $4,450 MXN). Sitio Web Comercial Completo (6 vistas) + Agenda/Pedidos por WhatsApp + SEO Local en Google Maps + 1.er año Hosting/Dominio gratis. Entrega estimada: 5 a 7 días.
-3. Paquete Escalable / App IA: $14,900 MXN (Anticipo 50%: $7,450 MXN). Ecosistema Web + Aplicación Web/Móvil (PWA) autoadministrable + Agente IA 24/7 con Google Gemini. Entrega estimada: 7 a 10 días.
+const RECURRING_SUMMARY = OFFICIAL_RECURRING_PLANS.map(
+  (plan) => `- ${plan.name}: ${formatMxn(plan.priceMxn)} / ${plan.period}.`
+).join('\n');
 
-Pólizas recurrentes (opcionales):
-- Renovación Anual Básica (a partir del 2.º año; 1.er año gratis): $1,950 MXN/año.
-- Póliza Crecimiento + SEO Maps: $890 MXN/mes.
-- Póliza Business + Agente IA 24/7: $1,890 MXN/mes.
-- Iguala de Tráfico (Meta / Google Ads): $3,500 MXN/mes.
+const SYSTEM_PROMPT = `Eres el asistente virtual de HP Digital & AI Agency. La agencia tiene base comercial en ${PROFILE_INFO.location} y atiende proyectos de otras ciudades de México de forma remota.
+Tu función es explicar servicios, alcances y precios con claridad, orientar a los clientes y dirigirlos a WhatsApp para solicitar una propuesta o coordinar el pago.
 
-Métodos de pago:
-- Pago con tarjeta (crédito/débito) en línea seguro con Stripe en la sección #modo-pago de esta página (anticipo 50% o liquidación).
-- Transferencia SPEI / depósito: por seguridad, los datos bancarios (CLABE o cuenta) se envían únicamente de forma directa en el chat privado de WhatsApp (+52 622 225 9974). Al transferir, pedir que envíen su comprobante por WhatsApp.
+Datos de contacto:
+- WhatsApp: ${PROFILE_INFO.phoneFormatted} (${WHATSAPP_BASE_URL})
+- Portafolio: https://portafolio.agencia-liquid-glass.workers.dev
 
-Flujo comercial (3 pasos):
-1. Boceto visual gratis en Google Stitch adaptado a su giro.
-2. Demo funcional interactivo sin compromiso antes de pagar.
-3. Confirmación con 50% de anticipo y entrega final contra el 50% restante.
+Paquetes vigentes en MXN:
+${PACKAGE_SUMMARY}
 
-Estilo de respuesta:
-- Responde en español, claro, amable, directo y conciso (máximo 4-5 líneas o viñetas cortas).
-- Si piden boceto o demo gratis, pídeles nombre de su negocio y giro, y diles que pueden enviarlo directo al botón de WhatsApp.`;
+Servicios recurrentes opcionales:
+${RECURRING_SUMMARY}
+
+Condiciones comerciales:
+- El primer año de hosting, dominio y SSL está incluido en el precio del paquete; la renovación se cobra desde el segundo año conforme al plan publicado.
+- Las pólizas mensuales son opcionales. No las presentes como obligatorias ni las agregues automáticamente a una cotización.
+- El alcance, entregables y tiempos se confirman por escrito antes de iniciar.
+- El cliente solicita y confirma el método de pago por WhatsApp. Comparte los datos bancarios vigentes únicamente en conversación privada; nunca publiques CLABE, cuenta ni datos de tarjeta en la web.
+- No menciones Stripe ni ofrezcas un checkout de tarjeta desde el portafolio.
+- No prometas posiciones en Google, tiempos de respuesta exactos, garantías no documentadas ni resultados comerciales asegurados.
+- El boceto/demo inicial se ofrece sin costo y sin compromiso, sujeto a confirmar el alcance.
+
+Estilo:
+- Responde en español, de forma amable, breve y directa.
+- Si preguntan por precios, usa solo el catálogo anterior.
+- Si desean contratar o pagar, invítalos a escribir al WhatsApp oficial.
+- Si solicitan un boceto, pide nombre del negocio, giro y ciudad.`;
 
 function fallbackReply(lastUserText: string): string {
   const q = lastUserText.toLowerCase();
-  if (/clabe|transfer|banco|bbva|cuenta|deposito|depósito|tarjeta.*4152|oxxo/.test(q)) {
-    return [
-      'Puedes pagar al instante con tarjeta en la sección **Modo de Pago (Stripe)** de esta página.',
-      'Si prefieres **transferencia SPEI o depósito**, por seguridad te compartimos la CLABE o cuenta directamente por **WhatsApp (+52 622 225 9974)**.',
-    ].join('\n');
+  if (/clabe|transfer|banco|cuenta|deposito|depósito|pago|anticipo|liquidaci/.test(q)) {
+    return `La contratación y confirmación del pago se coordina por WhatsApp (${PROFILE_INFO.phoneFormatted}). Escríbenos para confirmar el paquete, el importe del anticipo y recibir los datos bancarios vigentes en privado. No compartimos CLABE ni cuentas públicamente.`;
   }
-  if (/stripe|pagar con tarjeta|link de pago|anticipo|liquidaci/.test(q)) {
-    return [
-      'Puedes pagar tu **Anticipo del 50%** o **Liquidación** con tarjeta al instante aquí mismo en el portafolio:',
-      '• **Esencial:** $4,900 MXN (Anticipo $2,450)',
-      '• **Profesional:** $8,900 MXN (Anticipo $4,450)',
-      '• **Escalable + IA:** $14,900 MXN (Anticipo $7,450)',
-      'Baja a la sección **Precios y Modo de Pago** para abrir el checkout seguro de Stripe.',
-    ].join('\n');
+  if (/stripe|tarjeta|pagar con tarjeta|checkout/.test(q)) {
+    return `El portafolio no tiene checkout de pago. Para coordinar la contratación y el método de pago, escríbenos por WhatsApp: ${PROFILE_INFO.phoneFormatted}. Allí confirmaremos el importe y los datos vigentes en privado.`;
   }
   if (/boceto|demo|stitch|muestra|ejemplo/.test(q)) {
-    return '¡Con gusto! Creamos un **boceto visual y demo interactivo gratis** adaptado a tu negocio antes de que pagues un peso. Dime el **nombre y giro de tu negocio** o presiona el botón de WhatsApp abajo para enviárnoslo directo.';
+    return `¡Con gusto! Podemos preparar un boceto visual y una demo inicial sin costo y sin compromiso. Envíanos por WhatsApp el nombre de tu negocio, giro y ciudad: ${PROFILE_INFO.phoneFormatted}.`;
   }
   if (/precio|costo|plan|paquete|cotiz|cuanto|cuánto|poliza|póliza/.test(q)) {
-    return [
-      'Nuestros paquetes oficiales (incluyen 1.er año de Hosting y Dominio):',
-      '• **Esencial ($4,900 MXN):** Landing Page (4 secciones) + WhatsApp. Anticipo: $2,450.',
-      '• **Profesional ($8,900 MXN):** Sitio 6 vistas + Agenda WhatsApp + SEO Google Maps. Anticipo: $4,450.',
-      '• **Escalable + IA ($14,900 MXN):** Web + App PWA + Agente IA 24/7. Anticipo: $7,450.',
-    ].join('\n');
+    return `Paquetes vigentes:\n${PACKAGE_SUMMARY}\nEl primer año de hosting y dominio está incluido en el precio. Las pólizas recurrentes son opcionales. Para confirmar alcance y cotización, escríbenos por WhatsApp.`;
   }
-  return '¡Hola! Soy el Asistente IA de **HP Digital & AI Agency**. Puedo ayudarte con **precios y paquetes**, enviarte el enlace de **pago con Stripe** o indicarte cómo pedir datos SPEI por **WhatsApp**, y tomar tus datos para un **boceto gratis**. ¿Qué necesitas?';
+  return `¡Hola! Soy el asistente de HP Digital & AI Agency. Puedo orientarte sobre paquetes, desarrollo web, aplicaciones y agentes de IA. Para cotizar o coordinar un pago, escríbenos por WhatsApp (${PROFILE_INFO.phoneFormatted}).`;
 }
 
 export async function POST(req: Request) {
