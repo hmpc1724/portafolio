@@ -9,18 +9,16 @@ import {
   Clock,
   ShieldCheck,
   ExternalLink,
-  CreditCard,
 } from 'lucide-react';
 import {
   OFFICIAL_AGENCY_PACKAGES,
   OFFICIAL_RECURRING_PLANS,
   PROFILE_INFO,
 } from '@/data/projects';
-import { StripePayButtons } from '@/components/StripePayButtons';
 
 export default function ServicesAndPricingSection() {
   const [selectedPkgId, setSelectedPkgId] = useState<string>('profesional');
-  const [selectedRecurringId, setSelectedRecurringId] = useState<string>('crecimiento_seo');
+  const [selectedRecurringId, setSelectedRecurringId] = useState<string>('ninguno');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -39,13 +37,14 @@ export default function ServicesAndPricingSection() {
 
   const selectedPkg =
     OFFICIAL_AGENCY_PACKAGES.find((p) => p.id === selectedPkgId) || OFFICIAL_AGENCY_PACKAGES[1];
-  const selectedRec =
-    OFFICIAL_RECURRING_PLANS.find((r) => r.id === selectedRecurringId) ||
-    OFFICIAL_RECURRING_PLANS[1];
+  const selectedRec = OFFICIAL_RECURRING_PLANS.find((r) => r.id === selectedRecurringId);
 
   const buildWhatsAppQuoteUrl = (pkgName: string, priceMxn: number, depositMxn: number) => {
-    const text = `Hola Hector 👋, vi tu portafolio Liquid Glass y me interesa solicitar el *Boceto en Google Stitch + Demo* para el *${pkgName}* (${formatMxn(priceMxn)} MXN — Anticipo 50%: ${formatMxn(depositMxn)} MXN) con *${selectedRec.name}*.`;
-    return `https://wa.me/526222259974?text=${encodeURIComponent(text)}`;
+    const recurringText = selectedRec
+      ? ` También me interesa ${selectedRec.name} (${formatMxn(selectedRec.priceMxn)} / ${selectedRec.period}).`
+      : ' Por ahora no deseo contratar una póliza mensual adicional.';
+    const text = `Hola, vi tu portafolio y quiero solicitar información del *${pkgName}* (${formatMxn(priceMxn)} MXN; anticipo estimado del 50%: ${formatMxn(depositMxn)} MXN).${recurringText} Quiero confirmar el alcance y el método de pago por WhatsApp.`;
+    return `${PROFILE_INFO.whatsappUrl.split('?')[0]}?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -60,12 +59,12 @@ export default function ServicesAndPricingSection() {
           <span>Paquetes &amp; Pólizas Oficiales</span>
         </div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Precios transparentes,{' '}
-          <span className="text-gradient-liquid">cero riesgo para ti</span>
+          Precios claros,{' '}
+          <span className="text-gradient-liquid">alcance definido</span>
         </h2>
         <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-          Todos los paquetes incluyen <strong>1.er año de Hosting, Dominio y SSL gratis</strong>. Inicias con el{' '}
-          <strong>50% de anticipo</strong> y liquidas al recibir tu proyecto terminado.
+          Todos los paquetes incluyen <strong>el primer año de hosting, dominio y SSL dentro del precio publicado</strong>. Inicias con el{' '}
+          <strong>50% de anticipo</strong> y liquidas al recibir el proyecto terminado.
         </p>
       </div>
 
@@ -85,7 +84,7 @@ export default function ServicesAndPricingSection() {
             >
               {pkg.highlighted && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md whitespace-nowrap">
-                  Más Elegido por Negocios en Sonora
+                  Paquete recomendado
                 </span>
               )}
 
@@ -190,7 +189,7 @@ export default function ServicesAndPricingSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {OFFICIAL_RECURRING_PLANS.map((plan) => {
+          {[{ id: 'ninguno', name: 'Sin póliza mensual', priceMxn: 0, period: 'sin cargo recurrente', badge: 'Opcional', description: 'Contrata únicamente el desarrollo inicial. Puedes añadir mantenimiento o servicios recurrentes más adelante.', features: ['Sin mensualidad adicional', 'Servicios recurrentes solo si los solicitas'] }, ...OFFICIAL_RECURRING_PLANS].map((plan) => {
             const isActive = selectedRecurringId === plan.id;
             return (
               <div
@@ -253,7 +252,7 @@ export default function ServicesAndPricingSection() {
           <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
             Selección actual: <strong>{selectedPkg.name} ({formatMxn(selectedPkg.priceMxn)} MXN)</strong> +{' '}
             <strong className="text-emerald-600 dark:text-emerald-400">
-              {selectedRec.name} ({formatMxn(selectedRec.priceMxn)} / {selectedRec.period})
+              {selectedRec ? `${selectedRec.name} (${formatMxn(selectedRec.priceMxn)} / ${selectedRec.period})` : 'Sin póliza mensual adicional'}
             </strong>
           </div>
           <a
@@ -268,56 +267,28 @@ export default function ServicesAndPricingSection() {
         </div>
       </div>
 
-      {/* MODO DE PAGO OFICIAL — STRIPE CHECKOUT (ANTICIPO 50% O LIQUIDACIÓN) */}
-      <div id="modo-pago" className="mt-10 glass-panel-elevated p-6 sm:p-8 border border-sky-400/30 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/60 dark:border-white/10">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              <CreditCard className="w-4 h-4" />
-              <span>Pago en Línea Seguro • Stripe</span>
-            </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-              Paga tu Anticipo del 50% o Liquidación con Tarjeta
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-              Una vez aprobado tu <strong>Boceto en Google Stitch y Demo en Vivo</strong>, inicia o liquida el{' '}
-              <strong>{selectedPkg.name}</strong> ({formatMxn(selectedPkg.priceMxn)} MXN) de forma segura con Stripe.
-            </p>
-          </div>
+      {/* CONTRATACIÓN Y PAGO POR WHATSAPP */}
+      <div id="modo-pago" className="mt-10 glass-panel-elevated p-6 sm:p-8 border border-emerald-400/30 space-y-4">
+        <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold uppercase tracking-wider">
+          <MessageCircle className="w-4 h-4" />
+          <span>Contratación y pagos por WhatsApp</span>
         </div>
-
-        {/* Selector de plan sincronizado con Stripe */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950/85 border border-white/15">
-          <span className="text-xs font-bold text-slate-200">
-            Plan seleccionado para pago:
-          </span>
-          <div className="grid grid-cols-3 gap-2">
-            {OFFICIAL_AGENCY_PACKAGES.map((pkg) => {
-              const active = selectedPkgId === pkg.id;
-              return (
-                <button
-                  key={pkg.id}
-                  type="button"
-                  onClick={() => setSelectedPkgId(pkg.id)}
-                  className={`px-3 py-2 rounded-xl text-left transition-all cursor-pointer border ${
-                    active
-                      ? 'bg-gradient-to-r from-indigo-500/35 to-cyan-500/30 border-cyan-400 text-white shadow-md'
-                      : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-300'
-                  }`}
-                >
-                  <div className="text-[11px] font-extrabold leading-tight truncate">
-                    {pkg.name}
-                  </div>
-                  <div className={`text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-cyan-300' : 'text-slate-400'}`}>
-                    {formatMxn(pkg.depositMxn)}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <StripePayButtons tierId={selectedPkg.id} />
+        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          Confirma el importe y solicita los datos de pago en privado
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+          Después de aprobar la propuesta, confirma por WhatsApp el paquete, el anticipo y los datos bancarios vigentes.
+          No publicamos CLABE ni datos de cuenta en esta página. No realices transferencias hasta confirmar los datos directamente.
+        </p>
+        <a
+          href={buildWhatsAppQuoteUrl(selectedPkg.name, selectedPkg.priceMxn, selectedPkg.depositMxn)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-5 py-3 text-slate-950 font-extrabold text-xs transition-all"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Confirmar paquete y pago por WhatsApp
+        </a>
       </div>
     </section>
   );
