@@ -13,11 +13,11 @@ const formatMxn = (value: number) =>
 
 const PACKAGE_SUMMARY = OFFICIAL_AGENCY_PACKAGES.map(
   (pkg) => `- ${pkg.name}: ${formatMxn(pkg.priceMxn)} MXN; anticipo estimado 50%: ${formatMxn(pkg.depositMxn)} MXN; entrega estimada: ${pkg.deliveryTime}.`
-).join('\\n');
+).join('\n');
 
 const RECURRING_SUMMARY = OFFICIAL_RECURRING_PLANS.map(
   (plan) => `- ${plan.name}: ${formatMxn(plan.priceMxn)} / ${plan.period}.`
-).join('\\n');
+).join('\n');
 
 const SYSTEM_PROMPT = `Eres el asistente virtual de HP Digital & AI Agency. La agencia tiene base comercial en ${PROFILE_INFO.location} y atiende proyectos de otras ciudades de México de forma remota.
 Tu función es explicar servicios, alcances y precios con claridad, orientar a los clientes y dirigirlos a WhatsApp para solicitar una propuesta o coordinar el pago.
@@ -59,7 +59,7 @@ function fallbackReply(lastUserText: string): string {
     return `¡Con gusto! Podemos preparar un boceto visual y una demo inicial sin costo y sin compromiso. Envíanos por WhatsApp el nombre de tu negocio, giro y ciudad: ${PROFILE_INFO.phoneFormatted}.`;
   }
   if (/precio|costo|plan|paquete|cotiz|cuanto|cuánto|poliza|póliza/.test(q)) {
-    return `Paquetes vigentes:\\n${PACKAGE_SUMMARY}\\nEl primer año de hosting y dominio está incluido en el precio. Las pólizas recurrentes son opcionales. Para confirmar alcance y cotización, escríbenos por WhatsApp.`;
+    return `Paquetes vigentes:\n${PACKAGE_SUMMARY}\nEl primer año de hosting y dominio está incluido en el precio. Las pólizas recurrentes son opcionales. Para confirmar alcance y cotización, escríbenos por WhatsApp.`;
   }
   return `¡Hola! Soy el asistente de HP Digital & AI Agency. Puedo orientarte sobre paquetes, desarrollo web, aplicaciones y agentes de IA. Para cotizar o coordinar un pago, escríbenos por WhatsApp (${PROFILE_INFO.phoneFormatted}).`;
 }
