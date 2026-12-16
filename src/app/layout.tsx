@@ -74,21 +74,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               '@context': 'https://schema.org',
               '@graph': [
                 {
-                  '@type': 'LocalBusiness',
+                  '@type': 'Organization',
                   name: 'HP Digital & AI Agency — Héctor Palomares',
                   url: SITE_URL,
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Guaymas',
-                    addressRegion: 'Sonora',
-                    addressCountry: 'MX',
-                  },
                 },
                 {
                   '@type': 'Service',
                   name: 'Diseño UI/UX Liquid Glass y Desarrollo Full Stack',
                   serviceType: 'Sitios Web, PWA y Agentes IA',
-                  areaServed: 'Guaymas, San Carlos, Sonora, México',
+                  areaServed: ['Mexicali, Baja California, México', 'México (atención remota)'],
                 },
               ],
             }),
