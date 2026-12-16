@@ -90,7 +90,7 @@ export default function ContactForm() {
           <span className="text-gradient-liquid">mente</span>?
         </h2>
         <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl">
-          Cuéntame tu idea. Respondo en menos de 24 horas laborales y la consulta inicial es completamente gratuita.
+          Cuéntame tu idea. La consulta inicial es gratuita y podemos revisar el alcance por WhatsApp.
         </p>
       </div>
 
