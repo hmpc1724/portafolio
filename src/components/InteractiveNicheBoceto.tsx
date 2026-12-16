@@ -273,7 +273,7 @@ export default function InteractiveNicheBoceto({
 
           {/* Wireframe Platillos */}
           <div className="space-y-2">
-            <span className="text-[10px] text-sky-400/80 font-mono block">/// COMPONENT: BENTO_DISH_SELECTOR</span>
+            <span className="text-[10px] text-sky-400/80 font-mono block">{'/// COMPONENT: BENTO_DISH_SELECTOR'}</span>
             {Object.entries(dishPrices).map(([key, item]) => {
               const qty = artisanDishes[key] || 0;
               return (
@@ -312,7 +312,7 @@ export default function InteractiveNicheBoceto({
 
           {/* Wireframe Salsa Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-sky-950/40 border border-dashed border-sky-400/20 text-xs">
-            <span className="text-[10px] text-sky-300 font-mono">/// MODULE: SALSA_BAR_LEVEL</span>
+            <span className="text-[10px] text-sky-300 font-mono">{'/// MODULE: SALSA_BAR_LEVEL'}</span>
             <div className="flex gap-1">
               {['Chiltepín Silvestre (Nivel 5)', 'Habanero Tatemado (4)', 'Macha Morita (3)'].map((s) => (
                 <button
@@ -1631,7 +1631,7 @@ export default function InteractiveNicheBoceto({
 
           {/* Dish Grid with Real Food Photos */}
           <div className="space-y-2">
-            <span className="text-[10px] text-orange-400 font-mono block">/// CAZUELAS DEL DÍA (SELECCIONAR GUISADO):</span>
+            <span className="text-[10px] text-orange-400 font-mono block">{'/// CAZUELAS DEL DÍA (SELECCIONAR GUISADO):'}</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {guisos.map((g) => (
                 <button
@@ -1827,7 +1827,7 @@ Total: $129 MXN`)}
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] text-sky-400/80 font-mono block">/// COMPONENT: APPOINTMENT_SERVICE_PICKER</span>
+            <span className="text-[10px] text-sky-400/80 font-mono block">{'/// COMPONENT: APPOINTMENT_SERVICE_PICKER'}</span>
             {services.map((s) => (
               <div
                 key={s.name}
