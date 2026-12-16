@@ -148,7 +148,7 @@ export default function PublicStorefront({
     if (!query) return;
 
     const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
+      id: `u-${messages.length + 1}`,
       sender: 'user',
       text: query,
       time: afterHoursMode ? '23:44' : '14:15',
@@ -181,7 +181,7 @@ export default function PublicStorefront({
     }
 
     const aiMsg: ChatMessage = {
-      id: `ai-${Date.now() + 1}`,
+      id: `ai-${messages.length + 2}`,
       sender: 'ai',
       text: reply,
       time: afterHoursMode ? '23:44' : '14:15',
